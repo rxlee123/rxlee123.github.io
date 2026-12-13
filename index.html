@@ -11,7 +11,7 @@
 <body>
 <header>
   <a class="brand" href="#top"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
-  <nav aria-label="Main"><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
+  <nav aria-label="Main"><a href="#guides">Guides</a><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
 </header>
 <main id="top">
   <div class="hero">
@@ -32,6 +32,17 @@
       <a href="#rag">See the RAG evaluation kit</a>
     </figure>
   </div>
+  <section id="guides">
+    <h2>Engineering Guides</h2>
+    <p>Reproduce each case with a free MIT project and a short Python example.</p>
+    <ul>
+      <li><a href="https://github.com/rxlee123/mcp-guard-core/blob/main/docs/guides/mcp-guard-adversarial-testing.md">Test an MCP read policy and response masking</a></li>
+      <li><a href="https://github.com/rxlee123/agent-eval-core/blob/main/docs/guides/agent-eval-ci-regression-gates.md">Catch a missing retry with an ordered tool trace</a></li>
+      <li><a href="https://github.com/rxlee123/llm-cost-core/blob/main/docs/guides/llm-cost-retry-storm-ci-gates.md">Catch a retry storm that passes a dollar budget</a></li>
+      <li><a href="https://github.com/rxlee123/rag-eval-core/blob/main/docs/guides/rag-chunking-eval-ci-gates.md">Catch a chunking regression that Recall@3 and MRR miss</a></li>
+      <li><a href="https://github.com/rxlee123/mcp-server-starter-core/blob/main/docs/guides/mcp-server-production-contracts.md">Check the same MCP tool contract over stdio and HTTP POST</a></li>
+    </ul>
+  </section>
   <section id="actions">
     <h2>Free MIT GitHub Actions (CI Gates)</h2>
     <p>Choose a gate and open its workflow example. Each runs on your own evaluation files without a Pro kit.</p>
