@@ -14,6 +14,20 @@ RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and f
 - arXiv Research Monitor: https://github.com/rxlee123/arxiv-research-monitor
 - US Treasury Monitor: https://github.com/rxlee123/us-treasury-monitor
 
+## AI Agent CI template
+- Start a repository with MCP stdio tests and tool schema checks: https://github.com/rxlee123/ai-agent-ci-template
+
+## GitHub Actions
+- Prompt Diff — validate structured outputs and flag schema changes: https://github.com/rxlee123/prompt-diff-action
+- Agent Trace — detect tool loops, slow traces and span errors: https://github.com/rxlee123/agent-trace-action
+- AgentEval — compare pass rate, cost and p95 latency across runs: https://github.com/rxlee123/agent-eval-action
+- LLM Cost Gate — check retry, token and spending limits: https://github.com/rxlee123/llm-cost-gate-action
+- RAG Eval — enforce minimum recall, MRR and nDCG scores: https://github.com/rxlee123/rag-eval-action
+- MCP Contract Lint — lint tools, resources and prompts and flag breaking input schema changes: https://github.com/rxlee123/mcp-contract-lint-action
+
+## VS Code extension
+- MCP Manifest Guard — check MCP manifests in VS Code (VSIX installation instructions): https://github.com/rxlee123/vscode-mcp-manifest-guard
+
 ## MCP Registry
 Ten public MCP servers are listed in the Official MCP Registry: https://registry.modelcontextprotocol.io/
 See the profile README for the complete server list and container image references: https://github.com/rxlee123/rxlee123#readme
