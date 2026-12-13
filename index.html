@@ -18,7 +18,7 @@
 <body>
 <header>
   <a class="brand" href="#top"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
-  <nav aria-label="Main"><a href="#tools">Free tools</a><a href="#guides">Guides</a><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
+  <nav aria-label="Main"><a href="#start">Quickstart</a><a href="#tools">Free tools</a><a href="#guides">Guides</a><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
 </header>
 <main id="top">
   <div class="hero">
@@ -39,6 +39,33 @@
       <a href="#rag">See the RAG evaluation kit</a>
     </figure>
   </div>
+  <section id="start" class="pair">
+    <div>
+      <h2>Run agent checks on every pull request</h2>
+      <p>Start with the MIT <a href="https://github.com/rxlee123/ai-agent-ci-template">AI Agent CI template</a>. Test an MCP server over stdio, lint tool schemas and catch changes in cost, retrieval and structured output.</p>
+      <p>Run <strong>make check</strong> against the sample files, then replace them with your own. No model API keys needed.</p>
+      <a class="button" href="https://github.com/rxlee123/ai-agent-ci-template/generate">Use this template</a>
+    </div>
+    <figure>
+      <figcaption>Check a manifest in Claude or Cursor</figcaption>
+      <p>Install uv and Git, then merge this <a href="https://github.com/rxlee123/agent-ci-mcp-server">Agent CI MCP Server</a> config into claude_desktop_config.json or .cursor/mcp.json. Restart your client and ask it to run lint_mcp_manifest.</p>
+      <pre><code id="mcp-config">{
+  "mcpServers": {
+    "agent-ci": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/rxlee123/agent-ci-mcp-server@v1.0.0",
+        "agent-ci-mcp"
+      ]
+    }
+  }
+}</code></pre>
+      <button type="button" id="copy-config" hidden>Copy MCP config</button>
+      <span role="status" id="copy-status"></span>
+    </figure>
+  </section>
+  <script src="quickstart.js" defer></script>
   <section id="tools">
     <h2>Interactive Free Tools</h2>
     <p>Try <a href="tools/">all five browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>

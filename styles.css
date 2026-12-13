@@ -65,6 +65,14 @@ footer { max-width: none; border-top: 1px solid var(--rule); font-size: .9rem }
   section { margin-block: 3rem }
 }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap: 1rem }
+#start { align-items: center; border-top: 1px solid var(--rule); padding-top: 2rem }
+#start .button { margin-top: 1.5rem }
+#start figure { min-width: 0 }
+#start pre { white-space: pre-wrap; overflow-wrap: anywhere }
+#start code { font-size: .83rem; line-height: 1.4 }
+#copy-config { color: var(--ice); font: inherit; font-weight: 650; background: none; border: 1px solid; border-radius: .4rem; padding: .6rem 1rem; cursor: pointer; margin-right: .5rem }
+#copy-config:hover { color: var(--paper) }
+#copy-config:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
 .tool-cards figcaption a { color: white }
 @media (prefers-color-scheme: light) {
   :root {
