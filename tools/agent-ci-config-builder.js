@@ -30,7 +30,7 @@
     { key: "mcp-migration-report", name: "mcp-migration-report", label: "MCP Migration Report",
       registry: "io.github." + GH + "/mcp-migration-report", image: "ghcr.io/" + GH + "/mcp-migration-report:1.0.4" },
     { key: "repomemguard", name: "repomemguard", label: "RepoMemGuard",
-      registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.2" },
+      registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.3" },
     { key: "llm-cost", name: "llm-cost", label: "LLM Cost MCP Server",
       registry: "io.github." + GH + "/llm-cost-mcp-server", image: "ghcr.io/" + GH + "/llm-cost-mcp-server:1.0.2" },
     { key: "prompt-diff", name: "prompt-diff", label: "Prompt Diff MCP Server",
