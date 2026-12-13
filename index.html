@@ -11,7 +11,7 @@
 <body>
 <header>
   <a class="brand" href="#top"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
-  <nav aria-label="Main"><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
+  <nav aria-label="Main"><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
 </header>
 <main id="top">
   <div class="hero">
@@ -32,8 +32,24 @@
       <a href="#rag">See the RAG evaluation kit</a>
     </figure>
   </div>
+  <section id="actions">
+    <h2>Free MIT GitHub Actions (CI Gates)</h2>
+    <p>Choose a gate and open its workflow example. Each runs on your own evaluation files without a Pro kit.</p>
+    <article>
+      <div><h3>AgentEval CI Regression Gate</h3><p>Compare pass rate, cost and p95 latency across agent runs.</p><code>uses: rxlee123/agent-eval-action@v1</code></div>
+      <div><a href="https://github.com/rxlee123/agent-eval-action">AgentEval workflow</a><a href="https://rxlee3.gumroad.com/l/zslfej">AgentEval Pro Kit · $19</a></div>
+    </article>
+    <article>
+      <div><h3>LLM Token Budget &amp; Retry-Storm Gate</h3><p>Flag excess retries, token usage and estimated spend in call traces.</p><code>uses: rxlee123/llm-cost-gate-action@v1</code></div>
+      <div><a href="https://github.com/rxlee123/llm-cost-gate-action">LLM cost workflow</a><a href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a></div>
+    </article>
+    <article>
+      <div><h3>RAG Recall/MRR/nDCG CI Gate</h3><p>Check ranked retrieval results against minimum quality scores.</p><code>uses: rxlee123/rag-eval-action@v1</code></div>
+      <div><a href="https://github.com/rxlee123/rag-eval-action">RAG evaluation workflow</a><a href="https://rxlee3.gumroad.com/l/svysul">RAG Eval Pro Kit · $19</a></div>
+    </article>
+  </section>
   <aside id="bundle">
-    <div><h2>Complete Engineering Suite Bundle</h2><p>All five Pro kits in one download. Individual prices total $91.</p></div>
+    <div><h2>Complete 5-in-1 Suite Bundle</h2><p>All five Pro kits in one download. Individual prices total $91.</p></div>
     <a class="button" href="https://rxlee3.gumroad.com/l/qklfjg">Buy all five on Gumroad · $39</a>
   </aside>
   <section id="kits">
