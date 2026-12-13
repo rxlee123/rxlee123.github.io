@@ -29,11 +29,13 @@
     { key: "mcp-migration-report", name: "mcp-migration-report", label: "MCP Migration Report",
       registry: "io.github." + GH + "/mcp-migration-report", image: "ghcr.io/" + GH + "/mcp-migration-report:1.0.1" },
     { key: "repomemguard", name: "repomemguard", label: "RepoMemGuard",
-      registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.0" }
+      registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.0" },
+    { key: "llm-cost", name: "llm-cost", label: "LLM Cost MCP Server",
+      registry: "io.github." + GH + "/llm-cost-mcp-server", image: "ghcr.io/" + GH + "/llm-cost-mcp-server:1.0.0" }
   ];
 
   var PRESETS = {
-    "preset-full": { python: "3.12", branches: "main, release/**", gates: ["agent-eval", "llm-cost", "rag-eval", "mcp-lint", "prompt-diff", "agent-trace"], servers: ["agent-ci", "mcp-guard", "rag-eval", "mcp-migration-report", "repomemguard"] },
+    "preset-full": { python: "3.12", branches: "main, release/**", gates: ["agent-eval", "llm-cost", "rag-eval", "mcp-lint", "prompt-diff", "agent-trace"], servers: ["agent-ci", "mcp-guard", "rag-eval", "mcp-migration-report", "repomemguard", "llm-cost"] },
     "preset-security": { python: "3.11", branches: "main", gates: ["mcp-lint", "llm-cost", "agent-trace"], servers: ["mcp-guard", "agent-ci"] },
     "preset-rag": { python: "3.13", branches: "main", gates: ["rag-eval", "prompt-diff"], servers: ["rag-eval"] }
   };
