@@ -1,3 +1,4 @@
+/* build: 2026-12-14 */
 'use strict';
 // Browser port of mcp-migration-report v1.0.0 (diff.py + render.py). Runs locally; no network.
 const BREAKING = 'BREAKING', WARNING = 'WARNING', NON = 'NON-BREAKING';

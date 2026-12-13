@@ -1,3 +1,4 @@
+/* build: 2026-12-14 */
 // Shared, local-only analysis and Markdown export helpers.
 'use strict';
 const $ = id => document.getElementById(id);

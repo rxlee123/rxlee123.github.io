@@ -1,3 +1,4 @@
+/* build: 2026-12-14 */
 'use strict';
 // id, baseline passed/ms/tokens, candidate passed/ms/tokens
 const samples = {

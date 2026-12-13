@@ -1,3 +1,4 @@
+/* build: 2026-12-14 */
 // Agent CI config builder — generates .github/workflows/agent-ci.yml and .mcp.json locally.
 (function () {
   "use strict";

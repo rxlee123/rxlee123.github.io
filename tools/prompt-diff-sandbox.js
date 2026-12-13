@@ -1,3 +1,4 @@
+/* build: 2026-12-14 */
 'use strict';
 // Prompt + JSON Schema diff sandbox. Runs locally in the tab; no network, no storage.
 // Rules mirror prompt-diff-core (prompt placeholders, instruction removal, schema breaking
