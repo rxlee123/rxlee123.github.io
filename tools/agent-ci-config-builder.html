@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent CI Workflow Config Builder: Free GitHub Actions &amp; .mcp.json Generator · RannyX</title>
+  <meta name="description" content="Build a valid .github/workflows/agent-ci.yml and .mcp.json in your browser. Pick Python 3.11, 3.12 or 3.13, trigger branches, agent eval, LLM cost, RAG, MCP contract, prompt diff and trace gates plus Official MCP Registry servers. Copy or download both files.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/agent-ci-config-builder.html">
+  <meta property="og:title" content="Agent CI Workflow Config Builder">
+  <meta property="og:description" content="Toggle agent CI gates and MCP servers, then copy a valid agent-ci.yml and .mcp.json. Runs locally, no uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/agent-ci-config-builder.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="agent-eval-diff.html">Eval diff</a><a href="agent-trace-waterfall.html">Trace waterfall</a><a href="rag-eval-sandbox.html">RAG evaluator</a><a href="mcp-schema-linter.html">MCP linter</a><a href="prompt-diff-sandbox.html">Prompt diff</a><a href="../#actions">CI gates</a><a href="../#services">Services</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Agent CI config builder</p>
+    <h1>Agent CI Workflow Config Builder</h1>
+    <p>Wiring agent gates by hand means four files of YAML and JSON that drift apart. Pick a Python version, the branches that should be gated, the free MIT actions you want to run and any Official MCP Registry servers you use. Both files regenerate on every change — a <code class="inline-code">.github/workflows/agent-ci.yml</code> and a matching <code class="inline-code">.mcp.json</code> — ready to copy or download. Nothing leaves this tab.</p>
+  </div>
+  <div class="tool">
+    <div class="panel">
+      <h2>Configure</h2>
+      <div class="presets"><button class="ghost" id="preset-full">Full AI Agent Stack</button><button class="ghost" id="preset-security">MCP Server Security Stack</button><button class="ghost" id="preset-rag">RAG Quality Gate</button></div>
+      <form id="form">
+        <div class="fields">
+          <label>Python version
+            <select id="python">
+              <option value="3.11">3.11</option>
+              <option value="3.12" selected>3.12</option>
+              <option value="3.13">3.13</option>
+            </select>
+          </label>
+          <label>Trigger branches <input id="branches" value="main" spellcheck="false" autocomplete="off" aria-describedby="branch-hint"></label>
+        </div>
+        <p class="note" id="branch-hint">Comma or space separated. Use <code class="inline-code">main, release/**</code> to gate release branches too.</p>
+        <h3 class="checklist-head">CI gates</h3>
+        <ul class="checklist" id="gates">
+          <li><label class="inline"><input type="checkbox" id="g-agent-eval" checked><span>Agent eval regression gate</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="g-llm-cost" checked><span>LLM token budget &amp; retry-storm gate</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="g-rag-eval" checked><span>RAG Recall/MRR/nDCG gate</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="g-mcp-lint" checked><span>MCP contract lint</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="g-prompt-diff" checked><span>Prompt diff structured-output gate</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="g-agent-trace" checked><span>Agent trace loop &amp; latency gate</span></label></li>
+        </ul>
+        <h3 class="checklist-head">Official MCP Registry servers for <code class="inline-code">.mcp.json</code></h3>
+        <ul class="checklist" id="servers">
+          <li><label class="inline"><input type="checkbox" id="s-agent-ci" checked><span>Agent CI MCP Server</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="s-mcp-guard" checked><span>MCP Guard MCP Server</span></label></li>
+          <li><label class="inline"><input type="checkbox" id="s-rag-eval" checked><span>RAG Eval MCP Server</span></label></li>
+        </ul>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+      <details><summary>What the generated workflow does</summary>
+        <p><b>Triggers:</b> one <code class="inline-code">push</code> and one <code class="inline">pull_request</code> entry per branch you list, so a release branch is gated the same way as <code class="inline-code">main</code>.</p>
+        <p><b>Gates:</b> each selected gate adds one <code class="inline-code">uses: rxlee123/&lt;action&gt;@v1</code> step with the fixture paths as inputs. The actions are free and MIT licensed; they read files you commit, so no model API keys are needed in CI.</p>
+        <p><b>Servers:</b> when you select at least one server, the workflow writes the same <code class="inline-code">.mcp.json</code> you see here and validates it with <code class="inline-code">python -m json.tool</code>, so a broken client config fails the pull request instead of your editor.</p>
+        <p><b>Paths:</b> <code class="inline-code">evals/</code>, <code class="inline-code">traces/</code>, <code class="inline-code">contracts/</code>, <code class="inline-code">prompts/</code>, <code class="inline-code">schemas/</code> and <code class="inline-code">fixtures/</code>. Rename them in the generated file if your repository already commits fixtures elsewhere.</p>
+      </details>
+    </div>
+    <div class="panel" id="output">
+      <div class="yaml-head"><h2>.github/workflows/agent-ci.yml</h2></div>
+      <pre class="yaml" id="yaml"></pre>
+      <div class="row"><button id="copy">Copy YAML</button><button class="ghost" id="dlYml">Download agent-ci.yml</button></div>
+      <div class="yaml-head" style="margin-top:1.6rem"><h2>.mcp.json</h2></div>
+      <pre class="yaml" id="mcp"></pre>
+      <div class="row"><button id="copyMcp">Copy .mcp.json</button><button class="ghost" id="dlJson">Download .mcp.json</button></div>
+      <p class="note" id="summary" role="status"></p>
+      <p class="note">Merge the <code class="inline-code">mcpServers</code> object into an existing <code class="inline-code">.mcp.json</code>, Claude Desktop's <code class="inline-code">claude_desktop_config.json</code> or Cursor's <code class="inline-code">.cursor/mcp.json</code> if you already run other servers.</p>
+    </div>
+  </div>
+  <aside class="cta">
+    <div><h2>Start from the template, then paste this workflow</h2><p>The MIT <a href="https://github.com/rxlee123/ai-agent-ci-template">ai-agent-ci-template</a> already ships sample fixtures for every gate above — clone it, replace its workflow with the one you generate here, and <code class="inline-code">make check</code> runs locally with no model keys. Prefer a fixed-scope engagement? The <a href="https://rxlee123.github.io/#services">RannyX Engineering Studio</a> wires up to four gates into an existing repository.</p></div>
+    <div class="links"><a class="button" href="https://github.com/rxlee123/ai-agent-ci-template">ai-agent-ci-template</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard Kit · $15</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Suite · $39</a></div>
+  </aside>
+  <p class="note">The <b>$15</b> link is the MCP Guard &amp; Eval Pro Kit and the <b>$39</b> link is the Complete 5-in-1 Suite — MCP Guard, AgentEval CI, MCP Server Production Starter, LLM Cost and RAG &amp; Chunking Eval in one download. <code class="inline-code">prompt-diff-action</code> and <code class="inline-code">agent-trace-action</code> are separate MIT actions and are not part of that bundle.</p>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="agent-ci-config-builder.js"></script>
+</body>
+</html>
