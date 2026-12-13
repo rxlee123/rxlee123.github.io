@@ -68,14 +68,18 @@
   <script src="quickstart.js" defer></script>
   <section id="tools">
     <h2>Interactive Free Tools</h2>
-    <p>Try <a href="tools/">all five browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
+    <p>Try <a href="tools/">all six browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
     <div class="tool-cards">
       <figure><figcaption><a href="tools/agent-eval-diff.html">Agent &amp; Prompt Eval Diff</a></figcaption><p>Compare two runs by case ID. See which answers regressed, how latency and tokens changed, and download a Markdown report for CI.</p></figure>
       <figure><figcaption><a href="tools/agent-trace-waterfall.html">Agent Trace Waterfall</a></figcaption><p>Inspect overlapping LLM, retrieval and tool calls in a JSON or OpenTelemetry trace. Find slow spans and estimate token costs.</p></figure>
       <figure><figcaption><a href="tools/llm-cost-calculator.html">LLM Token Cost &amp; Retry-Storm Calculator</a></figcaption><p>Estimate daily and monthly spend for GPT-4o, Claude Sonnet and Gemini 2.5, including cached tokens and retry waste. Copy a CI budget gate.</p></figure>
       <figure><figcaption><a href="tools/rag-eval-sandbox.html">RAG Recall@k, MRR &amp; nDCG@k Evaluator</a></figcaption><p>Paste JSON or JSONL retrieval runs and get per-query Recall, Precision, Hit Rate, MRR and nDCG. Copy a CI quality gate.</p></figure>
+      <figure><figcaption><a href="tools/mcp-migration-diff.html">MCP Breaking-Change &amp; Migration Diff</a></figcaption><p>Compare MCP tools/list versions, identify breaking changes and export an upgrade checklist.</p></figure>
       <figure><figcaption><a href="tools/mcp-schema-linter.html">MCP Tool-Schema Contract Linter</a></figcaption><p>Paste a tools/list manifest and check names, descriptions, required vs properties, empty enums and duplicates. Copy a CI contract gate.</p></figure>
     </div>
+  </section>
+  <section id="shipped-tools">
+    <h2>Latest open-source tools</h2><p><a href="https://github.com/rxlee123/mcp-migration-report">mcp-migration-report</a> CLI and <a href="https://github.com/rxlee123/vscode-mcp-manifest-guard">VS Code MCP Manifest Guard</a> are available alongside the <a href="https://rxlee123.github.io/tools/">interactive tools</a> and <a href="https://rxlee3.gumroad.com/l/qklfjg">$39 Complete Suite</a>.</p>
   </section>
   <section id="guides">
     <h2>Engineering Guides</h2>

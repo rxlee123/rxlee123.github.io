@@ -44,7 +44,11 @@ pre.yaml { margin: 0; overflow-x: auto; font: .82rem/1.55 ui-monospace, monospac
 .note { font-size: .85rem }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap: 1rem }
 @media (prefers-color-scheme: light) {
-  .panel { background: #e5edf9 }
+  .panel { background: #e5edf9; color: #172033 }
+  .panel h1, .panel h2, .panel p, .panel label { color: #26334a }
+  .panel summary { color: #284b89 }
+  .panel button.ghost { color: #284b89; border-color: #8ea3c3 }
+  .compare textarea { color: #172033; border-color: #b9c8df }
   input, select, textarea, .stat, pre.yaml { background: white }
   button:hover { background: var(--paper); color: white }
   .cta { background: #fff0dc }
@@ -79,4 +83,35 @@ button:disabled { opacity: .55; cursor: not-allowed }
 @media (max-width: 54rem) {
   .tool, .cta { grid-template-columns: 1fr }
   textarea { min-height: 14rem }
+}
+/* MCP migration diff */
+.inline-code { display: inline; margin: 0; padding: .05rem .3rem; font-size: .88em; background: #080f20; border-radius: .25rem }
+.verdict { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: .6rem; font-weight: 700; color: var(--paper); background: #080f20; border-left: 4px solid var(--ice); max-width: none }
+.verdict.breaking { border-left-color: #ff7a8a }
+.verdict.warning { border-left-color: var(--gold) }
+.sev-badge { display: inline-block; padding: .1rem .5rem; border-radius: 99rem; font: 800 .72rem/1.5 system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap }
+.sev-badge.breaking { background: #6b2232; color: #ffd0d8 }
+.sev-badge.warning { background: #5c4413; color: #ffe2b0 }
+.sev-badge.safe { background: #1e5c46; color: #b8ffe0 }
+.filters { margin: 1.2rem 0 0 }
+.filters button[aria-pressed=true] { background: var(--ice); color: var(--ink) }
+#rows .mono { font-family: ui-monospace, monospace; overflow-wrap: anywhere }
+#rows td:nth-child(n+4) { font: .78rem/1.4 ui-monospace, monospace; color: var(--muted); max-width: 14rem; overflow-wrap: anywhere }
+.checklist-head { margin-top: 1.8rem }
+.checklist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .5rem }
+.checklist li { display: flex; gap: .7rem; align-items: flex-start; background: #080f20; border-radius: .5rem; padding: .65rem .8rem; font-size: .88rem }
+.checklist input { width: 1.05rem; height: 1.05rem; flex: none; margin-top: .2rem; accent-color: var(--ice) }
+.checklist li.done > span { text-decoration: line-through; color: var(--muted) }
+@media (prefers-color-scheme: light) {
+  .inline-code, .verdict, .checklist li { background: white }
+  .verdict { color: #172033 }
+  .checklist li { color: #172033 }
+  .sev-badge.breaking { background: #ffd9df; color: #7d1029 }
+  .sev-badge.warning { background: #ffe9c7; color: #6b3a00 }
+  .sev-badge.safe { background: #d3f5e6; color: #0d5a3c }
+}
+@media print {
+  header, footer, .cta, .tool > .compare, .presets, .row, .tool-hero, .yaml-head button, .note { display: none !important }
+  .tool { display: block }
+  .panel { background: none; padding: 0 }
 }

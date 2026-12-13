@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP tools/list Breaking-Change Diff &amp; Migration Checklist · RannyX</title>
+  <meta name="description" content="Compare two MCP tools/list exports in your browser. Find removed or renamed tools, new required parameters and narrowed types, then copy a PR comment or download an offline HTML report.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-migration-diff.html">
+  <meta property="og:title" content="MCP tools/list Breaking-Change Diff">
+  <meta property="og:description" content="Paste two MCP tools/list exports and see what breaks for clients. Runs locally, no uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-migration-diff.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="mcp-schema-linter.html">MCP linter</a><a href="../guides/mcp-schema-migrations.html">Migration guide</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / MCP migration diff</p>
+    <h1>MCP tools/list Breaking-Change Diff</h1>
+    <p>Will your next MCP server release break agents that already call it? Paste the old and new <code class="inline-code">tools/list</code> exports. Each change is classified as BREAKING, WARNING or NON-BREAKING and turned into an upgrade checklist. Your schemas stay in this tab.</p>
+  </div>
+  <div class="tool">
+    <div class="panel compare">
+      <h2>tools/list exports</h2>
+      <div class="presets"><button class="ghost" id="breaking">Breaking v1→v2 Migration</button><button class="ghost" id="safe">Safe Additive Release</button><button class="ghost" id="swap">Swap before/after</button></div>
+      <label>Before tools/list · JSON<textarea id="before" spellcheck="false"></textarea></label>
+      <label>After tools/list · JSON<textarea id="after" spellcheck="false"></textarea></label>
+      <p class="msg" id="msg" role="status"></p>
+      <details><summary>Accepted input shapes</summary>
+        <p>A bare array of tools, a <code class="inline-code">{"tools": [...]}</code> result, a full JSON-RPC response with <code class="inline-code">result.tools</code>, or an agent-ci-mcp-server <code class="inline-code">{"manifest": ...}</code> snapshot.</p>
+        <p>Rules match <a href="https://github.com/rxlee123/mcp-migration-report">mcp-migration-report</a> v1.0.0. A removed and an added tool count as a rename when schema, description and name similarity reach 0.75. <code class="inline-code">$ref</code>, <code class="inline-code">oneOf</code> and <code class="inline-code">anyOf</code> are not resolved.</p>
+      </details>
+    </div>
+    <div class="panel" id="results">
+      <div class="yaml-head"><h2>Client impact</h2><button id="copyMd">Copy PR comment</button></div>
+      <p class="verdict" id="verdict" role="status"></p>
+      <div class="stats">
+        <div class="stat"><span>Tools</span><strong id="toolCount"></strong></div>
+        <div class="stat bad"><span>Breaking</span><strong id="nBreaking"></strong></div>
+        <div class="stat warn"><span>Warning</span><strong id="nWarning"></strong></div>
+        <div class="stat"><span>Non-breaking</span><strong id="nSafe"></strong></div>
+      </div>
+      <div class="presets filters" role="group" aria-label="Filter by severity">
+        <button class="ghost" data-filter="ALL" id="fAll">All</button><button class="ghost" data-filter="BREAKING">Breaking</button><button class="ghost" data-filter="WARNING">Warning</button><button class="ghost" data-filter="NON-BREAKING">Non-breaking</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Tool</th><th>Change</th><th>Before</th><th>After</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="yaml-head checklist-head"><h2>Upgrade checklist</h2><button class="ghost" id="print">Print checklist</button></div>
+      <p class="note" id="progress"></p>
+      <ol class="checklist" id="checklist"></ol>
+      <p class="note" id="emptyChecklist" hidden>Nothing to do: no breaking changes or warnings.</p>
+      <div class="row"><button id="exportHtml">Download offline HTML report</button><button class="ghost" id="exportMd">Download Markdown</button></div>
+      <p class="note">The HTML report is one file with no external requests. Ticked checklist items are carried into both exports.</p>
+      <p class="note">Gate releases in CI: <code class="inline-code">pip install git+https://github.com/rxlee123/mcp-migration-report@v1</code>, then <code class="inline-code">mcp-migration-report before.json after.json</code> exits 2 on breaking changes.</p>
+    </div>
+  </div>
+  <aside class="cta">
+    <div><h2>Run the same diff on every pull request</h2><p>mcp-migration-report is a free MIT CLI with the same rules, an exit code for CI and a self-contained HTML report. For MCP linting, agent evals, cost and RAG gates, get the full suite.</p></div>
+    <div class="links"><a class="button" href="https://github.com/rxlee123/mcp-migration-report">mcp-migration-report on GitHub</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="analysis.js"></script>
+<script src="mcp-migration-diff.js"></script>
+</body>
+</html>
