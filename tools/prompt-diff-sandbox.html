@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt &amp; JSON Schema Diff Sandbox · Breaking Changes for LLM Outputs · RannyX</title>
+  <meta name="description" content="Compare two prompt versions and their JSON output schemas in your browser. Find missing {{variables}}, dropped safety constraints, token deltas, breaking schema tightening and invalid sample model output, then export a Markdown or offline HTML report.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/prompt-diff-sandbox.html">
+  <meta property="og:title" content="Prompt &amp; JSON Schema Diff Sandbox">
+  <meta property="og:description" content="Paste a base and candidate prompt with JSON schemas and a sample model output. See breaking schema changes and validation failures. Runs locally, no uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/prompt-diff-sandbox.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="agent-eval-diff.html">Eval diff</a><a href="mcp-migration-diff.html">MCP migration</a><a href="https://github.com/rxlee123/prompt-diff-core/blob/main/docs/guides/prompt-diff-structured-output-ci.md">Prompt guide</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Prompt diff sandbox</p>
+    <h1>Prompt &amp; JSON Schema Diff Sandbox</h1>
+    <p>You tightened a prompt and the model silently dropped a field. Paste the base prompt, its JSON output schema, the candidate prompt, its schema and one sample model output. Each prompt, placeholder and schema change is classified as BREAKING, REVIEW or SAFE, and the sample output is validated against the candidate schema. Nothing leaves this tab.</p>
+  </div>
+  <div class="tool">
+    <div class="panel compare">
+      <h2>Prompt versions</h2>
+      <div class="presets"><button class="ghost" id="breaking">Breaking schema tightening</button><button class="ghost" id="variables">Missing {{context}} + dropped safety rule</button><button class="ghost" id="safe">Safe prompt refinement</button><button class="ghost" id="sampleBreak">Model output breaks schema</button></div>
+      <label>Base prompt<textarea id="basePrompt" spellcheck="false"></textarea></label>
+      <label>Base JSON output schema<textarea id="baseSchema" spellcheck="false"></textarea></label>
+      <label>Candidate prompt<textarea id="candidatePrompt" spellcheck="false"></textarea></label>
+      <label>Candidate JSON output schema<textarea id="candidateSchema" spellcheck="false"></textarea></label>
+      <label>Sample model output · JSON<textarea id="sample" spellcheck="false"></textarea></label>
+      <p class="msg" id="msg" role="status"></p>
+      <details><summary>What is compared</summary>
+        <p><b>Prompt:</b> every <code class="inline-code">{{variable}}</code> placeholder, plus each line and sentence that reads as an instruction or a safety constraint. A placeholder that disappears from the candidate, or a constraint that is no longer stated, is flagged BREAKING because the rendered prompt no longer guarantees it.</p>
+        <p><b>Schema:</b> removed properties, new required fields, narrowed enums, tightened types and bounds, and <code class="inline-code">additionalProperties</code> flips. Rules follow <a href="https://github.com/rxlee123/prompt-diff-core">prompt-diff-core</a> and the CI gate in <a href="https://github.com/rxlee123/prompt-diff-action">prompt-diff-action</a>. <code class="inline-code">$ref</code>, <code class="inline-code">oneOf</code> and <code class="inline-code">anyOf</code> are not resolved.</p>
+        <p><b>Sample output:</b> checked against the candidate schema only, the way your parser will see it in production. Token counts are estimated at characters ÷ 4.</p>
+      </details>
+    </div>
+    <div class="panel" id="results">
+      <div class="yaml-head"><h2>What breaks</h2><button id="copyMd">Copy Markdown</button></div>
+      <p class="verdict" id="verdict" role="status"></p>
+      <div class="stats">
+        <div class="stat"><span>Variables removed</span><strong id="nVars"></strong></div>
+        <div class="stat warn"><span>Constraints removed</span><strong id="nConstraints"></strong></div>
+        <div class="stat bad"><span>Breaking changes</span><strong id="nBreaks"></strong></div>
+        <div class="stat"><span>Sample output</span><strong id="nSample"></strong></div>
+      </div>
+      <p class="note" id="delta"></p>
+      <div class="table-wrap"><table><thead><tr><th>Severity</th><th>Area</th><th>Change</th><th>Base</th><th>Candidate</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="yaml-head checklist-head"><h2>Sample output vs candidate schema</h2></div>
+      <ol class="checklist" id="validation"></ol>
+      <p class="note" id="sampleNote"></p>
+      <div class="row"><button id="exportMd">Download Markdown report</button><button class="ghost" id="exportHtml">Download offline HTML report</button></div>
+      <p class="note">The HTML report is one file with inline CSS and no external requests. Both exports carry the full change table and every validation error.</p>
+      <h2>Gate prompts in CI</h2>
+      <pre class="yaml" id="yaml"></pre>
+      <p class="note">Store the prompts and schemas next to your code, then run <code class="inline-code">prompt-diff base.json candidate.json sample.json</code> in CI. It exits 2 on breaking schema changes or an invalid output sample.</p>
+    </div>
+  </div>
+  <aside class="cta">
+    <div><h2>Run the same diff on every pull request</h2><p>prompt-diff-core is a free MIT library with these rules and a CLI; <a href="https://github.com/rxlee123/prompt-diff-action">prompt-diff-action</a> wraps it as a GitHub Action. For MCP guardrails, evals, cost and RAG gates, take the whole suite or the <a href="https://rxlee3.gumroad.com/l/qbytca">$15 MCP Guard Kit</a>.</p></div>
+    <div class="links"><a class="button" href="https://github.com/rxlee123/prompt-diff-core">prompt-diff-core on GitHub</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="prompt-diff-sandbox.js"></script>
+</body>
+</html>
