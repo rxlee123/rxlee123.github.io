@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Token Cost &amp; Retry-Storm Budget Calculator · RannyX</title>
+  <meta name="description" content="Free browser calculator for LLM API spend. Estimate daily and monthly cost for GPT-4o, Claude Sonnet and Gemini 2.5 with cached tokens, retry rate and retry-storm waste, then copy a CI budget gate.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/llm-cost-calculator.html">
+  <meta property="og:title" content="LLM Token Cost &amp; Retry-Storm Budget Calculator">
+  <meta property="og:description" content="Estimate LLM API spend and retry waste in your browser. No sign-up, no tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/llm-cost-calculator.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="../#tools">Free tools</a><a href="rag-eval-sandbox.html">RAG evaluator</a><a href="mcp-schema-linter.html">MCP linter</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../#tools">Free tools</a> / LLM cost</p>
+    <h1>LLM Token Cost &amp; Retry-Storm Budget Calculator</h1>
+    <p>Estimate API spend from your traffic and token mix, then see how much a retry storm adds. Everything runs in your browser. Nothing is sent anywhere.</p>
+  </div>
+
+  <div class="tool">
+    <form class="panel" id="form" autocomplete="off">
+      <h2>Traffic &amp; pricing</h2>
+      <div class="fields">
+        <label>Model
+          <select id="model">
+            <option value="gpt-4o">GPT-4o</option>
+            <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
+            <option value="claude-3-7-sonnet" selected>Claude 3.7 Sonnet</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (≤200k prompt)</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="custom">Custom pricing</option>
+          </select>
+        </label>
+        <label>Requests / day <input id="requests" type="number" min="0" step="1" value="25000"></label>
+        <label>Avg input tokens <input id="input" type="number" min="0" step="1" value="2400"></label>
+        <label>Avg cached input tokens <input id="cached" type="number" min="0" step="1" value="1200"></label>
+        <label>Avg output tokens <input id="output" type="number" min="0" step="1" value="450"></label>
+        <label>Retry rate % <input id="retryRate" type="number" min="0" max="100" step="0.1" value="6"></label>
+        <label>Retry-storm multiplier <input id="storm" type="number" min="1" step="0.1" value="3"></label>
+        <label>Days / month <input id="days" type="number" min="1" max="31" step="1" value="30"></label>
+      </div>
+      <h2 style="margin-top:1.4rem">Price per 1M tokens (USD)</h2>
+      <div class="fields">
+        <label>Input <input id="pIn" type="number" min="0" step="0.001"></label>
+        <label>Cached input <input id="pCached" type="number" min="0" step="0.001"></label>
+        <label>Output <input id="pOut" type="number" min="0" step="0.001"></label>
+      </div>
+      <p class="note">Prices are list prices as of 2025 for standard (non-batch) calls. Edit them to match your contract; editing switches the model to Custom. Cached tokens are counted as a subset of input tokens.</p>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+
+    <div>
+      <div class="panel">
+        <h2>Estimated spend</h2>
+        <div class="stats">
+          <div class="stat"><span>Cost / request</span><strong id="oPerReq">–</strong></div>
+          <div class="stat"><span>Daily (no retries)</span><strong id="oDailyBase">–</strong></div>
+          <div class="stat warn"><span>Daily (with retries)</span><strong id="oDaily">–</strong></div>
+          <div class="stat warn"><span>Monthly (with retries)</span><strong id="oMonthly">–</strong></div>
+          <div class="stat bad"><span>Retry waste / month</span><strong id="oWaste">–</strong></div>
+          <div class="stat bad"><span>Retry share of spend</span><strong id="oShare">–</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Line item</th><th>Tokens / day</th><th>USD / day</th></tr></thead>
+            <tbody id="breakdown"></tbody>
+          </table>
+        </div>
+        <p class="note">Retry model: <em>retry rate</em> is the share of requests that fail at least once. Each failing request repeats <em>multiplier</em> extra attempts, and each wasted attempt is billed at full input and output tokens. That is a worst-case bound; many providers do not bill rate-limited (429) calls.</p>
+      </div>
+
+      <div class="panel" style="margin-top:1.4rem">
+        <div class="yaml-head"><h2>CI budget gate</h2><button type="button" class="ghost" id="copy">Copy YAML</button></div>
+        <pre class="yaml" id="yaml"></pre>
+        <p class="note">Runs the free MIT <a href="https://github.com/rxlee123/llm-cost-gate-action">llm-cost-gate-action</a> on your own JSONL call traces. The cost cap is your daily estimate scaled to a 1,000-call CI sample.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="cta">
+    <div><h2>Find the retry bursts in your real logs</h2><p>The LLM Cost &amp; Retry-Storm Profiler Pro Kit analyzes JSONL usage logs, compares p95 tokens and cost per request against a baseline and ships 122 tests.</p></div>
+    <div class="links"><a class="button" id="cta-kit" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a><a class="button alt" id="cta-suite" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Estimates only; check your provider's current pricing. <a href="../">All kits &amp; tools</a></footer>
+<script>
+(function () {
+  "use strict";
+  var PRICES = {
+    "gpt-4o": { name: "gpt-4o", input: 2.5, cached: 1.25, output: 10 },
+    "claude-3-5-sonnet": { name: "claude-3-5-sonnet-latest", input: 3, cached: 0.3, output: 15 },
+    "claude-3-7-sonnet": { name: "claude-3-7-sonnet-latest", input: 3, cached: 0.3, output: 15, extra: true },
+    "gemini-2.5-pro": { name: "gemini-2.5-pro", input: 1.25, cached: 0.125, output: 10 },
+    "gemini-2.5-flash": { name: "gemini-2.5-flash", input: 0.3, cached: 0.03, output: 2.5 }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var lastYaml = "";
+
+  function num(id) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function usd(v) {
+    if (v === 0) return "$0.00";
+    if (v < 0.01) return "$" + v.toFixed(5);
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function int(v) { return Math.round(v).toLocaleString("en-US"); }
+
+  function applyModel() {
+    var p = PRICES[$("model").value];
+    if (!p) return;
+    $("pIn").value = p.input;
+    $("pCached").value = p.cached;
+    $("pOut").value = p.output;
+  }
+
+  function calc() {
+    var req = num("requests"), inp = num("input"), cached = num("cached"), out = num("output");
+    var rate = Math.min(num("retryRate"), 100) / 100, storm = Math.max(num("storm"), 1), days = Math.max(num("days"), 1);
+    var pIn = num("pIn"), pCached = num("pCached"), pOut = num("pOut");
+    var msg = "";
+    if (cached > inp) { msg = "Cached tokens exceed input tokens; capped at the input count."; cached = inp; }
+    var perReq = ((inp - cached) * pIn + cached * pCached + out * pOut) / 1e6;
+    var wastedPerReq = (inp * pIn + out * pOut) / 1e6;
+    var wastedCalls = req * rate * storm;
+    var baseDaily = req * perReq;
+    var wasteDaily = wastedCalls * wastedPerReq;
+    var daily = baseDaily + wasteDaily;
+    var monthly = daily * days;
+    $("oPerReq").textContent = usd(perReq);
+    $("oDailyBase").textContent = usd(baseDaily);
+    $("oDaily").textContent = usd(daily);
+    $("oMonthly").textContent = usd(monthly);
+    $("oWaste").textContent = usd(wasteDaily * days);
+    $("oShare").textContent = daily > 0 ? (wasteDaily / daily * 100).toFixed(1) + "%" : "0.0%";
+    var rows = [
+      ["Uncached input", req * (inp - cached), req * (inp - cached) * pIn / 1e6],
+      ["Cached input", req * cached, req * cached * pCached / 1e6],
+      ["Output", req * out, req * out * pOut / 1e6],
+      ["Retry attempts (" + int(wastedCalls) + " calls)", wastedCalls * (inp + out), wasteDaily]
+    ];
+    var tb = $("breakdown");
+    tb.textContent = "";
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      [r[0], int(r[1]), usd(r[2])].forEach(function (c, i) {
+        var td = document.createElement("td");
+        if (i) td.className = "num";
+        td.textContent = c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    var cap = Math.max(daily / Math.max(req, 1) * 1000 * 1.2, 0.01);
+    var ratio = Math.min(Math.max(rate * storm / (1 + rate * storm) * 1.25, 0.05), 0.95);
+    var model = $("model").value;
+    var custom = model === "custom" || !!(PRICES[model] && PRICES[model].extra);
+    var priceName = PRICES[model] ? PRICES[model].name : "my-model";
+    var y = [
+      "# .github/workflows/llm-cost-gate.yml",
+      "name: LLM cost gate",
+      "on: [pull_request]",
+      "jobs:",
+      "  cost:",
+      "    runs-on: ubuntu-latest",
+      "    steps:",
+      "      - uses: actions/checkout@v5"
+    ];
+    if (custom) {
+      y.push(
+        "      - name: Write custom pricing (USD per 1M tokens)",
+        "        run: |",
+        "          echo '{\"" + priceName + "\": {\"input\": " + pIn + ", \"cached\": " + pCached + ", \"output\": " + pOut + "}}' > pricing.json"
+      );
+    }
+    y.push(
+      "      - uses: rxlee123/llm-cost-gate-action@v1",
+      "        id: gate",
+      "        with:",
+      "          trace-file: traces/ci-sample.jsonl   # 1,000 recorded calls",
+      "          max-total-cost-usd: '" + cap.toFixed(4) + "'",
+      "          max-retry-ratio: '" + ratio.toFixed(2) + "'",
+      "          max-p95-tokens-per-call: '" + Math.ceil((inp + out) * 1.5) + "'"
+    );
+    if (custom) y.push("          pricing-file: pricing.json");
+    y.push(
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always() && steps.gate.outputs.report-path != ''",
+      "        with:",
+      "          name: llm-cost-report",
+      "          path: ${{ steps.gate.outputs.report-path }}"
+    );
+    lastYaml = y.join("\n");
+    $("yaml").textContent = lastYaml;
+    $("msg").textContent = msg;
+  }
+
+  $("model").addEventListener("change", function () { applyModel(); calc(); });
+  ["pIn", "pCached", "pOut"].forEach(function (id) {
+    $(id).addEventListener("input", function () { $("model").value = "custom"; calc(); });
+  });
+  $("form").addEventListener("input", calc);
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("copy").addEventListener("click", function () {
+    var b = this;
+    function done(ok) { b.textContent = ok ? "Copied" : "Select and copy"; setTimeout(function () { b.textContent = "Copy YAML"; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(lastYaml).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+  applyModel();
+  calc();
+})();
+</script>
+</body>
+</html>

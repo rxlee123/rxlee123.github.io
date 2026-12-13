@@ -5,13 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RannyX AI &amp; MCP Engineering Kits</title>
   <meta name="description" content="Test MCP servers, replay agent traces and measure retrieval and LLM cost regressions locally. Explore MIT Python source and one-time Pro downloads from RannyX.">
+  <link rel="canonical" href="https://rxlee123.github.io/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="RannyX AI &amp; MCP Engineering Kits and Free Developer Tools">
+  <meta property="og:description" content="Free in-browser LLM cost calculator, RAG evaluator and MCP schema linter, plus MIT CI gates and Pro kits for MCP, RAG and LLM cost testing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:,">
 </head>
 <body>
 <header>
   <a class="brand" href="#top"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
-  <nav aria-label="Main"><a href="#guides">Guides</a><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
+  <nav aria-label="Main"><a href="#tools">Free tools</a><a href="#guides">Guides</a><a href="#actions">CI gates</a><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
 </header>
 <main id="top">
   <div class="hero">
@@ -32,6 +39,15 @@
       <a href="#rag">See the RAG evaluation kit</a>
     </figure>
   </div>
+  <section id="tools">
+    <h2>Interactive Free Tools</h2>
+    <p>Run these in your browser with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
+    <div class="tool-cards">
+      <figure><figcaption><a href="tools/llm-cost-calculator.html">LLM Token Cost &amp; Retry-Storm Calculator</a></figcaption><p>Estimate daily and monthly spend for GPT-4o, Claude Sonnet and Gemini 2.5, including cached tokens and retry waste. Copy a CI budget gate.</p></figure>
+      <figure><figcaption><a href="tools/rag-eval-sandbox.html">RAG Recall@k, MRR &amp; nDCG@k Evaluator</a></figcaption><p>Paste JSON or JSONL retrieval runs and get per-query Recall, Precision, Hit Rate, MRR and nDCG. Copy a CI quality gate.</p></figure>
+      <figure><figcaption><a href="tools/mcp-schema-linter.html">MCP Tool-Schema Contract Linter</a></figcaption><p>Paste a tools/list manifest and check names, descriptions, required vs properties, empty enums and duplicates. Copy a CI contract gate.</p></figure>
+    </div>
+  </section>
   <section id="guides">
     <h2>Engineering Guides</h2>
     <p>Reproduce each case with a free MIT project and a short Python example.</p>
@@ -67,6 +83,10 @@
     <article>
       <div><h3>Prompt Diff Structured Output Gate</h3><p>Validate LLM JSON outputs against a strict schema and flag schema breaks, missing keys, enum flips and type drift against a baseline.</p><code>uses: rxlee123/prompt-diff-action@v1</code></div>
       <div><a href="https://github.com/rxlee123/prompt-diff-action">Prompt diff workflow</a><a href="https://rxlee3.gumroad.com/l/qklfjg">Complete Suite · $39</a></div>
+    </article>
+    <article>
+      <div><h3>Agent Trace Loop &amp; Latency Gate</h3><p>Fail CI on repeated tool loops, slow traces, deep span trees and error spans in a local JSON or JSONL agent trace.</p><code>uses: rxlee123/agent-trace-action@v1</code></div>
+      <div><a href="https://github.com/rxlee123/agent-trace-action">Agent trace workflow</a><a href="https://rxlee3.gumroad.com/l/qklfjg">Complete Suite · $39</a></div>
     </article>
   </section>
   <aside id="bundle">

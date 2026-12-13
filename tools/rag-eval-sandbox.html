@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Recall@k, MRR &amp; nDCG@k Evaluator (Free, In-Browser) · RannyX</title>
+  <meta name="description" content="Paste JSON or JSONL retrieval runs and compute Recall@k, Precision@k, Hit Rate@k, MRR and nDCG@k per query in your browser. Copy a CI gate for the free rag-eval-action.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/rag-eval-sandbox.html">
+  <meta property="og:title" content="RAG Recall@k, MRR &amp; nDCG@k Evaluator">
+  <meta property="og:description" content="Score retrieval runs in your browser. No upload, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/rag-eval-sandbox.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="../#tools">Free tools</a><a href="llm-cost-calculator.html">LLM cost</a><a href="mcp-schema-linter.html">MCP linter</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../#tools">Free tools</a> / RAG evaluator</p>
+    <h1>RAG Recall@k, MRR &amp; nDCG@k Evaluator</h1>
+    <p>Paste ranked retrieval results with the expected document IDs. Metrics update as you type. Your data stays in this tab.</p>
+  </div>
+
+  <div class="tool">
+    <div class="panel">
+      <h2>Retrieval run (JSON array or JSONL)</h2>
+      <label for="data" class="note">Each case needs <code style="display:inline;padding:.1rem .3rem;margin:0">query_id</code>, <code style="display:inline;padding:.1rem .3rem;margin:0">expected_doc_ids</code> and <code style="display:inline;padding:.1rem .3rem;margin:0">retrieved_doc_ids</code> (ranked best first). <code style="display:inline;padding:.1rem .3rem;margin:0">latency_ms</code> is optional.</label>
+      <textarea id="data" spellcheck="false" style="margin-top:.7rem"></textarea>
+      <div class="row">
+        <label style="width:auto;grid-auto-flow:column;align-items:center">top-k
+          <select id="k" style="width:5rem"><option>1</option><option>3</option><option selected>5</option><option>10</option><option>20</option></select>
+        </label>
+        <button type="button" class="ghost" id="reset">Reset sample</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Macro averages @<span id="kLabel">5</span></h2>
+        <div class="stats">
+          <div class="stat"><span>Recall@k</span><strong id="mRecall">–</strong></div>
+          <div class="stat"><span>Precision@k</span><strong id="mPrecision">–</strong></div>
+          <div class="stat"><span>Hit Rate@k</span><strong id="mHit">–</strong></div>
+          <div class="stat warn"><span>MRR@k</span><strong id="mMrr">–</strong></div>
+          <div class="stat warn"><span>nDCG@k</span><strong id="mNdcg">–</strong></div>
+          <div class="stat bad"><span>Zero-hit queries</span><strong id="mZero">–</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Query</th><th>Recall</th><th>Prec.</th><th>RR</th><th>nDCG</th><th>First hit</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="note">Binary relevance. Recall = relevant found in top-k ÷ all expected. nDCG uses log2(rank+1) discounts against an ideal ranking of min(k, expected) hits. MRR is the reciprocal rank of the first relevant result within top-k, else 0.</p>
+      </div>
+
+      <div class="panel" style="margin-top:1.4rem">
+        <div class="yaml-head"><h2>CI quality gate</h2><button type="button" class="ghost" id="copy">Copy YAML</button></div>
+        <pre class="yaml" id="yaml"></pre>
+        <p class="note">Runs the free MIT <a href="https://github.com/rxlee123/rag-eval-action">rag-eval-action</a>. Thresholds default to 95% of the scores above, so a regression fails the pull request.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="cta">
+    <div><h2>Find out why recall dropped</h2><p>The RAG &amp; Chunking Eval Pro Kit compares chunk sizes with BM25 or TF-IDF, replays rankings from your own retriever and gates on Recall@k, MRR and nDCG. 98 tests.</p></div>
+    <div class="links"><a class="button" id="cta-kit" href="https://rxlee3.gumroad.com/l/svysul">RAG Eval Pro Kit · $19</a><a class="button alt" id="cta-suite" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script>
+(function () {
+  "use strict";
+  var SAMPLE = [
+    '{"query_id":"refund-window","expected_doc_ids":["policy-returns","faq-refunds"],"retrieved_doc_ids":["policy-returns","shipping-zones","faq-refunds","warranty","faq-billing"],"latency_ms":42}',
+    '{"query_id":"reset-2fa","expected_doc_ids":["kb-2fa-reset"],"retrieved_doc_ids":["kb-login","kb-2fa-reset","kb-sso","kb-account-recovery","kb-api-keys"],"latency_ms":38}',
+    '{"query_id":"api-rate-limits","expected_doc_ids":["docs-rate-limits","docs-429-retry","changelog-2025-03"],"retrieved_doc_ids":["docs-429-retry","docs-auth","docs-rate-limits","docs-pagination","blog-scaling"],"latency_ms":55}',
+    '{"query_id":"sso-saml-setup","expected_doc_ids":["kb-sso"],"retrieved_doc_ids":["kb-sso","kb-scim","kb-login","kb-2fa-reset","kb-roles"],"latency_ms":31}',
+    '{"query_id":"invoice-vat","expected_doc_ids":["billing-vat","billing-invoices"],"retrieved_doc_ids":["billing-plans","faq-billing","billing-invoices","billing-cards","billing-vat"],"latency_ms":47}',
+    '{"query_id":"export-gdpr-data","expected_doc_ids":["privacy-export"],"retrieved_doc_ids":["privacy-policy","kb-delete-account","docs-webhooks","faq-billing","kb-roles"],"latency_ms":63}'
+  ].join("\n");
+  var $ = function (id) { return document.getElementById(id); };
+  var lastYaml = "";
+
+  function parse(text) {
+    text = text.trim();
+    if (!text) throw new Error("Paste at least one retrieval case.");
+    var cases;
+    if (text.charAt(0) === "[") {
+      cases = JSON.parse(text);
+    } else if (text.charAt(0) === "{" && text.indexOf("\n") === -1) {
+      var one = JSON.parse(text);
+      cases = Array.isArray(one.cases) ? one.cases : [one];
+    } else {
+      cases = text.split(/\r?\n/).filter(function (l) { return l.trim(); }).map(function (l, i) {
+        try { return JSON.parse(l); } catch (e) { throw new Error("Line " + (i + 1) + ": " + e.message); }
+      });
+    }
+    if (!Array.isArray(cases) || !cases.length) throw new Error("Expected a non-empty array of cases.");
+    return cases.map(function (c, i) {
+      if (!c || typeof c !== "object") throw new Error("Case " + (i + 1) + " is not an object.");
+      var exp = c.expected_doc_ids, ret = c.retrieved_doc_ids;
+      if (!Array.isArray(exp) || !exp.length) throw new Error("Case " + (i + 1) + ": expected_doc_ids must be a non-empty array.");
+      if (!Array.isArray(ret)) throw new Error("Case " + (i + 1) + ": retrieved_doc_ids must be an array.");
+      return { id: String(c.query_id != null ? c.query_id : "case-" + (i + 1)), exp: exp.map(String), ret: ret.map(String) };
+    });
+  }
+
+  function score(c, k) {
+    var rel = {}, seen = {}, hits = 0, first = 0, dcg = 0;
+    c.exp.forEach(function (d) { rel[d] = true; });
+    var nRel = Object.keys(rel).length;
+    c.ret.slice(0, k).forEach(function (d, i) {
+      if (rel[d] && !seen[d]) {
+        seen[d] = true; hits++;
+        if (!first) first = i + 1;
+        dcg += 1 / Math.log2(i + 2);
+      }
+    });
+    var idcg = 0;
+    for (var i = 0; i < Math.min(k, nRel); i++) idcg += 1 / Math.log2(i + 2);
+    return { recall: hits / nRel, precision: hits / k, hit: hits ? 1 : 0, rr: first ? 1 / first : 0, ndcg: idcg ? dcg / idcg : 0, first: first };
+  }
+
+  function f4(v) { return v.toFixed(4); }
+
+  function run() {
+    var k = parseInt($("k").value, 10);
+    $("kLabel").textContent = k;
+    var cases;
+    try { cases = parse($("data").value); } catch (e) { $("msg").textContent = e.message; return; }
+    $("msg").textContent = "";
+    var sum = { recall: 0, precision: 0, hit: 0, rr: 0, ndcg: 0 }, zero = 0;
+    var tb = $("rows");
+    tb.textContent = "";
+    cases.forEach(function (c) {
+      var s = score(c, k);
+      Object.keys(sum).forEach(function (m) { sum[m] += s[m]; });
+      if (!s.hit) zero++;
+      var tr = document.createElement("tr");
+      [c.id, f4(s.recall), f4(s.precision), f4(s.rr), f4(s.ndcg), s.first ? "#" + s.first : "miss"].forEach(function (v, i) {
+        var td = document.createElement("td");
+        if (i) td.className = "num";
+        if (i === 5 && !s.first) td.className = "num sev-error";
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    var n = cases.length, avg = {};
+    Object.keys(sum).forEach(function (m) { avg[m] = sum[m] / n; });
+    $("mRecall").textContent = f4(avg.recall);
+    $("mPrecision").textContent = f4(avg.precision);
+    $("mHit").textContent = f4(avg.hit);
+    $("mMrr").textContent = f4(avg.rr);
+    $("mNdcg").textContent = f4(avg.ndcg);
+    $("mZero").textContent = zero + " / " + n;
+    function th(v) { return (Math.floor(v * 0.95 * 100) / 100).toFixed(2); }
+    lastYaml = [
+      "# .github/workflows/rag-eval.yml",
+      "name: RAG quality gate",
+      "on: [pull_request]",
+      "jobs:",
+      "  rag-eval:",
+      "    runs-on: ubuntu-latest",
+      "    steps:",
+      "      - uses: actions/checkout@v5",
+      "      # Produce eval/run.jsonl with your retriever first",
+      "      - uses: rxlee123/rag-eval-action@v1",
+      "        id: rag",
+      "        with:",
+      "          eval-file: eval/run.jsonl",
+      "          top-k: '" + k + "'",
+      "          min-recall-at-k: '" + th(avg.recall) + "'",
+      "          min-mrr: '" + th(avg.rr) + "'",
+      "          min-ndcg-at-k: '" + th(avg.ndcg) + "'",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always() && steps.rag.outputs.report-path != ''",
+      "        with:",
+      "          name: rag-eval-report",
+      "          path: ${{ steps.rag.outputs.report-path }}"
+    ].join("\n");
+    $("yaml").textContent = lastYaml;
+  }
+
+  var timer;
+  $("data").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+  $("k").addEventListener("change", run);
+  $("reset").addEventListener("click", function () { $("data").value = SAMPLE; run(); });
+  $("copy").addEventListener("click", function () {
+    var b = this;
+    function done(ok) { b.textContent = ok ? "Copied" : "Select and copy"; setTimeout(function () { b.textContent = "Copy YAML"; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(lastYaml).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+  $("data").value = SAMPLE;
+  run();
+})();
+</script>
+</body>
+</html>

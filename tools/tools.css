@@ -1,0 +1,49 @@
+/* Shared styles for RannyX free browser tools. No external assets. */
+.tool-hero { padding-block: clamp(2rem,5vw,3.5rem) 1rem }
+.tool-hero h1 { font-size: clamp(1.9rem,4.4vw,3.2rem) }
+.tool-hero p { max-width: 62ch; font-size: 1.08rem }
+.crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1rem }
+.crumbs a { color: var(--muted) }
+.tool { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 2rem; align-items: start; margin-block: 2rem }
+.tool > * { min-width: 0 }
+.panel { background: #15213c; border-radius: 1rem; padding: clamp(1rem,2.4vw,1.6rem); min-width: 0 }
+.panel h2 { font-size: 1.3rem; margin-bottom: 1rem }
+.fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: 1rem }
+label { display: grid; gap: .35rem; font-size: .9rem; color: var(--muted) }
+input, select, textarea, button { font: inherit; color: var(--paper); background: #080f20; border: 1px solid var(--rule); border-radius: .4rem; padding: .55rem .7rem; width: 100% }
+textarea { font: .82rem/1.45 ui-monospace, monospace; min-height: 20rem; resize: vertical; tab-size: 2 }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+button { cursor: pointer; width: auto; background: var(--ice); color: var(--ink); font-weight: 750; border: 0; padding: .6rem 1rem }
+button.ghost { background: transparent; color: var(--ice); border: 1px solid var(--rule) }
+button:hover { background: white; color: var(--ink) }
+.row { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem }
+.stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(9.5rem,100%),1fr)); gap: .8rem }
+.stat { background: #080f20; border-radius: .6rem; padding: .8rem 1rem; border-left: 3px solid var(--ice) }
+.stat.warn { border-left-color: var(--gold) }
+.stat.bad { border-left-color: #ff7a8a }
+.stat span { display: block; font-size: .8rem; color: var(--muted) }
+.stat strong { display: block; font: 700 1.35rem/1.2 ui-monospace, monospace; margin-top: .2rem }
+.table-wrap { overflow-x: auto; margin-top: 1.2rem }
+table { width: 100%; border-collapse: collapse; font-size: .86rem }
+th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--rule); vertical-align: top }
+th { color: var(--muted); font-weight: 600 }
+td.num { font-family: ui-monospace, monospace; white-space: nowrap }
+.badge { display: inline-block; padding: .3rem .8rem; border-radius: 99rem; font-weight: 800; font-size: .9rem; letter-spacing: .02em }
+.badge.pass { background: #1e5c46; color: #b8ffe0 }
+.badge.fail { background: #6b2232; color: #ffd0d8 }
+.sev-error { color: #ff9aa8; font-weight: 700 }
+.sev-warning { color: var(--gold); font-weight: 700 }
+.msg { margin-top: .8rem; font-size: .9rem; color: var(--gold); min-height: 1.4em }
+pre.yaml { margin: 0; overflow-x: auto; font: .82rem/1.55 ui-monospace, monospace; color: var(--ice); background: #080f20; padding: 1rem; border-radius: .4rem; white-space: pre }
+.yaml-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .7rem; flex-wrap: wrap }
+.yaml-head h2 { margin: 0 }
+.cta { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center; background: #2b2640; border-left: 4px solid var(--gold); padding: 1.5rem; margin-block: 2.5rem; border-radius: 0 .6rem .6rem 0 }
+.cta h2 { font-size: 1.4rem }
+.cta .links { display: flex; flex-wrap: wrap; gap: .8rem }
+.button.alt { background: var(--gold) }
+.note { font-size: .85rem }
+.tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap: 1rem }
+@media (max-width: 54rem) {
+  .tool, .cta { grid-template-columns: 1fr }
+  textarea { min-height: 14rem }
+}

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Tool-Schema Linter: Validate tools/list Manifests in Your Browser · RannyX</title>
+  <meta name="description" content="Free MCP tools/list linter. Paste a JSON-RPC manifest and check tool names, descriptions, inputSchema required vs properties, empty enums and duplicate names. Copy a CI gate for mcp-contract-lint-action.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-schema-linter.html">
+  <meta property="og:title" content="MCP Tool-Schema JSON-RPC Contract Linter">
+  <meta property="og:description" content="Lint MCP tools/list manifests in your browser. No upload, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-schema-linter.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="../#tools">Free tools</a><a href="llm-cost-calculator.html">LLM cost</a><a href="rag-eval-sandbox.html">RAG evaluator</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="../#tools">Free tools</a> / MCP linter</p>
+    <h1>MCP Tool-Schema Contract Linter</h1>
+    <p>Paste the result of an MCP <code style="display:inline;padding:.1rem .35rem;margin:0">tools/list</code> call, either the raw JSON-RPC response or its <code style="display:inline;padding:.1rem .35rem;margin:0">result</code>. The sample below has two contract bugs. Findings update as you edit.</p>
+  </div>
+
+  <div class="tool">
+    <div class="panel">
+      <h2>tools/list manifest</h2>
+      <textarea id="data" spellcheck="false" aria-label="MCP tools/list JSON"></textarea>
+      <div class="row">
+        <label style="width:auto;grid-auto-flow:column;align-items:center;gap:.5rem"><input type="checkbox" id="strict" checked style="width:auto"> Missing descriptions are errors</label>
+        <button type="button" class="ghost" id="reset">Reset sample</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="yaml-head"><h2>Result</h2><span class="badge" id="badge">–</span></div>
+        <div class="stats">
+          <div class="stat"><span>Tools checked</span><strong id="sTools">–</strong></div>
+          <div class="stat bad"><span>Errors</span><strong id="sErrors">–</strong></div>
+          <div class="stat warn"><span>Warnings</span><strong id="sWarnings">–</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Severity</th><th>Tool</th><th>Rule</th><th>Finding</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="note">Rules: tool names match <code style="display:inline;padding:.1rem .3rem;margin:0">^[A-Za-z0-9_-]{1,64}$</code>, names are unique, tools and properties have descriptions, <code style="display:inline;padding:.1rem .3rem;margin:0">inputSchema</code> is an object schema, every <code style="display:inline;padding:.1rem .3rem;margin:0">required</code> key exists in <code style="display:inline;padding:.1rem .3rem;margin:0">properties</code>, enums are non-empty and unique, and property types are valid JSON Schema types.</p>
+      </div>
+
+      <div class="panel" style="margin-top:1.4rem">
+        <div class="yaml-head"><h2>CI contract gate</h2><button type="button" class="ghost" id="copy">Copy YAML</button></div>
+        <pre class="yaml" id="yaml"></pre>
+        <p class="note">Runs the free MIT <a href="https://github.com/rxlee123/mcp-contract-lint-action">mcp-contract-lint-action</a>, which also flags breaking changes against a baseline snapshot.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="cta">
+    <div><h2>Ship an MCP server that passes on day one</h2><p>The MCP Server Production Starter Kit scaffolds a Python server and tests its JSON-RPC behavior over stdio and HTTP. 79 tests and 20 HTTP contract checks.</p></div>
+    <div class="links"><a class="button" id="cta-kit" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Server Starter Kit · $19</a><a class="button alt" id="cta-suite" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script>
+(function () {
+  "use strict";
+  var SAMPLE = JSON.stringify({
+    jsonrpc: "2.0",
+    id: 1,
+    result: {
+      tools: [
+        {
+          name: "search_issues",
+          description: "Search issues in a repository by text query and state.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              repo: { type: "string", description: "owner/name" },
+              query: { type: "string", description: "Full-text query" },
+              state: { type: "string", description: "Issue state filter", "enum": ["open", "closed", "all"] }
+            },
+            required: ["repo", "query"]
+          }
+        },
+        {
+          name: "create_issue",
+          description: "Open a new issue with a title and optional body.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              repo: { type: "string", description: "owner/name" },
+              title: { type: "string", description: "Issue title" },
+              body: { type: "string", description: "Markdown body" }
+            },
+            required: ["repo", "title", "labels"]
+          }
+        },
+        {
+          name: "set_priority",
+          description: "Set the priority label on an issue.",
+          inputSchema: {
+            type: "object",
+            properties: {
+              issue: { type: "integer", description: "Issue number" },
+              priority: { type: "string", description: "Priority level", "enum": [] }
+            },
+            required: ["issue", "priority"]
+          }
+        }
+      ]
+    }
+  }, null, 2);
+  var NAME_RE = /^[A-Za-z0-9_-]{1,64}$/;
+  var TYPES = ["string", "number", "integer", "boolean", "object", "array", "null"];
+  var $ = function (id) { return document.getElementById(id); };
+  var lastYaml = "";
+
+  function isObj(v) { return v !== null && typeof v === "object" && !Array.isArray(v); }
+
+  function extractTools(doc) {
+    if (Array.isArray(doc)) return doc;
+    if (!isObj(doc)) throw new Error("Expected a JSON object.");
+    if (doc.error) throw new Error("This is a JSON-RPC error response, not a tools/list result.");
+    var r = isObj(doc.result) ? doc.result : doc;
+    if (!Array.isArray(r.tools)) throw new Error("No tools array found. Paste a tools/list response or its result.");
+    return r.tools;
+  }
+
+  function lintSchema(add, tool, schema, path, strict) {
+    if (!isObj(schema)) { add("error", tool, "schema-object", path + " must be a JSON Schema object."); return; }
+    if (schema.type !== undefined) {
+      var ts = Array.isArray(schema.type) ? schema.type : [schema.type];
+      ts.forEach(function (t) { if (TYPES.indexOf(t) === -1) add("error", tool, "schema-type", path + ".type \"" + t + "\" is not a JSON Schema type."); });
+    }
+    if (schema["enum"] !== undefined) {
+      if (!Array.isArray(schema["enum"])) add("error", tool, "enum-array", path + ".enum must be an array.");
+      else if (!schema["enum"].length) add("error", tool, "enum-empty", path + ".enum is empty, so no value can ever validate.");
+      else {
+        var seen = {};
+        schema["enum"].forEach(function (v) {
+          var key = JSON.stringify(v);
+          if (seen[key]) add("warning", tool, "enum-duplicate", path + ".enum repeats " + key + ".");
+          seen[key] = true;
+        });
+      }
+    }
+    var props = schema.properties;
+    if (props !== undefined && !isObj(props)) add("error", tool, "properties-object", path + ".properties must be an object.");
+    if (schema.required !== undefined) {
+      if (!Array.isArray(schema.required)) add("error", tool, "required-array", path + ".required must be an array of strings.");
+      else schema.required.forEach(function (key) {
+        if (typeof key !== "string") add("error", tool, "required-array", path + ".required contains a non-string.");
+        else if (!isObj(props) || !Object.prototype.hasOwnProperty.call(props, key)) add("error", tool, "required-missing", path + ".required lists \"" + key + "\" but properties does not define it. Clients cannot send a valid call.");
+      });
+    }
+    if (isObj(props)) {
+      Object.keys(props).forEach(function (key) {
+        var p = props[key], pp = path + ".properties." + key;
+        if (isObj(p) && (typeof p.description !== "string" || !p.description.trim())) add("warning", tool, "property-description", pp + " has no description; models guess its meaning.");
+        lintSchema(add, tool, p, pp, strict);
+      });
+    }
+    if (isObj(schema.items)) lintSchema(add, tool, schema.items, path + ".items", strict);
+  }
+
+  function lint(tools, strict) {
+    var out = [];
+    function add(sev, tool, rule, text) { out.push({ sev: sev, tool: tool, rule: rule, text: text }); }
+    var names = {};
+    tools.forEach(function (t, i) {
+      var label = isObj(t) && typeof t.name === "string" && t.name ? t.name : "#" + (i + 1);
+      if (!isObj(t)) { add("error", label, "tool-object", "Tool entry must be an object."); return; }
+      if (typeof t.name !== "string" || !t.name) add("error", label, "name-required", "Tool has no name.");
+      else {
+        if (!NAME_RE.test(t.name)) add("error", label, "name-format", "Name must match ^[A-Za-z0-9_-]{1,64}$.");
+        if (names[t.name]) add("error", label, "name-duplicate", "Duplicate tool name; clients will call the wrong tool.");
+        names[t.name] = true;
+      }
+      if (typeof t.description !== "string" || !t.description.trim()) add(strict ? "error" : "warning", label, "description", "Tool has no description.");
+      else if (t.description.trim().length < 12 || /^(todo|tbd|description|n\/a)$/i.test(t.description.trim())) add("warning", label, "description-placeholder", "Description is too short or a placeholder.");
+      if (t.inputSchema === undefined) add("error", label, "input-schema", "inputSchema is required by the MCP spec.");
+      else {
+        if (isObj(t.inputSchema) && t.inputSchema.type !== "object") add("error", label, "input-schema-type", "inputSchema.type must be \"object\".");
+        lintSchema(add, label, t.inputSchema, "inputSchema", strict);
+      }
+    });
+    return out;
+  }
+
+  function run() {
+    var tools;
+    try { tools = extractTools(JSON.parse($("data").value)); }
+    catch (e) {
+      $("msg").textContent = e.message;
+      $("badge").textContent = "INVALID JSON"; $("badge").className = "badge fail";
+      return;
+    }
+    $("msg").textContent = "";
+    var findings = lint(tools, $("strict").checked);
+    var errors = findings.filter(function (f) { return f.sev === "error"; }).length;
+    $("sTools").textContent = tools.length;
+    $("sErrors").textContent = errors;
+    $("sWarnings").textContent = findings.length - errors;
+    $("badge").textContent = errors ? "FAIL" : "PASS";
+    $("badge").className = "badge " + (errors ? "fail" : "pass");
+    var tb = $("rows");
+    tb.textContent = "";
+    if (!findings.length) {
+      var tr0 = document.createElement("tr"), td0 = document.createElement("td");
+      td0.colSpan = 4; td0.textContent = "No findings. The contract looks clean."; tr0.appendChild(td0); tb.appendChild(tr0);
+    }
+    findings.forEach(function (f) {
+      var tr = document.createElement("tr");
+      [f.sev, f.tool, f.rule, f.text].forEach(function (v, i) {
+        var td = document.createElement("td");
+        if (i === 0) td.className = "sev-" + f.sev;
+        if (i === 2) td.className = "num";
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    lastYaml = [
+      "# .github/workflows/mcp-contract.yml",
+      "name: MCP contract lint",
+      "on: [pull_request]",
+      "jobs:",
+      "  lint:",
+      "    runs-on: ubuntu-latest",
+      "    steps:",
+      "      - uses: actions/checkout@v5",
+      "      # Save your server's tools/list response to contracts/tools.json",
+      "      - uses: rxlee123/mcp-contract-lint-action@v1",
+      "        id: lint",
+      "        with:",
+      "          manifest-file: 'contracts/*.json'",
+      "          strict-descriptions: '" + ($("strict").checked ? "true" : "false") + "'",
+      "          max-tools: '" + Math.max(100, tools.length) + "'",
+      "          # baseline-file: baseline/tools.json",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()",
+      "        with:",
+      "          name: mcp-contract-report",
+      "          path: mcp-contract-report.json"
+    ].join("\n");
+    $("yaml").textContent = lastYaml;
+  }
+
+  var timer;
+  $("data").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+  $("strict").addEventListener("change", run);
+  $("reset").addEventListener("click", function () { $("data").value = SAMPLE; run(); });
+  $("copy").addEventListener("click", function () {
+    var b = this;
+    function done(ok) { b.textContent = ok ? "Copied" : "Select and copy"; setTimeout(function () { b.textContent = "Copy YAML"; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(lastYaml).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+  $("data").value = SAMPLE;
+  run();
+})();
+</script>
+</body>
+</html>

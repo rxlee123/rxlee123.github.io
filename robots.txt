@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://rxlee123.github.io/sitemap.xml
