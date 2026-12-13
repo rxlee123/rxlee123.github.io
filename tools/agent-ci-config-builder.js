@@ -22,25 +22,25 @@
 
   var SERVERS = [
     { key: "agent-ci", name: "agent-ci", label: "Agent CI MCP Server",
-      registry: "io.github." + GH + "/agent-ci-mcp-server", image: "ghcr.io/" + GH + "/agent-ci-mcp-server:1.0.2" },
+      registry: "io.github." + GH + "/agent-ci-mcp-server", image: "ghcr.io/" + GH + "/agent-ci-mcp-server:1.0.3" },
     { key: "mcp-guard", name: "mcp-guard", label: "MCP Guard MCP Server",
-      registry: "io.github." + GH + "/mcp-guard-mcp-server", image: "ghcr.io/" + GH + "/mcp-guard-mcp-server:1.0.1" },
+      registry: "io.github." + GH + "/mcp-guard-mcp-server", image: "ghcr.io/" + GH + "/mcp-guard-mcp-server:1.0.2" },
     { key: "rag-eval", name: "rag-eval", label: "RAG Eval MCP Server",
-      registry: "io.github." + GH + "/rag-eval-mcp-server", image: "ghcr.io/" + GH + "/rag-eval-mcp-server:1.0.2" },
+      registry: "io.github." + GH + "/rag-eval-mcp-server", image: "ghcr.io/" + GH + "/rag-eval-mcp-server:1.0.3" },
     { key: "mcp-migration-report", name: "mcp-migration-report", label: "MCP Migration Report",
-      registry: "io.github." + GH + "/mcp-migration-report", image: "ghcr.io/" + GH + "/mcp-migration-report:1.0.4" },
+      registry: "io.github." + GH + "/mcp-migration-report", image: "ghcr.io/" + GH + "/mcp-migration-report:1.0.5" },
     { key: "repomemguard", name: "repomemguard", label: "RepoMemGuard",
-      registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.3" },
+      registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.4" },
     { key: "llm-cost", name: "llm-cost", label: "LLM Cost MCP Server",
-      registry: "io.github." + GH + "/llm-cost-mcp-server", image: "ghcr.io/" + GH + "/llm-cost-mcp-server:1.0.2" },
+      registry: "io.github." + GH + "/llm-cost-mcp-server", image: "ghcr.io/" + GH + "/llm-cost-mcp-server:1.0.3" },
     { key: "prompt-diff", name: "prompt-diff", label: "Prompt Diff MCP Server",
-      registry: "io.github." + GH + "/prompt-diff-mcp-server", image: "ghcr.io/" + GH + "/prompt-diff-mcp-server:1.0.1" },
+      registry: "io.github." + GH + "/prompt-diff-mcp-server", image: "ghcr.io/" + GH + "/prompt-diff-mcp-server:1.0.2" },
     { key: "agent-trace", name: "agent-trace", label: "Agent Trace MCP Server",
-      registry: "io.github." + GH + "/agent-trace-mcp-server", image: "ghcr.io/" + GH + "/agent-trace-mcp-server:1.0.3" },
+      registry: "io.github." + GH + "/agent-trace-mcp-server", image: "ghcr.io/" + GH + "/agent-trace-mcp-server:1.0.4" },
     { key: "mcp-server-starter", name: "mcp-server-starter", label: "MCP Server Starter Core",
-      registry: "io.github." + GH + "/mcp-server-starter-core", image: "ghcr.io/" + GH + "/mcp-server-starter-core:1.0.4" },
+      registry: "io.github." + GH + "/mcp-server-starter-core", image: "ghcr.io/" + GH + "/mcp-server-starter-core:1.0.5" },
     { key: "agent-eval", name: "agent-eval", label: "Agent Eval MCP Server",
-      registry: "io.github." + GH + "/agent-eval-mcp-server", image: "ghcr.io/" + GH + "/agent-eval-mcp-server:1.0.4" }
+      registry: "io.github." + GH + "/agent-eval-mcp-server", image: "ghcr.io/" + GH + "/agent-eval-mcp-server:1.0.5" }
   ];
 
   var PRESETS = {
