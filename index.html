@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RannyX AI &amp; MCP Engineering Kits</title>
+  <meta name="description" content="Test MCP servers, replay agent traces and measure retrieval and LLM cost regressions locally. Explore MIT Python source and one-time Pro downloads from RannyX.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="#kits">Kits</a><a href="#compare">Core vs Pro</a><a href="#monitors">Data monitors</a></nav>
+</header>
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1>AI &amp; MCP<br>Engineering Kits</h1>
+      <p>Catch changes in tool calls, retrieval quality and token costs before you merge. Run the checks locally or in CI with MIT-licensed Python source.</p>
+      <a class="button" href="#kits">Explore five kits</a>
+    </div>
+    <figure>
+      <figcaption>What happens when chunks shrink?</figcaption>
+      <p>BM25 retrieval on 40 synthetic queries</p>
+      <div class="legend"><span>64 tokens</span><span>2 tokens</span></div>
+      <dl>
+        <dt>Recall@5</dt><dd><i style="width:100%"></i>1.0000</dd><dd><i style="width:85%"></i>0.8500</dd>
+        <dt>MRR@5</dt><dd><i style="width:97.5%"></i>0.9750</dd><dd><i style="width:44.75%"></i>0.4475</dd>
+        <dt>nDCG@5</dt><dd><i style="width:98.47%"></i>0.9847</dd><dd><i style="width:52.86%"></i>0.5286</dd>
+      </dl>
+      <a href="#rag">See the RAG evaluation kit</a>
+    </figure>
+  </div>
+  <aside id="bundle">
+    <div><h2>Complete Engineering Suite Bundle</h2><p>All five Pro kits in one download. Individual prices total $91.</p></div>
+    <a class="button" href="https://rxlee3.gumroad.com/l/qklfjg">Buy all five on Gumroad · $39</a>
+  </aside>
+  <section id="kits">
+    <h2>Choose a kit</h2>
+    <p>One-time prices in USD. Commands run from the matching Pro download after installation. Test counts cover each kit’s own release suite.</p>
+    <article id="guard">
+      <div><h3>MCP Guard &amp; Eval Pro Kit</h3><p>Check tool requests against your policy and review the results in an HTML scorecard.</p><code>python -m mcp_guard.cli eval --json eval.json</code></div>
+      <div><strong>125 tests · 71 vectors</strong><a class="button" href="https://rxlee3.gumroad.com/l/qbytca">Buy on Gumroad · $15</a><a href="https://github.com/rxlee123/mcp-guard-core">Free MCP Guard Core</a></div>
+    </article>
+    <article id="agent">
+      <div><h3>AgentEval CI Pro Kit</h3><p>Replay recorded agent traces. Check tool order and set budgets for tokens, latency and estimated spend.</p><code>agent-eval-pro init suite.json<br>agent-eval-pro run suite.json --html scorecard.html</code></div>
+      <div><strong>97 tests · 40 cases</strong><a class="button" href="https://rxlee3.gumroad.com/l/zslfej">Buy on Gumroad · $19</a><a href="https://github.com/rxlee123/agent-eval-core">Free AgentEval Core</a></div>
+    </article>
+    <article id="starter">
+      <div><h3>MCP Server Production Starter Kit</h3><p>Scaffold a Python server and test its JSON-RPC behavior over stdio and HTTP. The local reference server needs a deployment boundary for public use.</p><code>mcp-starter-pro selftest</code></div>
+      <div><strong>79 tests · 20 HTTP contract checks</strong><a class="button" href="https://rxlee3.gumroad.com/l/cjxqmp">Buy on Gumroad · $19</a><a href="https://github.com/rxlee123/mcp-server-starter-core">Free MCP Server Starter Core</a></div>
+    </article>
+    <article id="cost">
+      <div><h3>LLM Cost &amp; Retry-Storm Profiler Pro Kit</h3><p>Find bursts of retries in JSONL usage logs. Compare p95 input tokens and estimated cost per request against a baseline.</p><code>llm-cost-pro analyze fixtures/baseline.jsonl</code></div>
+      <div><strong>122 tests</strong><a class="button" href="https://rxlee3.gumroad.com/l/qnrdk">Buy on Gumroad · $19</a><a href="https://github.com/rxlee123/llm-cost-core">Free LLM Cost Core</a></div>
+    </article>
+    <article id="rag">
+      <div><h3>RAG &amp; Chunking Eval Pro Kit</h3><p>Compare chunk sizes using BM25 or TF-IDF. Gate changes on Recall@k, MRR and nDCG, or replay rankings from your own retriever.</p><code>rag-eval-pro init demo<br>rag-eval-pro eval --gold demo/gold.jsonl --corpus demo/corpus.jsonl --strategy fixed --size 64 -o demo/base.json</code></div>
+      <div><strong>98 tests</strong><a class="button" href="https://rxlee3.gumroad.com/l/svysul">Buy on Gumroad · $19</a><a href="https://github.com/rxlee123/rag-eval-core">Free RAG Eval Core</a></div>
+    </article>
+  </section>
+  <section id="compare">
+    <h2>Free Core vs Pro</h2>
+    <p>Both use the MIT license. You can modify, redistribute and use the code commercially. Retain the copyright and license notices in copies or substantial portions.</p>
+    <div class="pair">
+      <div><h3>Free Core</h3><p>Start with <a href="https://github.com/rxlee123/mcp-guard-core">MCP Guard</a> for basic tool policies or <a href="https://github.com/rxlee123/agent-eval-core">AgentEval</a> to check a recorded sequence of tool names.</p></div>
+      <div><h3>Pro downloads</h3><p>Pay once for the expanded source, test fixtures, reports and CI examples. You run the tools yourself. Hosting and provider credits are excluded.</p></div>
+    </div>
+  </section>
+  <section id="monitors">
+    <h2>Open-source data monitors</h2>
+    <p>Six separate projects on GitHub. No kit purchase required.</p>
+    <ul>
+      <li><a href="https://github.com/rxlee123/public-grants-opportunity-monitor">Grants.gov opportunities</a></li>
+      <li><a href="https://github.com/rxlee123/clinicaltrials-monitor">ClinicalTrials.gov studies</a></li>
+      <li><a href="https://github.com/rxlee123/us-federal-register-monitor">US Federal Register rules</a></li>
+      <li><a href="https://github.com/rxlee123/openfda-recall-monitor">openFDA recalls</a></li>
+      <li><a href="https://github.com/rxlee123/openalex-research-monitor">OpenAlex research</a></li>
+      <li><a href="https://github.com/rxlee123/pypi-npm-package-monitor">PyPI and npm packages</a></li>
+    </ul>
+  </section>
+</main>
+<footer>RannyX · Built with AI assistance. Checkout takes place on Gumroad. <a href="#top">Back to top</a></footer>
+</body>
+</html>

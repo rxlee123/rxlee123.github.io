@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --ink: #0d1529;
+  --paper: #f2f6ff;
+  --muted: #c0cce1;
+  --rule: #354461;
+  --ice: #8ee6ff;
+  --gold: #ffc16e;
+  background: var(--ink);
+  color: var(--paper);
+  font: 1rem/1.55 system-ui, sans-serif;
+  scroll-padding-top: 1rem;
+}
+* { box-sizing: border-box }
+body { width: min(90%, 70rem); margin: auto; overflow-wrap: anywhere }
+a { color: var(--ice); text-underline-offset: .25em }
+a:hover { color: white }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px }
+header, nav, aside, footer, .brand, .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem }
+header, aside, footer { justify-content: space-between; padding-block: 1.4rem }
+header { border-bottom: 1px solid var(--rule) }
+.brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -.05em; gap: .6rem; color: white; text-decoration: none }
+svg { color: var(--ice) }
+nav { column-gap: clamp(1rem,3vw,3rem) }
+nav a { color: var(--muted); text-decoration: none }
+nav a:hover { text-decoration: underline }
+.hero, article, .pair, ul { display: grid; gap: 2rem }
+.hero { grid-template-columns: 1.25fr 1fr; align-items: center; padding-block: clamp(2.6rem,6vw,6rem) }
+h1,h2,h3,figcaption { margin: 0; line-height: 1.12; letter-spacing: -.035em }
+h1 { font-size: clamp(2rem,4.85vw,3.85rem); letter-spacing: -.055em }
+h2 { font-size: clamp(1.8rem,4vw,2.6rem) }
+h3, aside h2 { font-size: 1.45rem }
+p,footer { color: var(--muted); max-width: 70ch }
+p { margin: .7rem 0 0 }
+.hero > div p { max-width: 45ch; margin: 1.4rem 0 1.8rem; font-size: 1.14rem }
+.button { display: inline-block; padding: .8rem 1.2rem; border-radius: .45rem; background: var(--ice); color: var(--ink); font-weight: 750; text-decoration: none; text-align: center }
+.button:hover { background: white; color: var(--ink) }
+figure { margin: 0; background: #15213c; border-radius: 1rem; padding: clamp(1rem,2.6vw,2rem); font-size: .92rem }
+figcaption { font-size: 1.3rem; font-weight: 700 }
+figure p { margin-top: .3rem }
+.legend { margin-top: 1rem }
+.legend span::before { content: ''; display: inline-block; width: .72rem; height: .72rem; margin-right: .45rem; background: var(--ice) }
+.legend span + span::before, dd + dd i { background: var(--gold) }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .7rem; font: .85rem/1.1 ui-monospace, monospace; margin: 1.4rem 0 }
+dt { grid-row: span 2; align-self: center }
+dd { margin: 0; display: grid; grid-template-columns: 1fr 6ch; gap: .65rem; align-items: center }
+dd + dd:not(:last-child), dt:not(:last-of-type) { margin-bottom: .8rem }
+i { display: block; height: .7rem; background: var(--ice) }
+aside { background: #2b2640; border-left: 4px solid var(--gold); padding: 1.65rem }
+aside p { margin-top: .35rem }
+[data-checkout] { color: var(--gold); font-weight: 650 }
+section { margin-block: 4rem }
+section > p { margin-bottom: 2rem }
+article { grid-template-columns: 1fr 18rem; align-items: center; padding: 2rem 0; border-top: 1px solid var(--rule) }
+article > div:last-child { display: grid; justify-items: start; gap: .9rem; font-size: .94rem }
+code { display: block; margin-top: 1rem; font: .91rem/1.6 ui-monospace, monospace; color: var(--ice); background: #080f20; padding: .9rem 1rem; border-radius: .4rem }
+.pair { grid-template-columns: 1fr 1fr }
+ul { padding: 0; list-style: none; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap: 1rem }
+footer { max-width: none; border-top: 1px solid var(--rule); font-size: .9rem }
+@media (max-width: 54rem) {
+  .hero, article, .pair { grid-template-columns: 1fr }
+  h1 { font-size: clamp(2rem,9vw,3.85rem) }
+  article { gap: 1.4rem }
+  nav { font-size: .93rem }
+  section { margin-block: 3rem }
+}
