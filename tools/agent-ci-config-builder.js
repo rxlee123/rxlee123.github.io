@@ -27,7 +27,7 @@
     { key: "rag-eval", name: "rag-eval", label: "RAG Eval MCP Server",
       registry: "io.github." + GH + "/rag-eval-mcp-server", image: "ghcr.io/" + GH + "/rag-eval-mcp-server:1.0.1" },
     { key: "mcp-migration-report", name: "mcp-migration-report", label: "MCP Migration Report",
-      registry: "io.github." + GH + "/mcp-migration-report", image: "ghcr.io/" + GH + "/mcp-migration-report:1.0.1" },
+      registry: "io.github." + GH + "/mcp-migration-report", image: "ghcr.io/" + GH + "/mcp-migration-report:1.0.2" },
     { key: "repomemguard", name: "repomemguard", label: "RepoMemGuard",
       registry: "io.github." + GH + "/repomemguard", image: "ghcr.io/" + GH + "/repomemguard:1.0.1" },
     { key: "llm-cost", name: "llm-cost", label: "LLM Cost MCP Server",
