@@ -12,6 +12,7 @@
   scroll-padding-top: 1rem;
 }
 * { box-sizing: border-box }
+pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere }
 body { width: min(90%, 70rem); margin: auto; overflow-wrap: anywhere }
 a { color: var(--ice); text-underline-offset: .25em }
 a:hover { color: white }

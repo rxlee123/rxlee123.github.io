@@ -66,6 +66,31 @@
     </figure>
   </section>
   <script src="quickstart.js" defer></script>
+  <section id="servers">
+    <h2>Official MCP Registry servers · ready for Docker</h2>
+    <p>Both servers are published in the <a href="https://registry.modelcontextprotocol.io/">Official MCP Registry</a> and available as public GHCR OCI images. Copy a command into your terminal, or use the client configuration in Claude Desktop or Cursor.</p>
+    <article id="agent-ci-server">
+      <h3>Agent CI MCP Server</h3>
+      <p><code>io.github.rxlee123/agent-ci-mcp-server</code> · <code>ghcr.io/rxlee123/agent-ci-mcp-server:1.0.0</code></p>
+      <p><a href="https://github.com/rxlee123/agent-ci-mcp-server">Source repository</a></p>
+      <pre><code>docker run -i --rm ghcr.io/rxlee123/agent-ci-mcp-server:1.0.0</code></pre>
+    </article>
+    <article id="mcp-guard-server">
+      <h3>MCP Guard</h3>
+      <p><code>io.github.rxlee123/mcp-guard-mcp-server</code> · <code>ghcr.io/rxlee123/mcp-guard-mcp-server:1.0.0</code></p>
+      <p><a href="https://github.com/rxlee123/mcp-guard-mcp-server">Source repository</a></p>
+      <pre><code>docker run -i --rm ghcr.io/rxlee123/mcp-guard-mcp-server:1.0.0</code></pre>
+    </article>
+    <h3>.mcp.json / Claude Desktop / Cursor</h3>
+    <p>Merge this <code>mcpServers</code> object into <code>.mcp.json</code>, Claude Desktop's <code>claude_desktop_config.json</code>, or Cursor's <code>.cursor/mcp.json</code>.</p>
+    <pre><code>{
+  "mcpServers": {
+    "agent-ci": { "command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/rxlee123/agent-ci-mcp-server:1.0.0"] },
+    "mcp-guard": { "command": "docker", "args": ["run", "-i", "--rm", "ghcr.io/rxlee123/mcp-guard-mcp-server:1.0.0"] }
+  }
+}</code></pre>
+    <p>Want expanded policies and evaluation workflows? Upgrade to <a href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard Pro · $15</a> or the <a href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Complete Suite · $39</a>.</p>
+  </section>
   <section id="tools">
     <h2>Interactive Free Tools</h2>
     <p>Try <a href="tools/">all seven browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
