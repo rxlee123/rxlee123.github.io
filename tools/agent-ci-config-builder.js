@@ -38,7 +38,7 @@
     { key: "agent-trace", name: "agent-trace", label: "Agent Trace MCP Server",
       registry: "io.github." + GH + "/agent-trace-mcp-server", image: "ghcr.io/" + GH + "/agent-trace-mcp-server:1.0.2" },
     { key: "mcp-server-starter", name: "mcp-server-starter", label: "MCP Server Starter Core",
-      registry: "io.github." + GH + "/mcp-server-starter-core", image: "ghcr.io/" + GH + "/mcp-server-starter-core:1.0.2" },
+      registry: "io.github." + GH + "/mcp-server-starter-core", image: "ghcr.io/" + GH + "/mcp-server-starter-core:1.0.3" },
     { key: "agent-eval", name: "agent-eval", label: "Agent Eval MCP Server",
       registry: "io.github." + GH + "/agent-eval-mcp-server", image: "ghcr.io/" + GH + "/agent-eval-mcp-server:1.0.3" }
   ];
