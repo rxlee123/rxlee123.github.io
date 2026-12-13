@@ -41,6 +41,8 @@
       <li><a href="https://github.com/rxlee123/llm-cost-core/blob/main/docs/guides/llm-cost-retry-storm-ci-gates.md">Catch a retry storm that passes a dollar budget</a></li>
       <li><a href="https://github.com/rxlee123/rag-eval-core/blob/main/docs/guides/rag-chunking-eval-ci-gates.md">Catch a chunking regression that Recall@3 and MRR miss</a></li>
       <li><a href="https://github.com/rxlee123/mcp-server-starter-core/blob/main/docs/guides/mcp-server-production-contracts.md">Check the same MCP tool contract over stdio and HTTP POST</a></li>
+      <li><a href="https://github.com/rxlee123/agent-trace-core/blob/main/docs/guides/agent-trace-flamegraph-debugging.md">Find the slow step in a multi-step agent tool loop</a> · <a href="https://gist.github.com/rxlee123/19b337175333c36934224767084049de">Gist</a></li>
+      <li><a href="https://github.com/rxlee123/prompt-diff-core/blob/main/docs/guides/prompt-diff-structured-output-ci.md">Catch structured-output regressions across prompt versions in CI</a> · <a href="https://gist.github.com/rxlee123/24abad096a56dc90cf65575911dace48">Gist</a></li>
     </ul>
   </section>
   <section id="actions">
@@ -61,6 +63,10 @@
     <article>
       <div><h3>MCP Contract Lint</h3><p>Lint MCP tools, resources and prompts and flag breaking input schema changes against a baseline.</p><code>uses: rxlee123/mcp-contract-lint-action@v1</code></div>
       <div><a href="https://github.com/rxlee123/mcp-contract-lint-action">MCP contract workflow</a><a href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Server Starter Kit · $19</a></div>
+    </article>
+    <article>
+      <div><h3>Prompt Diff Structured Output Gate</h3><p>Validate LLM JSON outputs against a strict schema and flag schema breaks, missing keys, enum flips and type drift against a baseline.</p><code>uses: rxlee123/prompt-diff-action@v1</code></div>
+      <div><a href="https://github.com/rxlee123/prompt-diff-action">Prompt diff workflow</a><a href="https://rxlee3.gumroad.com/l/qklfjg">Complete Suite · $39</a></div>
     </article>
   </section>
   <aside id="bundle">
