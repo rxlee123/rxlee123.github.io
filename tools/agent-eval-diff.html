@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent &amp; Prompt Eval Diff · Regression Analyzer · RannyX</title>
+  <meta name="description" content="Compare baseline and candidate agent eval JSON or JSONL by case ID. Find pass-rate, latency and token changes and export a Markdown CI report locally.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/agent-eval-diff.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="agent-trace-waterfall.html">Trace waterfall</a><a href="llm-cost-calculator.html">LLM cost</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Eval diff</p>
+    <h1>Agent &amp; Prompt Eval Diff</h1>
+    <p>Did a new prompt break a passing case? Paste two runs to compare outcomes, latency and tokens by case ID. Your data stays in this tab.</p>
+  </div>
+  <div class="tool">
+    <div class="panel compare">
+      <h2>Evaluation runs</h2>
+      <div class="presets"><button class="ghost" id="rag">Load RAG sample</button><button class="ghost" id="support">Load support sample</button></div>
+      <label>Baseline · JSON or JSONL<textarea id="baseline" spellcheck="false"></textarea></label>
+      <label>Candidate · JSON or JSONL<textarea id="candidate" spellcheck="false"></textarea></label>
+      <p class="msg" id="msg" role="status"></p>
+      <details><summary>Accepted case fields</summary>
+        <p>Paste an array, a cases or results object, or one case per line. Use a unique id or case_id and a boolean passed or pass (or status: “pass” / “fail”).</p>
+        <p>Optional: latency_ms and tokens (or total_tokens or input_tokens + output_tokens). Use non-negative numbers. Missing measurements are not treated as zero.</p>
+      </details>
+    </div>
+    <div class="panel" id="results">
+      <div class="yaml-head"><h2>Candidate vs baseline</h2><button id="export">Export Markdown</button></div>
+      <div class="stats">
+        <div class="stat"><span>Pass-rate change</span><strong id="passDelta"></strong><span id="rates"></span></div>
+        <div class="stat bad"><span>Pass → fail</span><strong id="regressions"></strong></div>
+        <div class="stat warn"><span>Mean latency Δ</span><strong id="latDelta"></strong></div>
+        <div class="stat warn"><span>Mean tokens Δ</span><strong id="tokDelta"></strong></div>
+      </div>
+      <p class="note" id="coverage"></p>
+      <div class="row"><label class="inline"><input type="checkbox" id="onlyRegressions">Show regressions only</label></div>
+      <div class="table-wrap"><table><thead><tr><th>Case</th><th>Outcome</th><th>Latency Δ</th><th>Tokens Δ</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="note">Deltas are candidate minus baseline on matched cases with both values. Pass rate uses percentage points (pp). The report includes all cases, even when filtered.</p>
+      <p class="note">Automate checks with the free <a href="https://github.com/rxlee123/agent-eval-action">AgentEval CI gate</a>.</p>
+    </div>
+  </div>
+  <aside class="cta">
+    <div><h2>Check tool order before you merge</h2><p>Replay agent traces, set token and latency budgets and generate a reviewable HTML scorecard with AgentEval CI Pro.</p></div>
+    <div class="links"><a class="button" href="https://rxlee3.gumroad.com/l/zslfej">AgentEval Pro Kit · $19</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="analysis.js"></script>
+<script src="agent-eval-diff.js"></script>
+</body>
+</html>

@@ -43,6 +43,39 @@ pre.yaml { margin: 0; overflow-x: auto; font: .82rem/1.55 ui-monospace, monospac
 .button.alt { background: var(--gold) }
 .note { font-size: .85rem }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap: 1rem }
+@media (prefers-color-scheme: light) {
+  .panel { background: #e5edf9 }
+  input, select, textarea, .stat, pre.yaml { background: white }
+  button:hover { background: var(--paper); color: white }
+  .cta { background: #fff0dc }
+  .sev-error { color: #9e193c }
+}
+.compare textarea { min-height: 10rem; margin-bottom: .8rem }
+input[type=checkbox] { width: auto; accent-color: var(--ice) }
+.inline { display: flex; align-items: center; gap: .4rem }
+button:disabled { opacity: .55; cursor: not-allowed }
+.presets { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem }
+.presets button { font-size: .9rem; padding: .45rem .8rem }
+.panel details { margin-top: 1rem; color: var(--muted); font-size: .9rem }
+.panel summary { color: var(--ice); cursor: pointer }
+.panel .fields { margin-top: .8rem }
+#rows td:first-child { min-width: 7rem }
+#rows .fixed { color: var(--ice); font-weight: 700 }
+#waterfall { margin: .8rem 0 }
+.span-row, .axis { display: grid; grid-template-columns: minmax(0, 34%) 1fr 5.8em; gap: .55rem; align-items: center; font-size: .82rem; text-align: left; padding: .5rem .3rem; width: 100% }
+.axis { color: var(--muted) }
+.axis span { display: flex; justify-content: space-between; gap: .35rem }
+.span-row { background: transparent; color: var(--paper); border-radius: .2rem; border-block: 1px solid var(--rule); margin-top: -1px; font-weight: 500 }
+.span-row:hover, .span-row[aria-pressed=true] { background: var(--ink); color: var(--ice) }
+.span-row[aria-pressed=true] { box-shadow: inset 3px 0 var(--ice) }
+.span-row span:first-child { padding-left: .3rem }
+.span-row span:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.track { background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 25%); padding: .3rem 0; border-right: 1px solid var(--rule) }
+.track i { min-width: 2px; border-radius: .15rem; position: relative }
+[data-category=Tool] i { background: var(--gold) }
+[data-category=Retrieval] i { background: #40b497 }
+[data-category=Other] i { background: var(--muted); opacity: .7 }
+#detail { min-height: 3rem; color: var(--paper) }
 @media (max-width: 54rem) {
   .tool, .cta { grid-template-columns: 1fr }
   textarea { min-height: 14rem }

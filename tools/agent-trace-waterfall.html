@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Trace Waterfall · Latency &amp; Token Profiler · RannyX</title>
+  <meta name="description" content="Inspect JSON or OpenTelemetry agent spans in a local waterfall. Profile LLM, tool and retrieval latency, estimate token cost and export a Markdown summary.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/agent-trace-waterfall.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="agent-eval-diff.html">Eval diff</a><a href="llm-cost-calculator.html">LLM cost</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Trace waterfall</p>
+    <h1>Agent Trace Waterfall</h1>
+    <p>Which call held up the answer? Inspect overlapping spans, compare latency by operation and estimate token costs. Your trace stays in this tab.</p>
+  </div>
+  <div class="tool">
+    <div class="panel">
+      <h2>Agent trace</h2>
+      <div class="presets"><button class="ghost" id="rag">Load RAG sample</button><button class="ghost" id="mcp">Load MCP sample</button></div>
+      <label>JSON spans or OpenTelemetry (OTLP JSON)<textarea id="data" spellcheck="false"></textarea></label>
+      <div class="fields">
+        <label>Input USD / 1M tokens<input id="inputPrice" type="number" min="0" step="any" value="2.5"></label>
+        <label>Output USD / 1M tokens<input id="outputPrice" type="number" min="0" step="any" value="10"></label>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <details><summary>Trace format and cost assumptions</summary>
+        <p>Provide one trace as an array, JSONL, a spans object or OTLP resourceSpans. Each span needs a name and start_ms plus duration_ms or end_ms, or startTimeUnixNano and endTimeUnixNano (decimal strings).</p>
+        <p>Set type to llm, tool or retrieval, or let the profiler infer it from operation and name. Token fields: input_tokens, output_tokens or gen_ai.usage.input_tokens and gen_ai.usage.output_tokens attributes.</p>
+        <p>Example rates are editable. Only reported input and output tokens count, across all spans. Omit parent rollups to avoid double counting. No cache discounts, tool fees or model-specific tiers.</p>
+      </details>
+    </div>
+    <div class="panel" id="results">
+      <div class="yaml-head"><h2>Latency &amp; tokens</h2><button id="export">Export Markdown</button></div>
+      <div class="stats">
+        <div class="stat"><span>Elapsed time</span><strong id="elapsed"></strong></div>
+        <div class="stat"><span>Input / output tokens</span><strong id="tokens"></strong></div>
+        <div class="stat warn"><span>Estimated cost</span><strong id="cost"></strong></div>
+      </div>
+      <p id="bottleneck"></p>
+      <div class="axis"><span>Span</span><span>0 ms<b id="end"></b></span><span>Duration</span></div>
+      <div id="waterfall" aria-label="Select a span to inspect it"></div>
+      <p class="note" role="status" id="detail"></p>
+      <div class="table-wrap"><table><thead><tr><th>Operation</th><th>Spans</th><th>Sum (ms)</th><th>Tokens</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="note">Select a bar for its timing and cost. Spans may overlap or contain other spans, so summed durations can exceed elapsed time. The bottleneck compares LLM, tool and retrieval totals only.</p>
+      <p class="note">Automate latency checks with the free <a href="https://github.com/rxlee123/agent-trace-action">Agent Trace CI gate</a>.</p>
+    </div>
+  </div>
+  <aside class="cta">
+    <div><h2>Catch retry storms in your usage logs</h2><p>Find bursts of retries and compare p95 input tokens and estimated cost per request against a baseline with LLM Cost Pro.</p></div>
+    <div class="links"><a class="button" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="analysis.js"></script>
+<script src="agent-trace-waterfall.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://rxlee123.github.io/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="RannyX AI &amp; MCP Engineering Kits and Free Developer Tools">
-  <meta property="og:description" content="Free in-browser LLM cost calculator, RAG evaluator and MCP schema linter, plus MIT CI gates and Pro kits for MCP, RAG and LLM cost testing.">
+  <meta property="og:description" content="Free in-browser agent eval diff, trace waterfall, LLM cost calculator, RAG evaluator and MCP schema linter, plus MIT CI gates and Pro kits.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rxlee123.github.io/">
   <meta name="twitter:card" content="summary">
@@ -41,8 +41,10 @@
   </div>
   <section id="tools">
     <h2>Interactive Free Tools</h2>
-    <p>Run these in your browser with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
+    <p>Try <a href="tools/">all five browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
     <div class="tool-cards">
+      <figure><figcaption><a href="tools/agent-eval-diff.html">Agent &amp; Prompt Eval Diff</a></figcaption><p>Compare two runs by case ID. See which answers regressed, how latency and tokens changed, and download a Markdown report for CI.</p></figure>
+      <figure><figcaption><a href="tools/agent-trace-waterfall.html">Agent Trace Waterfall</a></figcaption><p>Inspect overlapping LLM, retrieval and tool calls in a JSON or OpenTelemetry trace. Find slow spans and estimate token costs.</p></figure>
       <figure><figcaption><a href="tools/llm-cost-calculator.html">LLM Token Cost &amp; Retry-Storm Calculator</a></figcaption><p>Estimate daily and monthly spend for GPT-4o, Claude Sonnet and Gemini 2.5, including cached tokens and retry waste. Copy a CI budget gate.</p></figure>
       <figure><figcaption><a href="tools/rag-eval-sandbox.html">RAG Recall@k, MRR &amp; nDCG@k Evaluator</a></figcaption><p>Paste JSON or JSONL retrieval runs and get per-query Recall, Precision, Hit Rate, MRR and nDCG. Copy a CI quality gate.</p></figure>
       <figure><figcaption><a href="tools/mcp-schema-linter.html">MCP Tool-Schema Contract Linter</a></figcaption><p>Paste a tools/list manifest and check names, descriptions, required vs properties, empty enums and duplicates. Copy a CI contract gate.</p></figure>

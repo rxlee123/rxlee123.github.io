@@ -66,3 +66,15 @@ footer { max-width: none; border-top: 1px solid var(--rule); font-size: .9rem }
 }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap: 1rem }
 .tool-cards figcaption a { color: white }
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink: #f5f8ff; --paper: #0d1529; --muted: #394865;
+    --rule: #b6c5dc; --ice: #005e7b; --gold: #874800;
+  }
+  figure { background: #e5edf9 }
+  aside { background: #fff0dc }
+  code { background: white }
+  .brand, .tool-cards figcaption a, a:hover { color: var(--paper) }
+  .button:hover { background: var(--paper); color: white }
+}
