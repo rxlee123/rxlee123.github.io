@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- refreshed 2026-12-14 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rxlee123.github.io/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rxlee123.github.io/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://rxlee123.github.io/tools/llm-cost-calculator.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rxlee123.github.io/tools/rag-eval-sandbox.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rxlee123.github.io/tools/mcp-schema-linter.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -10,5 +10,5 @@
   <url><loc>https://rxlee123.github.io/tools/agent-trace-waterfall.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rxlee123.github.io/tools/mcp-migration-diff.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rxlee123.github.io/tools/prompt-diff-sandbox.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rxlee123.github.io/tools/agent-ci-config-builder.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rxlee123.github.io/tools/agent-ci-config-builder.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

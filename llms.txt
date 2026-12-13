@@ -10,10 +10,29 @@ RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and f
 ## Selected projects
 - RepoMemGuard: https://github.com/rxlee123/repomemguard
 - AgentGuard Sentry Trace: https://github.com/rxlee123/agentguard-sentry-trace
-- SEC EDGAR Monitor: https://github.com/{{SECRET_q6cjep4d}}/sec-edgar-monitor
-- arXiv Research Monitor: https://github.com/{{SECRET_q6cjep4d}}/arxiv-research-monitor
-- US Treasury Monitor: https://github.com/{{SECRET_q6cjep4d}}/us-treasury-monitor
+- SEC EDGAR Monitor: https://github.com/rxlee123/sec-edgar-monitor
+- arXiv Research Monitor: https://github.com/rxlee123/arxiv-research-monitor
+- US Treasury Monitor: https://github.com/rxlee123/us-treasury-monitor
 
 ## MCP Registry
 Ten public MCP servers are listed in the Official MCP Registry: https://registry.modelcontextprotocol.io/
-See the profile README for the complete server list and container image references: https://github.com/{{SECRET_q6cjep4d}}/{{SECRET_q6cjep4d}}#readme
+See the profile README for the complete server list and container image references: https://github.com/rxlee123/rxlee123#readme
+
+- `io.github.rxlee123/agent-ci-mcp-server` — `ghcr.io/rxlee123/agent-ci-mcp-server:1.0.2`
+- `io.github.rxlee123/mcp-guard-mcp-server` — `ghcr.io/rxlee123/mcp-guard-mcp-server:1.0.1`
+- `io.github.rxlee123/rag-eval-mcp-server` — `ghcr.io/rxlee123/rag-eval-mcp-server:1.0.2`
+- `io.github.rxlee123/mcp-migration-report` — `ghcr.io/rxlee123/mcp-migration-report:1.0.3`
+- `io.github.rxlee123/llm-cost-mcp-server` — `ghcr.io/rxlee123/llm-cost-mcp-server:1.0.1`
+- `io.github.rxlee123/prompt-diff-mcp-server` — `ghcr.io/rxlee123/prompt-diff-mcp-server:1.0.1`
+- `io.github.rxlee123/repomemguard` — `ghcr.io/rxlee123/repomemguard:1.0.1`
+- `io.github.rxlee123/agent-trace-mcp-server` — `ghcr.io/rxlee123/agent-trace-mcp-server:1.0.2`
+- `io.github.rxlee123/mcp-server-starter-core` — `ghcr.io/rxlee123/mcp-server-starter-core:1.0.4`
+- `io.github.rxlee123/agent-eval-mcp-server` — `ghcr.io/rxlee123/agent-eval-mcp-server:1.0.4`
+
+## Kits on Gumroad
+- 5-in-1 Complete Suite · $39: https://rxlee3.gumroad.com/l/qklfjg
+- MCP Guard Pro · $15: https://rxlee3.gumroad.com/l/qbytca
+- AgentEval Pro Kit · $19: https://rxlee3.gumroad.com/l/zslfej
+- MCP Server Production Starter Kit · $19: https://rxlee3.gumroad.com/l/cjxqmp
+- LLM Cost Pro Kit · $19: https://rxlee3.gumroad.com/l/qnrdk
+- RAG Eval Pro Kit · $19: https://rxlee3.gumroad.com/l/svysul
