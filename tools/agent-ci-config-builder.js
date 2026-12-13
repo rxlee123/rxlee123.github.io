@@ -33,11 +33,13 @@
     { key: "llm-cost", name: "llm-cost", label: "LLM Cost MCP Server",
       registry: "io.github." + GH + "/llm-cost-mcp-server", image: "ghcr.io/" + GH + "/llm-cost-mcp-server:1.0.0" },
     { key: "prompt-diff", name: "prompt-diff", label: "Prompt Diff MCP Server",
-      registry: "io.github." + GH + "/prompt-diff-mcp-server", image: "ghcr.io/" + GH + "/prompt-diff-mcp-server:1.0.0" }
+      registry: "io.github." + GH + "/prompt-diff-mcp-server", image: "ghcr.io/" + GH + "/prompt-diff-mcp-server:1.0.0" },
+    { key: "agent-trace", name: "agent-trace", label: "Agent Trace MCP Server",
+      registry: "io.github." + GH + "/agent-trace-mcp-server", image: "ghcr.io/" + GH + "/agent-trace-mcp-server:1.0.0" }
   ];
 
   var PRESETS = {
-    "preset-full": { python: "3.12", branches: "main, release/**", gates: ["agent-eval", "llm-cost", "rag-eval", "mcp-lint", "prompt-diff", "agent-trace"], servers: ["agent-ci", "mcp-guard", "rag-eval", "mcp-migration-report", "repomemguard", "llm-cost", "prompt-diff"] },
+    "preset-full": { python: "3.12", branches: "main, release/**", gates: ["agent-eval", "llm-cost", "rag-eval", "mcp-lint", "prompt-diff", "agent-trace"], servers: ["agent-ci", "mcp-guard", "rag-eval", "mcp-migration-report", "repomemguard", "llm-cost", "prompt-diff", "agent-trace"] },
     "preset-security": { python: "3.11", branches: "main", gates: ["mcp-lint", "llm-cost", "agent-trace"], servers: ["mcp-guard", "agent-ci"] },
     "preset-rag": { python: "3.13", branches: "main", gates: ["rag-eval", "prompt-diff"], servers: ["rag-eval"] }
   };
