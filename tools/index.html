@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free AI Agent, LLM, MCP &amp; RAG Browser Tools · RannyX</title>
-  <meta name="description" content="Ten free browser tools for agent evals, traces, LLM spend, RAG quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
+  <meta name="description" content="Eleven free browser tools for agent evals, traces, LLM spend, RAG quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://rxlee123.github.io/tools/">
   <meta property="og:title" content="Free AI Agent, LLM, MCP &amp; RAG Browser Tools · RannyX">
-  <meta property="og:description" content="Ten free browser tools for agent evals, traces, LLM spend, RAG quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
+  <meta property="og:description" content="Eleven free browser tools for agent evals, traces, LLM spend, RAG quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rxlee123.github.io/tools/">
   <script type="application/ld+json">
@@ -17,8 +17,8 @@
   "@type": "ItemList",
   "image": "https://rxlee123.github.io/assets/og-card.png",
   "name": "Free AI engineering browser tools",
-  "description": "Ten interactive in-browser AI, LLM, MCP and RAG tools. Compare agent evals, profile traces, estimate LLM spend, score RAG retrieval, simulate MCP Guard policies, lint MCP schemas, diff prompts and generate agent CI configs.",
-  "numberOfItems": 10,
+  "description": "Eleven interactive in-browser AI, LLM, MCP and RAG tools. Compare agent evals, profile traces, estimate LLM spend, score RAG retrieval, simulate MCP Guard policies, lint MCP schemas, diff prompts and generate agent CI configs.",
+  "numberOfItems": 11,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -79,6 +79,12 @@
       "position": 10,
       "name": "MCP Manifest Validator",
       "url": "https://rxlee123.github.io/tools/mcp-manifest-validator.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "LLM Prompt Diff & Regression Checker",
+      "url": "https://rxlee123.github.io/tools/prompt-diff-checker.html"
     }
   ]
 }
@@ -89,9 +95,9 @@
   <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 9 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 11 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
   <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
-  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 9 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 11 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
 </head>
 <body>
 <header>
@@ -102,7 +108,7 @@
   <div class="tool-hero">
     <p class="crumbs"><a href="../">Home</a> / Free tools</p>
     <h1>Free AI engineering tools</h1>
-    <p>Start with a sample, then try your own data. All ten tools run in this tab without uploads, accounts or third-party scripts.</p>
+    <p>Start with a sample, then try your own data. All eleven tools run in this tab without uploads, accounts or third-party scripts.</p>
   </div>
   <div class="tool-cards">
     <figure><figcaption><a href="agent-ci-config-builder.html">Agent CI Workflow Config Builder</a></figcaption><p>Pick a Python version, trigger branches, CI gates and MCP Registry servers. Copy or download a valid <code class="inline-code">agent-ci.yml</code> and <code class="inline-code">.mcp.json</code>.</p></figure>
@@ -113,6 +119,7 @@
     <figure><figcaption><a href="mcp-schema-linter.html">MCP Tool-Schema Contract Linter</a></figcaption><p>Check a tools/list response for duplicate names, inconsistent required fields and empty enums. Copy a CI contract gate.</p></figure>
     <figure><figcaption><a href="mcp-migration-diff.html">MCP Breaking-Change &amp; Migration Diff</a></figcaption><p>Compare tools/list exports, classify breaking schema changes, build an upgrade checklist and export offline reports.</p></figure>
     <figure><figcaption><a href="mcp-guard-policy-simulator.html">MCP Guard Policy Simulator</a></figcaption><p>Test an MCP call against an allowlist, argument rules and a byte budget. Inspect the verdict and copy the JSON policy.</p></figure>
+    <figure><figcaption><a href="prompt-diff-checker.html">LLM Prompt Diff &amp; Regression Checker</a></figcaption><p>Review prompt edits line by line. Flag changed refusal rules, tool instructions and missing variables, then copy a Markdown PR summary or JSON diff.</p></figure>
     <figure><figcaption><a href="prompt-diff-sandbox.html">Prompt &amp; JSON Schema Diff Sandbox</a></figcaption><p>Compare a base and candidate prompt with their JSON output schemas. Catch dropped {{variables}}, removed safety rules, tightened enums and invalid sample output.</p></figure>
     <figure><figcaption><a href="mcp-manifest-validator.html">MCP Manifest Validator</a></figcaption><p>Validate Registry server.json and Claude Desktop or Cursor configs for missing fields, unpinned images and hardcoded secrets.</p></figure>
   </div>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Prompt Diff &amp; Regression Checker · RannyX</title>
+  <meta name="description" content="Compare LLM system and user prompts line by line. Find dropped guardrails, JSON constraints, changed settings, token deltas and missing variables locally in your browser.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/prompt-diff-checker.html">
+  <meta property="og:title" content="LLM Prompt Diff &amp; Regression Checker · RannyX">
+  <meta property="og:description" content="Review prompt changes for safety, schema, settings and variable regressions. Copy a Markdown PR summary or a JSON diff without uploading your prompts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/prompt-diff-checker.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM Prompt Diff & Regression Checker","url":"https://rxlee123.github.io/tools/prompt-diff-checker.html","description":"Compare LLM prompts and flag safety, schema, settings and variable regressions locally in a browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/prompt-diff-checker.html","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"RannyX AI & MCP Engineering Kits","url":"https://rxlee123.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AgentEval CI Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/zslfej","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/zslfej","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    .panel { margin: 1rem 0; --add: #13382d; --del: #452637 }
+    .editors, .split .line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .editors { gap: 1rem }
+    .editors label { color: var(--paper); font-weight: 700; min-width: 0 }
+    .editors textarea { min-width: 0; margin: 0; min-height: 12rem }
+    .panel .note, .panel .filters { margin: .65rem 0 0 }
+    .panel .filters { margin-top: 0 }
+    .panel button.ghost:hover { background: var(--paper); color: var(--ink) }
+    .panel button[aria-pressed=true] { background: var(--ice); color: var(--ink) }
+    #metrics { font-variant-numeric: tabular-nums; margin-bottom: 1rem }
+    #risks { margin-bottom: 1rem }
+    .risk { padding: .45rem 0; border-bottom: 1px solid var(--rule) }
+    .risk .sev-badge { margin-right: .6rem }
+    #diff { margin: 0; max-height: 30rem; overflow: auto; background: var(--ink); border-radius: .4rem; font: .86rem/1.6 ui-monospace, monospace }
+    .cell { display: flex; gap: .5rem; padding: .2rem .55rem; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+    .split .cell + .cell { border-left: 1px solid var(--rule) }
+    .cell b { flex: none; color: var(--muted); font-weight: normal; user-select: none }
+    .add { background: var(--add) }
+    .del { background: var(--del) }
+    .cta .links { flex-direction: column }
+    @media (prefers-color-scheme: light) { .panel { --add: #c6f6db; --del: #ffdae2 } }
+    @media (max-width: 46rem) {
+      .editors { grid-template-columns: 1fr }
+      .editors textarea { font-size: 1rem; min-height: 9rem; height: 10rem }
+      .split .cell { display: block; padding: .3rem }
+      .split .cell b { display: block }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="prompt-diff-sandbox.html">Schema diff</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Prompt diff checker</p>
+    <h1>LLM Prompt Diff &amp; Regression Checker</h1>
+    <p>Paste two versions of your system or user prompt to see what changed. The comparison runs in this tab, without uploads or model calls.</p>
+  </div>
+  <noscript>Enable JavaScript to compare prompts in this tab.</noscript>
+  <section class="panel compare" aria-label="Prompt versions">
+    <div class="presets" role="group" aria-label="Load an example">
+      <button class="ghost" id="safeSample">Safe Refactor</button>
+      <button class="ghost" id="safetySample">Dropped Safety Guardrail Regression</button>
+      <button class="ghost" id="schemaSample">Broken JSON Schema + Missing Variable</button>
+    </div>
+    <div class="editors">
+      <label>Baseline prompt<textarea id="baseline" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+      <label>Candidate prompt<textarea id="candidate" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+    </div>
+  </section>
+  <section class="panel" aria-label="Prompt review">
+    <div class="yaml-head">
+      <h2>Regression signals</h2>
+      <div class="row filters" role="group" aria-label="Line diff layout">
+        <button class="ghost" id="unified" aria-pressed="true">Unified</button>
+        <button class="ghost" id="split" aria-pressed="false">Side by side</button>
+      </div>
+    </div>
+    <p id="summary" class="verdict" role="status"></p>
+    <p id="metrics"></p>
+    <div id="risks"></div>
+    <div id="diff" role="region" tabindex="0" aria-label="Prompt line diff"></div>
+    <p class="note">− Baseline &nbsp; + Candidate. Estimates use about four characters per token. English keyword checks can miss changes or flag equivalent rewrites. Verify with real test cases.</p>
+    <div class="row"><button id="copyMarkdown">Copy Markdown PR Summary</button><button class="ghost" id="copyJson">Copy JSON Diff</button></div>
+    <p class="note">Markdown includes findings and variable names. JSON includes the full prompt text.</p>
+    <p id="feedback" class="note" role="status"></p>
+    <textarea id="manual" aria-label="Report for manual copying" readonly hidden></textarea>
+  </section>
+  <aside class="cta">
+    <div><h2>Test the change in CI</h2><p>Replay agent traces and check tool order, latency and token budgets with AgentEval. The five-kit suite includes AgentEval. This prompt checker stays free.</p></div>
+    <div class="links"><a class="button" href="https://rxlee3.gumroad.com/l/zslfej">AgentEval CI Pro Kit · $19</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete Engineering Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="prompt-diff-checker.js?v=20261214"></script>
+</body>
+</html>
