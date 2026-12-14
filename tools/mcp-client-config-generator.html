@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>MCP Multi-Client Config Generator · RannyX</title>
+  <meta name="description" content="Generate MCP JSON for Claude Desktop, Cursor, VS Code, Windsurf and Cline. Pick ten pinned Docker images or add a custom stdio or HTTP server. No uploads.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-client-config-generator.html">
+  <meta property="og:title" content="MCP Multi-Client Config Generator · RannyX">
+  <meta property="og:description" content="Turn a selection of MCP servers into a ready-to-merge JSON file for five clients, entirely in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-client-config-generator.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Multi-Client Config Generator","url":"https://rxlee123.github.io/tools/mcp-client-config-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/mcp-client-config-generator.html","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Server Production Starter Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/cjxqmp","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/cjxqmp","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Guard & Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qbytca","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qbytca","price":"15","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/memccg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/memccg","price":"49","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    [hidden], .msg:empty { display: none !important }
+    header { padding-block: 1rem }
+    .tool-hero { padding-block: 1.6rem 0 }
+    .tool-hero h1 { font-size: clamp(1.9rem,3.8vw,2.8rem); text-wrap: balance }
+    .tool-hero p { max-width: 82ch; font-size: 1rem }
+    .tool { margin-block: 1.5rem; gap: 1.5rem }
+    .panel { margin: 0; padding: clamp(1rem,2vw,1.5rem) }
+    .row { margin: 0 }
+    .row h2 { margin: 0 auto 0 0; font-size: 1.17rem }
+    .row label { flex: 1; min-width: min(11rem,100%) }
+    .target { align-items: end; margin-bottom: 1.4rem }
+    button, select, input { font-size: 1rem }
+    button.ghost:hover { background: var(--paper); color: var(--ink) }
+    #presets { margin: .6rem 0 }
+    #presets label, .inline { display: flex; align-items: center; gap: .7rem; min-height: 2.6rem; cursor: pointer; border-top: 1px solid var(--rule) }
+    #presets label:has(:checked), .inline { font-weight: 700; color: var(--ice) }
+    #presets span { margin-left: auto; font: .85rem ui-monospace, monospace }
+    input[type=checkbox] { width: 1.1rem; height: 1.1rem; flex: none }
+    #customFields label { margin-top: .7rem }
+    #customFields textarea { min-height: 5rem }
+    #result { border-top: .25rem solid var(--ice) }
+    #result p { margin-bottom: .8rem }
+    #path { font: bold 1.03rem/1.35 ui-monospace, monospace }
+    #json { display: block; min-height: 0; height: clamp(16rem,44vh,28rem); color: var(--ice); line-height: 1.55; margin-bottom: 1rem; overflow-wrap: anywhere }
+    .panel .msg { color: var(--gold); font-weight: 650 }
+    .links .button { font-size: .95rem }
+    @media (min-width: 55rem) and (min-height: 44rem) { #result { position: sticky; top: 1rem } }
+    @media (min-width: 55rem) { .jump { display: none } }
+    @media (max-width: 30rem) { .target label { flex-basis: 100% } button { padding-inline: .7rem } }
+  </style>
+  <script defer src="mcp-client-config-generator.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav><a href="./">All tools</a><a href="../#servers">Server guide</a><a href="#kits">Pro kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <h1>MCP Multi-Client Config Generator</h1>
+    <p>Choose your client and servers, then copy the JSON. Switch clients without losing your selection. Nothing is uploaded or executed here.</p>
+  </div>
+  <noscript>Enable JavaScript to generate your config locally.</noscript>
+  <div class="tool">
+    <form class="panel" id="builder" autocomplete="off" spellcheck="false">
+      <div class="row target">
+        <label>Target client<select id="client">
+          <option value="claude">Claude Desktop</option><option value="cursor">Cursor</option><option value="vscode">VS Code</option><option value="windsurf">Windsurf</option><option value="cline">Cline</option>
+        </select></label>
+        <button type="button" class="ghost" id="reset">Reset</button>
+        <a class="jump" href="#result">View JSON</a>
+      </div>
+      <div class="row"><h2>Docker servers</h2><button type="button" class="ghost" id="toggle">Clear all</button></div>
+      <p class="note">Ten RannyX servers in the Official MCP Registry. Each preset needs Docker on your PATH.</p>
+      <div id="presets"></div>
+      <label class="inline"><input type="checkbox" id="custom" aria-controls="customFields">Add a custom server</label>
+      <div id="customFields" hidden>
+        <label>Server name<input id="name" placeholder="my-server" maxlength="100"></label>
+        <label>Transport<select id="transport"><option value="stdio">Local · stdio</option><option value="http">Remote · Streamable HTTP</option></select></label>
+        <div id="stdio">
+          <label>Command<input id="command" placeholder="node"></label>
+          <label>Arguments · one per line, no shell quotes<textarea id="args" rows="3" placeholder="/path/to/server.js&#10;--verbose"></textarea></label>
+          <label>Environment · one NAME=value per line<textarea id="env" rows="3" placeholder="LOG_LEVEL=info"></textarea></label>
+          <p class="note">Use placeholders, never real secrets. Values are exported literally. Check your client’s variable expansion rules.</p>
+          <p class="msg" role="alert" id="warning"></p>
+        </div>
+        <div id="http" hidden>
+          <label>Endpoint URL<input type="url" id="url" placeholder="https://example.org/mcp"></label>
+          <p class="note">Use HTTPS or local HTTP. Leave credentials out of the URL.</p>
+          <p id="bridge" class="note">Claude Desktop uses a stdio bridge here. Install a trusted version of mcp-remote on your PATH first, or use Claude’s Connectors settings instead.</p>
+        </div>
+      </div>
+      <p class="msg" id="error" role="alert"></p>
+    </form>
+    <section class="panel" id="result" aria-label="Generated config" tabindex="-1">
+      <div class="row"><h2 id="path"></h2><span class="note" id="count" role="status"></span></div>
+      <p class="note" id="hint"></p>
+      <textarea id="json" readonly spellcheck="false" aria-label="Generated JSON" placeholder="Complete the settings to generate JSON."></textarea>
+      <div class="row"><button id="copyJson">Copy JSON</button><button class="ghost" id="download">Download .json</button></div>
+      <p class="msg" role="status" id="feedback"></p>
+      <p class="note">Already have a config? Back it up and merge the server entries instead of replacing the file. Review commands before restarting your client.</p>
+    </section>
+  </div>
+  <aside id="kits" class="cta">
+    <div><h2>Building your own MCP server?</h2><p>Start with the production kit, check tool policies with Guard, or get both in the All-Access Suite.</p><p>Try the free <a href="mcp-manifest-validator.html">MCP Manifest Validator</a> for Claude Desktop and Cursor configs.</p></div>
+    <div class="links kits">
+      <a class="button" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Starter Kit · $19</a>
+      <a class="button" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard Kit · $15</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+      <a href="https://rxlee3.gumroad.com/l/qklfjg">Compare the 5-in-1 Suite · $39</a>
+    </div>
+  </aside>
+</main>
+</body>
+</html>
