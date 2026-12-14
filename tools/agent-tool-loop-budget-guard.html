@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Agent Tool-Loop Cost & Stop-Condition Guard Simulator · RannyX</title>
+<meta name="description" content="Model quadratic agent tool-loop token growth, costs, hard caps and stop conditions locally. No uploads or API calls.">
+<link rel="canonical" href="https://rxlee123.github.io/tools/agent-tool-loop-budget-guard.html">
+<meta property="og:title" content="AI Agent Tool-Loop Cost & Stop-Condition Guard Simulator · RannyX">
+<meta property="og:description" content="Simulate runaway tool loops and budget guards in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxlee123.github.io/tools/agent-tool-loop-budget-guard.html">
+<meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RannyX AI agent engineering toolkit with free browser tools and Pro kits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Tool-Loop Cost & Stop-Condition Guard Simulator · RannyX">
+<meta name="twitter:description" content="Simulate runaway tool loops and budget guards in your browser.">
+<meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+<meta name="twitter:image:alt" content="RannyX AI agent engineering toolkit with free browser tools and Pro kits.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Agent Tool-Loop Cost & Stop-Condition Guard Simulator","url":"https://rxlee123.github.io/tools/agent-tool-loop-budget-guard.html","description":"Model quadratic agent tool-loop token growth and stop conditions locally.","applicationCategory":"DeveloperApplication","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/agent-tool-loop-budget-guard.html","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Guard & Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qbytca","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qbytca","price":"15","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"LLM Cost & Retry-Storm Profiler Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qnrdk","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qnrdk","price":"19","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/memccg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/memccg","price":"49","priceCurrency":"USD"}}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../styles.css?v=20261214">
+<link rel="stylesheet" href="tools.css?v=20261214">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+<style>.tool{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.result{padding:.55rem 0;border-bottom:1px solid var(--rule)}.result span{display:block;color:var(--muted);font-size:.82rem}.result strong{font:700 1.15rem ui-monospace,monospace}.table-wrap{max-height:24rem;overflow:auto}#report{min-height:12rem}@media(max-width:54rem){.tool{grid-template-columns:1fr}}@media(max-width:24rem){.fields{grid-template-columns:1fr}}
+.tool-hero{padding-top:1rem}.tool-hero h1{font-size:clamp(1.8rem,3.5vw,2.7rem);text-wrap:balance}.tool{gap:1rem;margin-top:1rem}.panel{margin:0}.panel p{margin-bottom:.8rem}label,input{min-width:0}.fields label{align-content:end}.panel button.ghost:hover,button:hover,button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#curve{width:100%;height:8rem;display:block;border:solid var(--rule);border-width:0 0 1px 1px;background:repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),var(--rule) calc(25% - 1px) 25%)}
+#severity{margin-bottom:.5rem}#severity.warning{font-size:.9rem;padding:.3rem .8rem}.panel button.ghost[aria-pressed=true]{color:var(--ink)}.table-wrap{max-height:17rem}th{position:sticky;top:0;background:var(--ink)}td,th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr.blocked{color:var(--gold)}#saved{color:var(--ice)}#snippet{min-height:10rem}#feedback{min-height:1.5em}#error:empty{display:none}
+</style></head><body>
+<header>
+<a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="../#kits">Kits</a></nav></header>
+<main>
+<div class="tool-hero">
+<p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Agent economics</p>
+<h1>AI Agent Tool-Loop Cost, Quadratic Growth &amp; Stop-Condition Guard Simulator</h1><p>Find the first call your guard would block. All estimates stay in this tab. No uploads or API calls.</p></div>
+<div class="tool">
+<section class="panel" aria-label="Loop assumptions"><h2>Loop assumptions</h2>
+<div class="presets">
+<button class="ghost" id="normal">Normal 5-Step Task</button>
+<button class="ghost" id="quadratic">Quadratic Context-Growth Agent</button>
+<button class="ghost" id="runaway">Runaway 25-Step Tool Spiral</button></div>
+<div class="fields">
+<label>Planned steps<input id="planned_steps" required type="number" min="1" max="1000" value="5"></label>
+<label>Initial context tokens<input id="initial_context_tokens" required type="number" min="0" value="4000"></label>
+<label>Tokens added per step<input id="tokens_added_per_step" required type="number" min="0" value="500"></label>
+<label>Output tokens / step<input id="output_tokens_per_step" required type="number" min="0" value="300"></label>
+<label>Input $ / 1M tokens<input id="input_price_per_1m_usd" required type="number" min="0" step="any" value="3"></label>
+<label>Output $ / 1M tokens<input id="output_price_per_1m_usd" required type="number" min="0" step="any" value="15"></label>
+<label>Hard step cap<input id="hard_step_cap" required type="number" min="0" value="10"></label>
+<label>Hard USD budget cap<input id="hard_usd_budget_cap" required type="number" min="0" step="any" value="1"></label>
+<label>Monthly runs<input id="monthly_runs" required type="number" min="0" value="100"></label></div>
+<p id="error" class="msg" role="alert"></p>
+<div class="row">
+<button id="reset" class="ghost">Reset</button></div>
+<p class="note">Include retained outputs and tool results in tokens added. The entire prompt is billed each time. Example rates exclude caching, retries, tool fees and context limits.</p>
+<p class="note">After n steps, cumulative input = n × initial + added × n(n − 1)/2. Limits are inclusive; the step cap wins ties. Up to 1,000 steps and six decimal places for USD.</p></section>
+<section class="panel" aria-label="Guard results"><h2>Cost trajectory</h2>
+<div id="results">
+<div aria-live="polite"><span id="severity" class="badge"></span>
+<div class="fields">
+<div class="result"><span>Unguarded Run</span><strong id="full"></strong></div>
+<div class="result"><span>Budget-Guarded Run</span><strong id="guarded"></strong></div></div>
+<p id="reason"></p><strong id="saved"></strong></div>
+<p class="note">Cumulative USD by step · solid = guarded, dashed = skipped</p>
+<svg id="curve" viewBox="0 0 500 130" preserveAspectRatio="none" aria-hidden="true"><polyline id="future" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="6 5"/><polyline id="allowed" fill="none" stroke="var(--ice)" stroke-width="4"/></svg>
+<div class="table-wrap" tabindex="0" aria-label="Planned costs by step"><table><thead><tr><th>Step</th><th>Prompt</th><th>Σ input</th><th>Σ output</th><th>Σ USD</th><th>Guard</th></tr></thead><tbody id="steps"></tbody></table></div>
+<p class="note">Σ totals show the full plan. Runaway Risk means planned cost or steps exceed twice a limit. Otherwise a blocked call shows Budget Triggered. Completed runs show Quadratic Drift if retained context at least doubles cumulative input, else Safe.</p></div></section></div>
+<div class="panel"><h2>Export the simulation</h2>
+<p class="note">The Python example reserves the modeled charge before each call. In production use actual prompt sizes and enforce the output bound.</p>
+<div class="tool">
+<div>
+<label>Python stop condition<textarea readonly id="snippet" wrap="off"></textarea></label>
+<div class="row">
+<button id="copyPython">Copy Python</button></div></div>
+<div>
+<label>Run report<textarea id="report" readonly></textarea></label>
+<div class="row">
+<button id="copyReport">Copy report</button>
+<button class="ghost" id="markdown">Markdown</button>
+<button class="ghost" id="json">JSON</button></div></div></div>
+<p id="feedback" role="status"></p></div>
+<aside class="cta">
+<div><h2>Turn a cost ceiling into a production guard</h2><p>Ship explicit loop policy, MCP permissions and cost telemetry with the Pro kits.</p></div>
+<div class="links kits">
+<a class="button" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard Pro Kit · $15</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div></aside></main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="agent-tool-loop-budget-guard.js?v=20261214"></script></body></html>
