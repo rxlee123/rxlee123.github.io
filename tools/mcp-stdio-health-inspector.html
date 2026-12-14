@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP Stdio & Transport Health-Check Inspector · RannyX</title>
+<meta name="description" content="Check MCP startup latency, stdout framing, request IDs and tool schema size offline.">
+<link rel="canonical" href="https://rxlee123.github.io/tools/mcp-stdio-health-inspector.html">
+<meta property="og:title" content="MCP Stdio & Transport Health-Check Inspector · RannyX">
+<meta property="og:description" content="Check MCP startup latency, stdout framing, request IDs and tool schema size offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxlee123.github.io/tools/mcp-stdio-health-inspector.html">
+<meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RannyX AI agent engineering toolkit with free browser tools and Pro kits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP Stdio & Transport Health-Check Inspector · RannyX">
+<meta name="twitter:description" content="Check MCP startup latency, stdout framing, request IDs and tool schema size offline.">
+<meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+<meta name="twitter:image:alt" content="RannyX AI agent engineering toolkit with free browser tools and Pro kits.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Stdio & Transport Health-Check Inspector","url":"https://rxlee123.github.io/tools/mcp-stdio-health-inspector.html","description":"Check MCP startup latency, stdout framing, request IDs and tool schema size offline.","applicationCategory":"DeveloperApplication","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/mcp-stdio-health-inspector.html","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Guard & Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qbytca","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qbytca","price":"15","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Server Production Starter Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/cjxqmp","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/cjxqmp","price":"19","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/memccg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/memccg","price":"49","priceCurrency":"USD"}}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../styles.css?v=20261214">
+<link rel="stylesheet" href="tools.css?v=20261214">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+<style>.tool{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.result{padding:.55rem 0;border-bottom:1px solid var(--rule)}.result span{display:block;color:var(--muted);font-size:.82rem}.result strong{font:700 1.15rem ui-monospace,monospace}.table-wrap{max-height:24rem;overflow:auto}#report{min-height:12rem}@media(max-width:54rem){.tool{grid-template-columns:1fr}}@media(max-width:24rem){.fields{grid-template-columns:1fr}}
+.tool-hero{padding-top:1rem}.tool-hero h1{font-size:clamp(1.8rem,3.5vw,2.7rem);text-wrap:balance}.tool{gap:1rem;margin-top:1rem}.panel{margin:0}.panel p{margin-bottom:.8rem}label,input{min-width:0}.fields label{align-content:end}.panel button.ghost:hover,button:hover,button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#grade{color:var(--ice)}#grade.fail{color:var(--gold)}meter{width:100%;accent-color:var(--ice)}#log{min-height:20rem;white-space:pre;overflow:auto}#actions{padding-left:1.3rem}#actions li{margin:.6rem 0}#command{display:block;overflow-wrap:anywhere;margin-bottom:1rem}.panel{min-width:0}</style></head><body>
+<header><a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="../#kits">Kits</a></nav></header>
+<main><div class="tool-hero"><p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / MCP diagnostics</p>
+<h1>MCP Stdio &amp; Transport Health-Check Inspector</h1><p>Can your client discover tools? Replay one handshake locally. No uploads, server launches or API calls.</p></div>
+<div class="tool"><section class="panel"><h2>Transport capture</h2>
+<div class="presets" id="samples"><button class="ghost">Healthy</button><button class="ghost">Stdout banner</button><button class="ghost">Version / capability mismatch</button><button class="ghost">Large schema + timeout</button><button class="ghost">Notification + ID drift</button></div>
+<label for="log">Stdio transcript</label><textarea id="log" spellcheck="false"></textarea>
+<p>One JSON message per line. Prefix with stdin, stdout or stderr; use [120ms] for elapsed time since launch. Bare requests are client messages, bare results are server replies. Remove secrets before pasting.</p>
+<div class="fields"><label>Startup limit (ms)<input id="timeout" type="number" min="1" value="3000"></label><label>Schema limit (bytes)<input id="limit" type="number" min="1" value="8192"></label></div>
+<div class="presets"><button id="run">Analyze</button><button class="ghost" id="reset">Reset</button></div></section>
+<section class="panel"><h2>Readiness · <span role="status" id="grade"></span></h2>
+<div class="result"><span>JSON-RPC framing</span><strong id="frames"></strong></div>
+<div class="result"><span>Launch → tools/list reply</span><strong id="latency"></strong><meter aria-label="Startup budget" id="timeBar"></meter></div>
+<div class="result"><span>Compact input schemas · UTF-8</span><strong id="bytes"></strong><meter aria-label="Schema budget" id="sizeBar"></meter></div>
+<h3>Remediation checklist</h3><ol id="actions"></ol><div class="presets"><button id="copyChecklist">Copy checklist</button><button class="ghost" id="export">Export JSON</button></div>
+<h3><a href="https://gist.github.com/rxlee123/e3f600e66ce439f06cbd54da51618377">Free companion CLI ↗</a></h3><p>Save the Gist’s mcp_server_health_probe.py as mcp_stdio_health_probe.py. Replace server.py with your trusted local server.</p>
+<code id="command">python3 mcp_stdio_health_probe.py --json --timeout 10 -- python3 server.py</code><button class="ghost" id="cli">Copy command</button><p id="feedback" role="status"></p></section></div>
+<aside class="cta"><div><h2>Ship a reliable MCP server</h2><p>Start with a production template or add policy checks and evaluations.</p></div>
+<div class="links kits">
+<a class="button" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard &amp; Eval Pro Kit · $15</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Server Production Starter Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div></aside></main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="mcp-stdio-health-inspector.js?v=20261214"></script></body></html>

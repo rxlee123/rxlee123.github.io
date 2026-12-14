@@ -4,6 +4,7 @@ RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and f
 
 ## Storefront
 - AI Agent Tool-Loop Cost, Quadratic Growth & Stop-Condition Guard Simulator — Compare cumulative token costs and find the first step blocked by a dollar or step limit. https://rxlee123.github.io/tools/agent-tool-loop-budget-guard.html
+- MCP Stdio & Transport Health-Check Inspector — Check MCP startup latency, stdout framing, request IDs and tool schema size offline. https://rxlee123.github.io/tools/mcp-stdio-health-inspector.html
 - RAG Embedding, Vector Index RAM & Query Cost Calculator — Compare quantized vector storage, HNSW RAM and monthly embedding costs: https://rxlee123.github.io/tools/rag-embedding-index-cost-calculator.html
 - LLM Context-Window Token Budget & Prompt Packer — Budget your prompt, MCP schemas, retrieved chunks, history and output. Check overflow and estimated cost, then copy a Markdown or JSON spec. https://rxlee123.github.io/tools/llm-context-window-packer.html
 - MCP Server Concurrency, Fan-Out & Timeout Budget Planner: Compare sequential and parallel MCP calls against a shared deadline. Estimate queue time, worker utilization and Docker memory, then copy a Compose snippet. https://rxlee123.github.io/tools/mcp-latency-concurrency-planner.html
