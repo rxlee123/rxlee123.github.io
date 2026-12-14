@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Chunking &amp; Context-Window Budget Visualizer · RannyX</title>
+  <meta name="description" content="Compare four RAG chunking strategies, inspect overlapping text and broken code fences, and estimate how many tokens your top-k chunks use. Free, no uploads.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/rag-chunk-visualizer.html">
+  <meta property="og:title" content="RAG Chunking &amp; Context-Window Budget Visualizer · RannyX">
+  <meta property="og:description" content="Preview document splits, tune overlap and check the token cost of top-k retrieval in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/rag-chunk-visualizer.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG Chunking &amp; Context-Window Budget Visualizer · RannyX">
+  <meta name="twitter:description" content="Preview document splits, tune overlap and check the token cost of top-k retrieval in your browser.">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RAG Chunking & Context-Window Budget Visualizer","url":"https://rxlee123.github.io/tools/rag-chunk-visualizer.html","description":"Visualize RAG chunk sizes, overlap, split warnings and estimated top-k context usage locally.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/rag-chunk-visualizer.html","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"RannyX AI & MCP Engineering Kits","url":"https://rxlee123.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RAG & Chunking Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/svysul","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/svysul","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    .tool-hero { padding-top: 1rem }
+    .tool-hero h1 { font-size: clamp(1.9rem, 3.7vw, 2.85rem); text-wrap: balance }
+    .tool-hero p { max-width: 76ch }
+    .tool { margin-top: 1rem; gap: 1rem }
+    .tool > .panel { margin: 0 }
+    .panel { --mint: #80e2bc; --violet: #cdbaff; font-variant-numeric: tabular-nums }
+    .panel .fields { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem }
+    label, input, select, textarea { min-width: 0 }
+    #source { min-height: 12rem; font-size: .9rem }
+    .panel button.ghost:hover { background: var(--paper); color: var(--ink) }
+    .presets button[aria-pressed=true] { color: var(--ink); background: var(--ice) }
+    .panel .note { margin: .55rem 0 0 }
+    #error, .panel .warn { color: var(--gold); font-weight: 650 }
+    :empty:is(#error, #feedback) { display: none }
+    #budget { font-weight: 700; font-size: 1.12rem }
+    #meter { display: flex; height: 1.2rem; margin-top: .6rem; border-radius: .25rem; overflow: hidden; background: var(--rule) }
+    #meter span + span { box-shadow: inset 1px 0 var(--ink) }
+    #meter span { flex: none; background: var(--hue) }
+    #meter.over { outline: 2px solid var(--gold) }
+    #metrics { padding-block: .75rem; border-bottom: 1px solid var(--rule); margin: .3rem 0 1rem }
+    #chunks { max-height: 26rem; overflow: auto; margin-top: .7rem }
+    #chunks:focus-visible { outline: 2px solid var(--ice) }
+    .chunk { padding: .65rem .9rem; margin-bottom: .75rem; background: var(--ink); border-left: 4px solid var(--hue); border-radius: 0 .35rem .35rem 0; font-size: .85rem }
+    .chunk strong { color: var(--hue) }
+    .chunk pre { margin: .35rem 0 0; font: .87rem/1.5 ui-monospace, monospace; tab-size: 2 }
+    mark { color: var(--ink); background: var(--gold) }
+    .cta .links { flex-direction: column }
+    @media (prefers-color-scheme: light) { .panel { --mint: #09614c; --violet: #6839a3 } }
+    @media (max-width: 54rem) { input, select, #source { font-size: 1rem } }
+    @media (max-width: 23rem) { .panel .fields { grid-template-columns: 1fr } }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="rag-eval-sandbox.html">RAG evaluator</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / RAG chunking</p>
+    <h1>RAG Chunking &amp; Context-Window Budget Visualizer</h1>
+    <p>See where your splitter cuts a document and how much room retrieved chunks leave for the prompt and answer. Everything runs in this tab, without uploads or API calls.</p>
+  </div>
+  <noscript>Enable JavaScript to preview chunks in this tab.</noscript>
+  <div class="tool">
+    <section class="panel" id="controls" aria-label="Document and splitter settings">
+      <h2>Source document</h2>
+      <div class="presets" role="group" aria-label="Load sample and settings">
+        <button class="ghost" data-sample="api">Technical API Doc</button>
+        <button class="ghost" data-sample="policy">Policy / Compliance Handbook</button>
+        <button class="ghost" data-sample="code">Dense Code + Markdown</button>
+      </div>
+      <textarea id="source" aria-label="Source document" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste up to 100,000 characters or choose a sample"></textarea>
+      <label>Splitting strategy<select id="strategy">
+        <option value="fixed">Fixed-size (chars)</option><option value="sentence">Sentence-aware</option>
+        <option value="paragraph">Paragraph</option><option value="heading">Markdown-heading</option>
+      </select></label>
+      <div class="fields">
+        <label>Chunk size (chars)<input id="chunk_size" type="number" min="1" max="100000" required></label>
+        <label>Overlap (chars)<input id="chunk_overlap" type="number" min="0" required></label>
+        <label>Top-k chunks<input id="max_context_chunks" type="number" min="1" max="2000" required></label>
+        <label>Window (tokens)<select id="model_context_window">
+          <option value="512">512</option><option value="1024">1,024</option><option value="2048">2,048</option>
+          <option value="4096">4,096</option><option value="8192">8,192</option><option value="16384">16,384</option>
+          <option value="32768">32,768</option><option value="65536">65,536</option><option value="128000">128,000</option>
+          <option value="131072">131,072</option><option value="200000">200,000</option><option value="1000000">1,000,000</option>
+        </select></label>
+      </div>
+      <p id="error" role="alert"></p>
+      <details><summary>How are boundaries chosen?</summary>
+        <p>Size is a hard limit in Unicode code points. Structured modes pack to the last sentence end, blank line or Markdown # heading that fits and advances the document. With no such break, they cut at the limit. Overlap repeats the previous suffix, so a new chunk may start mid-sentence.</p>
+        <p>Warnings check chunk ends using punctuation and Markdown fences (backticks or tildes), not a full parser. Preview up to 100,000 source characters and 2,000 chunks.</p>
+      </details>
+    </section>
+    <section class="panel" aria-label="Live preview">
+      <h2>Top-k context budget</h2>
+      <div id="results">
+        <div id="budget" role="status"></div>
+        <div id="meter" role="meter" aria-label="Estimated context usage" aria-valuemin="0" aria-valuemax="100"></div>
+        <p class="note" id="remaining"></p>
+        <p class="note">Estimates use the first k chunks in document order, not a retrieval ranking. They include repeated text but exclude prompt and answer tokens. Check the 4 characters per token estimate with your tokenizer, especially for code.</p>
+        <p id="metrics"></p>
+        <h2 id="count"></h2>
+        <p class="note"><mark>Highlighted text</mark> repeats from the previous chunk. Scroll to inspect each split.</p>
+        <div id="chunks" role="region" tabindex="0" aria-label="Chunk cards"></div>
+        <button id="more" class="ghost" hidden>Show more chunks</button>
+      </div>
+      <div class="row"><button id="copyJson">Copy JSON</button><button id="copyPython" class="ghost">Copy Python config</button></div>
+      <p class="note">JSON includes the full chunk text and zero-based, end-exclusive offsets. Python copies settings only.</p>
+      <p id="feedback" role="status" class="note"></p>
+      <textarea id="manual" aria-label="Export for manual copying" readonly hidden></textarea>
+    </section>
+  </div>
+  <aside class="cta">
+    <div><h2>Do these chunks retrieve better answers?</h2><p>Compare sizes on your own queries with Recall@k, MRR and nDCG. Replay rankings or run BM25 and TF-IDF with the RAG kit. The 5-in-1 suite includes the kit.</p></div>
+    <div class="links"><a class="button" href="https://rxlee3.gumroad.com/l/svysul">RAG &amp; Chunking Eval Pro Kit · $19</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete Engineering Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="rag-chunk-visualizer.js?v=20261214"></script>
+</body>
+</html>
