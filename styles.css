@@ -66,6 +66,12 @@ footer { max-width: none; border-top: 1px solid var(--rule); font-size: .9rem }
   section { margin-block: 3rem }
 }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap: 1rem }
+#apify .pair { margin-top: 1.6rem; align-items: start }
+#apify p { max-width: 42ch; margin: 0 0 1.3rem }
+#apify strong { color: var(--gold); font-size: 1.25rem }
+#apify ul { grid-template-columns: 1fr; margin: 0; gap: 0 }
+#apify li { border-top: 1px solid var(--rule); padding-block: .75rem; color: var(--muted) }
+#apify li a { display: block; font-weight: 700; padding-bottom: .2rem }
 #start { align-items: center; border-top: 1px solid var(--rule); padding-top: 2rem }
 #start .button { margin-top: 1.5rem }
 #start figure { min-width: 0 }

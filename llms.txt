@@ -14,6 +14,15 @@ RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and f
 - MCP Guard Policy Simulator — test a JSON tool allowlist, denied argument paths and patterns, and payload byte limits locally: https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html
 - Source: https://github.com/rxlee123/rxlee123.github.io
 
+## Live Apify Cloud Data Monitors (Pay-Per-Event)
+Run once or on a schedule. $0.003 per event (one matching record per run).
+- RannyX on Apify: https://apify.com/rannyx
+- Grants.gov opportunities: https://apify.com/rannyx/public-grants-opportunity-monitor
+- ClinicalTrials.gov study updates: https://apify.com/rannyx/clinicaltrials-monitor
+- Federal Register notices: https://apify.com/rannyx/us-federal-register-monitor
+- FDA recalls: https://apify.com/rannyx/openfda-recall-monitor
+- OpenAlex research papers: https://apify.com/rannyx/openalex-research-monitor
+
 ## Selected projects
 - RepoMemGuard: https://github.com/rxlee123/repomemguard
 - AgentGuard Sentry Trace: https://github.com/rxlee123/agentguard-sentry-trace
