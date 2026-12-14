@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP JSON-RPC 2.0 Payload &amp; Stdio Framing Debugger · RannyX</title>
+  <meta name="description" content="Debug MCP JSON-RPC 2.0 messages and NDJSON stdio transcripts locally. Match request IDs, find broken lines and distinguish protocol errors from tool failures.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html">
+  <meta property="og:title" content="MCP JSON-RPC 2.0 Payload &amp; Stdio Framing Debugger · RannyX">
+  <meta property="og:description" content="Trace MCP requests and responses by line, check stdio framing and export diagnostics locally as Markdown or JSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP JSON-RPC 2.0 Payload &amp; Stdio Framing Debugger · RannyX">
+  <meta name="twitter:description" content="Trace MCP requests and responses by line, check stdio framing and export diagnostics locally as Markdown or JSON.">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP JSON-RPC 2.0 Payload & Stdio Framing Debugger","url":"https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html","description":"Inspect JSON-RPC messages, MCP stdio framing and tool failures locally with line-by-line diagnostics.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"RannyX AI & MCP Engineering Kits","url":"https://rxlee123.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Server Production Starter Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/cjxqmp","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/cjxqmp","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Guard & Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qbytca","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qbytca","price":"15","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    .tool-hero { padding-top: 1rem }
+    .tool-hero h1 { font-size: clamp(1.9rem, 3.65vw, 2.85rem); text-wrap: balance }
+    .tool-hero p { max-width: 82ch }
+    .tool { gap: 1rem; margin-top: 1rem }
+    .tool > .panel { margin: 0; font-variant-numeric: tabular-nums }
+    .panel p { margin: .65rem 0 }
+    .panel button.ghost:hover { background: var(--paper); color: var(--ink) }
+    .panel button[aria-pressed=true] { background: var(--ice); color: var(--ink) }
+    .row, .presets { gap: .45rem }
+    .panel button { font-size: .88rem; padding: .55rem .65rem }
+    #source { min-height: 15rem; height: 23rem; font-size: .91rem }
+    #manual { min-height: 7rem }
+    #error, .warn { color: var(--gold); font-weight: 700 }
+    #error:empty, #feedback:empty, #reportFeedback:empty { display: none }
+    .pass, .method { color: var(--ice) }
+    .fail { color: #ff9aa8 }
+    #summary { font-weight: 700 }
+    #timeline { max-height: 34rem; overflow: auto; margin: 0; padding: 0; list-style: none }
+    #timeline:focus-visible { outline: 2px solid var(--ice) }
+    #timeline li { display: grid; grid-template-columns: 4.7rem 1fr; gap: .7rem; border-top: 1px solid var(--rule); padding: .65rem 0; font-size: .9rem }
+    #timeline button { background: var(--ink); color: var(--paper); padding: .25rem; font-weight: 500; align-self: start }
+    #timeline button:hover { text-decoration: underline }
+    #timeline strong { display: block; font-weight: 750 }
+    .method { font: 700 .92rem/1.4 ui-monospace, monospace }
+    .detail { color: var(--muted); font-size: .85rem }
+    .probe { margin-block: 1rem }
+    #smoke { white-space: pre-wrap; margin-top: .75rem }
+    .cta .links { flex-direction: column }
+    @media (prefers-color-scheme: light) { .fail { color: #9e193c } }
+    @media (max-width: 54rem) { #source { min-height: 10rem; height: 12rem; font-size: 1rem } }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="mcp-manifest-validator.html">Manifest validator</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / JSON-RPC debugger</p>
+    <h1>MCP JSON-RPC 2.0 Payload &amp; Stdio Framing Debugger</h1>
+    <p>Did the server reject the request, or did the tool run and fail? Paste one JSON message or a newline-delimited transcript to trace the exchange. Nothing leaves this tab.</p>
+  </div>
+  <noscript>Enable JavaScript to inspect your transcript locally.</noscript>
+  <div class="tool">
+    <section class="panel" aria-label="Message editor">
+      <div class="yaml-head"><h2><label for="source" style="display:inline;font:inherit;color:inherit">JSON or NDJSON</label></h2><button class="ghost" id="reset">Reset</button></div>
+      <div class="presets" role="group" aria-label="Load a sample transcript">
+        <button class="ghost" data-sample="healthy">Healthy round trip</button>
+        <button class="ghost" data-sample="mismatch">-32602 vs isError</button>
+        <button class="ghost" data-sample="broken">Broken stdio &amp; missing fields</button>
+      </div>
+      <textarea id="source" rows="15" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint error" placeholder="Paste a message or one JSON object per line"></textarea>
+      <p id="error" role="alert"></p>
+      <label class="inline"><input type="checkbox" id="strict"> Enforce one stdio message per line</label>
+      <p class="note" id="hint">One formatted JSON object is fine here. For stdio, use one compact object per line and send logs to stderr. Edits run locally without uploads or API calls.</p>
+      <details><summary>What gets checked?</summary>
+        <p>Checks JSON-RPC 2.0 envelopes and common MCP fields for initialize, notifications/initialized, tools/list, tools/call, resources/read and prompts/get. Other methods get envelope checks only. This is not full schema or lifecycle validation.</p>
+        <p>Paste one session in order, with requests and replies together. IDs are type-sensitive. Single messages need no pair. In transcripts, missing replies warn and unmatched responses fail. Direction isn’t inferred, so separate overlapping client and server IDs first.</p>
+        <p>Limits: 500,000 characters, 1,000 lines. No batches. One final line break is optional. Escape line breaks inside strings as <b>\n</b>.</p>
+      </details>
+    </section>
+    <section class="panel" aria-label="Diagnostics">
+      <h2>Message timeline</h2>
+      <p id="summary" role="status" aria-atomic="true"></p>
+      <p class="note">Select a line number to highlight the source.</p>
+      <ol id="timeline" tabindex="0" aria-label="Line diagnostics"></ol>
+      <div class="row" id="exports">
+        <button id="copyMarkdown">Copy Markdown</button><button id="copyJson">Copy JSON</button>
+        <button class="ghost" id="saveMarkdown">Save .md</button><button class="ghost" id="saveJson">Save .json</button>
+      </div>
+      <p id="reportFeedback" role="status" class="note"></p>
+      <p class="note">Reports include methods and IDs, not arguments, result bodies or error messages. Review before sharing.</p>
+    </section>
+  </div>
+  <section class="panel probe" aria-label="Docker smoke test">
+    <div class="yaml-head"><h2>Stdio smoke test</h2><button id="copySmoke">Copy command</button></div>
+    <p>Replace <b>my-mcp-server:local</b> with your trusted local image. Expect an initialize response with ID 1 on stdout. This POSIX shell probe uses the detected protocol date or 2025-06-18 and never replays tool calls.</p>
+    <pre class="yaml" id="smoke" tabindex="0"></pre>
+  </section>
+  <p id="feedback" role="status"></p>
+  <textarea id="manual" readonly hidden aria-label="Text for manual copying"></textarea>
+  <aside class="cta">
+    <div><h2>Turn a failing exchange into a regression test</h2><p>Start with a working MCP server and deployment checklist, or use Guard &amp; Eval to test tool calls against your policies. The suite includes both kits.</p></div>
+    <div class="links">
+      <a class="button" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Server Production Starter Kit · $19</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard &amp; Eval Pro Kit · $15</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Complete Engineering Suite · $39</a>
+    </div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="mcp-jsonrpc-debugger.js?v=20261214"></script>
+</body>
+</html>
