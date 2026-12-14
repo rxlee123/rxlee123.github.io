@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>AI Agent Eval Sample-Size &amp; CI Cost Planner · RannyX</title>
+  <meta name="description" content="Estimate golden dataset size, token spend and parallel runtime for pull requests and nightly agent evaluations. Export a GitHub Actions workflow locally.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/agent-eval-suite-planner.html">
+  <meta property="og:title" content="AI Agent Eval Sample-Size &amp; CI Cost Planner · RannyX">
+  <meta property="og:description" content="Estimate golden dataset size, token spend and parallel runtime for pull requests and nightly agent evaluations. Export a GitHub Actions workflow locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/agent-eval-suite-planner.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Agent Eval Sample-Size & CI Cost Planner", "url": "https://rxlee123.github.io/tools/agent-eval-suite-planner.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://rxlee123.github.io/assets/og-card.png", "offers": {"@type": "Offer", "url": "https://rxlee123.github.io/tools/agent-eval-suite-planner.html", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "AgentEval CI Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/zslfej", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/zslfej", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PromptDiff & Structured Output CI Guard Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/xeobr", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/xeobr", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/memccg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/memccg", "price": "49", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Complete 5-in-1 Suite", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qklfjg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qklfjg", "price": "39", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,"><style>
+.tool-hero h1{font-size:clamp(1.7rem,4vw,3rem)}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}th,td{text-align:right;padding:.65rem .18rem;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}th:first-child{text-align:left}table{table-layout:fixed}#monthly{font-size:1.6rem;overflow-wrap:anywhere}.cta .links{flex-wrap:wrap}.fields label{min-width:0}#error{color:inherit}textarea{min-height:13rem}
+</style><script defer src="agent-eval-suite-planner.js"></script></head><body>
+<header><a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="agent-eval-diff.html">Eval diff</a><a href="#kits">Kits</a></nav></header>
+<main><div class="tool-hero"><h1>AI Agent Eval Sample-Size &amp; CI Cost Planner</h1><p>How many cases would reveal a pass-rate drop? Size the nightly suite, then budget a smaller check for each pull request. No uploads or API calls.</p></div>
+<div class="presets"><button id="fast" class="ghost">Fast PR Smoke Gate</button><button id="standard" class="ghost">Standard Production Eval</button><button id="high" class="ghost">High-Assurance Regulated Agent</button></div>
+<div class="tool"><div class="panel"><h2>Run assumptions</h2><div class="fields" id="inputs">
+<label>Baseline pass (%)<input required id="baseline_pass_rate_pct" type="number" min="0.01" max="99.99" step="0.01"></label>
+<label>Drop (percentage points)<input required id="min_detectable_regression_pct" type="number" min="0.01" max="99.98" step="0.01"></label>
+<label>Confidence<select id="confidence_level"><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<label>PRs per week<input required id="prs_per_week" type="number" min="0" max="100000" step="1"></label>
+<label>Tokens per case<input required id="tokens_per_case" type="number" min="1" max="10000000" step="1"></label>
+<label>USD / million tokens<input required id="cost_per_1m_tokens_usd" type="number" min="0" max="10000" step="any"></label>
+<label>Seconds per case<input required id="avg_latency_sec_per_case" type="number" min="0.001" max="86400" step="any"></label>
+<label>Parallel workers<input required id="parallel_workers" type="number" min="1" max="10000" step="1"></label></div><p id="error" role="alert"></p><button class="ghost" id="reset">Reset</button></div>
+<div id="results" aria-live="polite"><h2>Recommended split</h2><table><thead><tr><th>Per run</th><th>PR smoke</th><th>Nightly full</th></tr></thead><tbody id="rows"></tbody></table>
+<p><strong id="monthly"></strong> / month combined</p><p id="compare"></p><p id="warning"></p>
+<p>Use the highest-risk 10% of cases (up to 100) for smoke tests. Only the full suite targets the selected sensitivity.</p>
+<details><summary>Method &amp; limits</summary><p>Two-sided, equal-arm two-proportion z approximation with 80% power. Cases shown per arm. Matched cases and correlated outputs may need a paired study. Reuse a saved baseline; pay for candidate tokens only. Monthly totals use 52/12 weeks and 365/12 nights. Runtime assumes uniform waves with no setup, throttling or retries.</p></details></div></div>
+<section id="exports"><h2>Take the plan into CI</h2><p>Save as .github/workflows/eval.yml. Supply matched baseline and candidate JSONL files for both tiers before comparison. The action checks an allowed drop, not statistical significance. Adjust its threshold separately for your risk tolerance.</p>
+<div class="presets"><button id="yaml">Copy YAML</button><button id="md">Copy Markdown</button><button id="json">Copy JSON</button></div><p id="status" role="status"></p><textarea readonly id="output" aria-label="Plan export"></textarea></section>
+<section class="cta" id="kits"><div><h2>Build your regression gate</h2><div class="links">
+<a class="button" href="https://rxlee3.gumroad.com/l/zslfej">AgentEval CI Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/xeobr">PromptDiff Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Suite · $39</a></div></div></section></main></body></html>
