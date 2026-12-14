@@ -5,6 +5,7 @@ RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and f
 ## Storefront
 - Homepage: https://rxlee123.github.io/
 - Interactive tools: https://rxlee123.github.io/tools/
+- MCP Guard Policy Simulator — test a JSON tool allowlist, denied argument paths and patterns, and payload byte limits locally: https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html
 - Source: https://github.com/rxlee123/rxlee123.github.io
 
 ## Selected projects

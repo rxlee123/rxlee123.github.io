@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Guard JSON Allowlist &amp; Tool-Call Policy Simulator · RannyX</title>
+  <meta name="description" content="Test an MCP tools/call against a JSON allowlist, denied argument paths, text patterns and a UTF-8 byte limit. See why it passes or fails without running the tool.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html">
+  <meta property="og:title" content="MCP Guard JSON Allowlist &amp; Tool-Call Policy Simulator">
+  <meta property="og:description" content="Test an MCP tools/call against a JSON allowlist, denied argument paths, text patterns and a UTF-8 byte limit. See why it passes or fails without running the tool.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "image": "https://rxlee123.github.io/assets/og-card.png",
+  "name": "MCP Guard JSON Allowlist & Tool-Call Policy Simulator",
+  "url": "https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html",
+  "description": "Test an MCP tools/call against a JSON allowlist, denied argument paths, text patterns and a UTF-8 byte limit. See why it passes or fails without running the tool.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and a modern browser",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "url": "https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html", "price": "0", "priceCurrency": "USD" },
+  "isPartOf": { "@type": "WebSite", "name": "RannyX AI & MCP Engineering Kits", "url": "https://rxlee123.github.io/" }
+}
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 9 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 9 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <style>
+    .compare textarea { min-height: 7rem }
+    .rule-list { margin: 0 0 1.5rem }
+    #snippet { white-space: pre-wrap }
+    .cta .links { flex-direction: column }
+    .panel .filters { margin: 0 0 .8rem }
+    .panel .filters button[aria-pressed=true] { color: var(--ink) }
+    .compare label, .rule-list { min-width: 0 }
+    .compare textarea { min-width: 0 }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="mcp-schema-linter.html">MCP linter</a><a href="agent-ci-config-builder.html">CI builder</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / MCP Guard</p>
+    <h1>MCP Guard Policy Simulator</h1>
+    <p>Would your allowlist let this tool call through? Try a sample or paste a redacted <code class="inline-code">tools/call</code> request. Your input stays in this tab. No tool is called.</p>
+  </div>
+  <noscript>Enable JavaScript to evaluate policies in this tab.</noscript>
+  <div class="tool">
+    <div class="panel compare">
+      <h2>Try a tool call</h2>
+      <div class="presets" role="group" aria-label="Load a call without changing your policy">
+        <button class="ghost" id="safe">Read note</button><button class="ghost" id="unknown">Unlisted tool</button><button class="ghost" id="blocked">Private folder</button><button class="ghost" id="field">Blocked field</button><button class="ghost" id="oversize">Over budget</button>
+      </div>
+      <label>MCP call or params · JSON<textarea id="call" rows="6" spellcheck="false" autocapitalize="off"></textarea></label>
+      <label>Simulator policy · JSON<textarea id="policy" rows="9" spellcheck="false" autocapitalize="off"></textarea></label>
+      <div class="row"><button id="evaluate">Evaluate Policy</button><button class="ghost" id="reset">Reset policy</button></div>
+      <details><summary>How to write a rule</summary>
+        <p><b>allow</b> lists exact, case-sensitive tool names. An empty list denies all. You can also use the server spelling <b>allowed_tools</b>. Choose one, not both.</p>
+        <p><b>root</b> names a local directory for Core. Here, a supplied <b>arguments.path</b> must be relative, with no empty, dot or parent segments, backslashes or colons. Only Core can resolve links and check that the file exists under the root.</p>
+        <p><b>deny_paths</b> blocks fields under arguments, even if null. Use dots for nested keys and * for one key or array index, as in <code class="inline-code">items.*.draft</code>. <b>deny_patterns</b> blocks literal, case-sensitive substrings anywhere in string values. No regex.</p>
+        <p><b>max_payload_bytes</b> caps the UTF-8 bytes of compact JSON params, including the name, not the JSON-RPC envelope. Omit a simulator-only rule to skip it.</p>
+      </details>
+    </div>
+    <div class="panel" id="results">
+      <h2>Policy decision</h2>
+      <div role="status" aria-live="polite" aria-atomic="true"><p id="verdict" class="verdict"></p></div>
+      <div class="rule-list"><table aria-label="Policy checks"><thead><tr><th>Rule</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table></div>
+      <div class="yaml-head"><h2>Policy snippet</h2><button class="ghost" id="copyPolicy" disabled>Copy JSON</button></div>
+      <div class="presets filters" role="group" aria-label="Policy format"><button class="ghost" id="full" aria-pressed="true">Simulator</button><button class="ghost" id="core" aria-pressed="false">Core policy.json</button></div>
+      <pre class="yaml" id="snippet" tabindex="0"></pre>
+      <p class="note" id="format"></p><p class="note" id="feedback" role="status"></p>
+    </div>
+  </div>
+  <aside class="cta">
+    <div><h2>Test more than one call</h2><p>Use <a href="https://github.com/rxlee123/mcp-guard-core">MCP Guard Core</a> for local file checks or the <a href="https://github.com/rxlee123/mcp-guard-mcp-server">free MCP Guard server on GitHub</a> for manifest audits. The Pro kit adds 125 tests and 71 test vectors.</p></div>
+    <div class="links"><a class="button" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard &amp; Eval Pro Kit · $15</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Engineering Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="mcp-guard-policy-simulator.js?v=20261214"></script>
+</body>
+</html>
