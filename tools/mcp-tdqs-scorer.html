@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Tool Description Quality (TDQS) &amp; Schema Scorer · RannyX</title>
+  <meta name="description" content="Score MCP tool descriptions and input schemas locally before listing on Glama or the Official MCP Registry. Find missing examples, vague names and unbounded inputs.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-tdqs-scorer.html">
+  <meta property="og:title" content="MCP Tool Description Quality (TDQS) &amp; Schema Scorer · RannyX">
+  <meta property="og:description" content="Paste tools/list JSON for a local 0–5 quality score, per-tool fixes and a Markdown or JSON report.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-tdqs-scorer.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP Tool Description Quality (TDQS) &amp; Schema Scorer · RannyX">
+  <meta name="twitter:description" content="Paste tools/list JSON for a local 0–5 quality score, per-tool fixes and a Markdown or JSON report.">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Tool Description Quality (TDQS) & Schema Scorer","url":"https://rxlee123.github.io/tools/mcp-tdqs-scorer.html","description":"Score MCP tool descriptions and input schemas locally and export per-tool fixes.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/mcp-tdqs-scorer.html","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"RannyX AI & MCP Engineering Kits","url":"https://rxlee123.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Server Production Starter Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/cjxqmp","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/cjxqmp","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Guard & Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qbytca","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qbytca","price":"15","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    .tool-hero { padding-top: 1rem }
+    .tool-hero h1 { font-size: clamp(1.9rem, 3.65vw, 2.85rem); text-wrap: balance }
+    .tool-hero p { max-width: 80ch }
+    .tool { gap: 1rem; margin-top: 1rem }
+    .tool > .panel { margin: 0; font-variant-numeric: tabular-nums }
+    .panel p { margin: .6rem 0 }
+    .panel button.ghost:hover { background: var(--paper); color: var(--ink) }
+    .panel button[aria-pressed=true] { background: var(--ice); color: var(--ink) }
+    .panel .row { gap: .45rem }
+    .row button, #reset { font-size: .87rem; padding: .5rem .65rem }
+    #source { min-height: 16rem; font-size: .92rem }
+    #manual { min-height: 8rem }
+    #error, .deduction { color: var(--gold); font-weight: 650 }
+    #error:empty, #feedback:empty { display: none }
+    #summary, .heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .85rem }
+    #score { font-size: 2.6rem; line-height: 1; letter-spacing: -.04em }
+    #grade { color: var(--ice); font-size: 1.4rem }
+    #count { color: var(--muted) }
+    #cards { max-height: 30rem; overflow: auto; margin-top: 1rem }
+    #cards:focus-visible { outline: 2px solid var(--ice) }
+    .card { background: var(--ink); padding: .9rem 1rem; border-radius: .4rem; margin-bottom: .7rem }
+    .heading { justify-content: space-between }
+    .heading h3 { font: 700 1rem/1.3 ui-monospace, monospace; color: var(--ice) }
+    .points { display: grid; grid-template-columns: 2fr 2fr 2fr 2fr 1fr 1fr; gap: 3px; margin-block: .65rem }
+    .points span { background: var(--rule); height: .5rem }
+    .points i { height: 100% }
+    .card ul { display: block; list-style: disc; padding-left: 1.1rem; margin: .5rem 0 0; font-size: .9rem }
+    .card li + li { margin-top: .35rem }
+    .card details { margin-top: .5rem }
+    .cta .links { flex-direction: column }
+    @media (max-width: 54rem) { #source { min-height: 10rem; height: 13rem; font-size: 1rem } }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="mcp-manifest-validator.html">Manifest validator</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / MCP schema scoring</p>
+    <h1>MCP Tool Description Quality (TDQS) &amp; Schema Scorer</h1>
+    <p>Can an agent tell which tool to call and what to pass? Check your server’s tool list before publishing. This independent rubric does not predict a Glama grade or Official MCP Registry acceptance.</p>
+  </div>
+  <noscript>Enable JavaScript to score tools locally.</noscript>
+  <div class="tool">
+    <section class="panel" aria-label="Tool list editor">
+      <div class="yaml-head"><h2><label for="source" style="display:inline;font:inherit;color:inherit">tools/list JSON</label></h2><button class="ghost" id="reset">Reset</button></div>
+      <div class="presets" role="group" aria-label="Load a sample tool list">
+        <button class="ghost" data-sample="minimal">Minimal Ungraded Toolset</button>
+        <button class="ghost" data-sample="partial">Partially Documented Server</button>
+        <button class="ghost" data-sample="production">Production Grade-A MCP Server</button>
+      </div>
+      <textarea id="source" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="hint error" placeholder='Paste {"tools": [...]} or an array of tools'></textarea>
+      <p id="error" role="alert"></p>
+      <p class="note" id="hint">Paste a tools/list response or a raw array of tools. Scores update as you edit. No uploads, API calls or saved inputs.</p>
+      <details id="rubric"><summary>How the 5 points are calculated</summary>
+        <p><b>Tool description · 1</b> — ½ for 40–500 characters after trimming, ½ for at least six different words without a placeholder like “TODO”, “TBD”, “stuff” or “things”. These are proxies for clarity.</p>
+        <p><b>Parameters · 3</b> — one point each for descriptions, examples or defaults, and bounds. Each point is the fraction of top-level properties covered. Examples must include a value. Zero and false count; blank strings and null do not.</p>
+        <p>Bounds: a nonempty enum, const, maxLength for strings, maximum for numbers, maxItems for arrays or maxProperties for objects. Boolean inputs are inherently bounded. Explicitly closed no-input schemas get all three points. Missing or open empty schemas get none.</p>
+        <p><b>Distinct tools · ½</b> — use a specific name. Generic names, equivalent names ignoring case and separators, or descriptions sharing at least 80% of their combined unique words lose this credit.</p>
+        <p><b>Input hygiene · ½</b> — declare an object schema. For shell, command and path fields, prefer a fixed value or enum. Length alone doesn’t restrict which operations are allowed.</p>
+        <p>Average unrounded tool totals, then round each displayed score to one decimal. A ≥ 4.5, B ≥ 4, C ≥ 3, D ≥ 2, F below 2. This English-oriented check doesn’t resolve references, inspect nested fields, validate example values or test runtime safety. For contracts, try the <a href="mcp-schema-linter.html">schema linter</a>.</p>
+        <p>Limits: 500,000 input characters, 200 tools and 2,000 properties.</p>
+      </details>
+    </section>
+    <section class="panel" aria-label="Quality report">
+      <h2>Toolset score</h2>
+      <div id="summary" role="status" aria-atomic="true"><strong id="score"></strong><strong id="grade"></strong><span id="count"></span></div>
+      <div class="row" id="exports">
+        <button id="copyMarkdown">Copy Markdown</button><button id="copyJson">Copy JSON</button>
+        <button class="ghost" id="saveMarkdown">Save .md</button><button class="ghost" id="saveJson">Save .json</button>
+      </div>
+      <p id="feedback" role="status" class="note"></p>
+      <textarea id="manual" readonly hidden aria-label="Report for manual copying"></textarea>
+      <div id="cards" role="region" aria-label="Per-tool scores and fixes" tabindex="0"></div>
+      <p class="note">Reports include tool and parameter names, not example values. Review before sharing.</p>
+    </section>
+  </div>
+  <aside class="cta">
+    <div><h2>Ready to test your server?</h2><p>Start with a working server and deployment checklist, or test tool calls against your policies with the Guard kit. The 5-in-1 suite includes both.</p></div>
+    <div class="links">
+      <a class="button" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Server Production Starter Kit · $19</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard &amp; Eval Pro Kit · $15</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Complete Engineering Suite · $39</a>
+    </div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="mcp-tdqs-scorer.js?v=20261214"></script>
+</body>
+</html>

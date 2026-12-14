@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free AI Agent, LLM, MCP &amp; RAG Browser Tools · RannyX</title>
-  <meta name="description" content="Twelve free browser tools for agent evals, traces, LLM spend, RAG chunking and quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
+  <meta name="description" content="Thirteen free browser tools for agent evals, traces, LLM spend, RAG chunking and quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://rxlee123.github.io/tools/">
   <meta property="og:title" content="Free AI Agent, LLM, MCP &amp; RAG Browser Tools · RannyX">
-  <meta property="og:description" content="Twelve free browser tools for agent evals, traces, LLM spend, RAG chunking and quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
+  <meta property="og:description" content="Thirteen free browser tools for agent evals, traces, LLM spend, RAG chunking and quality, MCP schemas and policy simulation, prompts and CI config. No uploads or accounts.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rxlee123.github.io/tools/">
   <script type="application/ld+json">
@@ -17,8 +17,8 @@
   "@type": "ItemList",
   "image": "https://rxlee123.github.io/assets/og-card.png",
   "name": "Free AI engineering browser tools",
-  "description": "Twelve interactive in-browser AI, LLM, MCP and RAG tools. Compare agent evals, profile traces, estimate LLM spend, visualize chunk boundaries, score RAG retrieval, simulate MCP Guard policies, lint MCP schemas, diff prompts and generate agent CI configs.",
-  "numberOfItems": 12,
+  "description": "Thirteen interactive in-browser AI, LLM, MCP and RAG tools. Compare agent evals, profile traces, estimate LLM spend, visualize chunk boundaries, score RAG retrieval, simulate MCP Guard policies, score MCP descriptions, lint MCP schemas, diff prompts and generate agent CI configs.",
+  "numberOfItems": 13,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -91,6 +91,12 @@
       "position": 12,
       "name": "RAG Chunking & Context-Window Budget Visualizer",
       "url": "https://rxlee123.github.io/tools/rag-chunk-visualizer.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "MCP Tool Description Quality (TDQS) & Schema Scorer",
+      "url": "https://rxlee123.github.io/tools/mcp-tdqs-scorer.html"
     }
   ]
 }
@@ -101,9 +107,9 @@
   <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 12 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 13 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
   <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
-  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 12 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 13 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
 </head>
 <body>
 <header>
@@ -114,7 +120,7 @@
   <div class="tool-hero">
     <p class="crumbs"><a href="../">Home</a> / Free tools</p>
     <h1>Free AI engineering tools</h1>
-    <p>Start with a sample, then try your own data. All twelve tools run in this tab without uploads, accounts or third-party scripts.</p>
+    <p>Start with a sample, then try your own data. All thirteen tools run in this tab without uploads, accounts or third-party scripts.</p>
   </div>
   <div class="tool-cards">
     <figure><figcaption><a href="agent-ci-config-builder.html">Agent CI Workflow Config Builder</a></figcaption><p>Pick a Python version, trigger branches, CI gates and MCP Registry servers. Copy or download a valid <code class="inline-code">agent-ci.yml</code> and <code class="inline-code">.mcp.json</code>.</p></figure>
@@ -122,6 +128,7 @@
     <figure><figcaption><a href="agent-trace-waterfall.html">Agent Trace Waterfall</a></figcaption><p>Inspect overlapping spans in a JSON or OpenTelemetry trace. See where an agent spends time and how much its tokens cost.</p></figure>
     <figure><figcaption><a href="llm-cost-calculator.html">LLM Token Cost &amp; Retry-Storm Calculator</a></figcaption><p>Estimate daily and monthly spend, including cached tokens and retry waste. Copy a CI budget gate.</p></figure>
     <figure><figcaption><a href="rag-eval-sandbox.html">RAG Recall@k, MRR &amp; nDCG@k Evaluator</a></figcaption><p>Score ranked retrieval runs against expected document IDs. Find zero-hit queries and copy a CI quality gate.</p></figure>
+    <figure><figcaption><a href="mcp-tdqs-scorer.html">MCP Tool Description Quality (TDQS) &amp; Schema Scorer</a></figcaption><p>Score a tools/list response, spot ambiguous names and missing input bounds, and export per-tool fixes as Markdown or JSON.</p></figure>
     <figure><figcaption><a href="mcp-schema-linter.html">MCP Tool-Schema Contract Linter</a></figcaption><p>Check a tools/list response for duplicate names, inconsistent required fields and empty enums. Copy a CI contract gate.</p></figure>
     <figure><figcaption><a href="mcp-migration-diff.html">MCP Breaking-Change &amp; Migration Diff</a></figcaption><p>Compare tools/list exports, classify breaking schema changes, build an upgrade checklist and export offline reports.</p></figure>
     <figure><figcaption><a href="mcp-guard-policy-simulator.html">MCP Guard Policy Simulator</a></figcaption><p>Test an MCP call against an allowlist, argument rules and a byte budget. Inspect the verdict and copy the JSON policy.</p></figure>
