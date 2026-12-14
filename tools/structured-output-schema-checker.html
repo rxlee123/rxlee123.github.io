@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Structured Output &amp; MCP JSON Schema Compatibility Checker · RannyX</title>
+  <meta name="description" content="Check OpenAI strict output, Anthropic and MCP input schemas. Find missing required fields, review unsupported keywords and preview strict JSON locally.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/structured-output-schema-checker.html">
+  <meta property="og:title" content="Structured Output &amp; MCP JSON Schema Compatibility Checker · RannyX">
+  <meta property="og:description" content="Check OpenAI strict output, Anthropic and MCP input schemas. Find missing required fields, review unsupported keywords and preview strict JSON locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/structured-output-schema-checker.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Structured Output & MCP JSON Schema Compatibility Checker", "url": "https://rxlee123.github.io/tools/structured-output-schema-checker.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://rxlee123.github.io/assets/og-card.png", "offers": {"@type": "Offer", "url": "https://rxlee123.github.io/tools/structured-output-schema-checker.html", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MCP Server Production Starter Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/cjxqmp", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/cjxqmp", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "PromptDiff & Structured Output CI Guard Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/xeobr", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/xeobr", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/memccg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/memccg", "price": "49", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Complete 5-in-1 Suite", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qklfjg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qklfjg", "price": "39", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+<style>
+.tool-hero{padding-block:1.5rem 0}.tool-hero h1{font-size:clamp(1.65rem,3.25vw,2.55rem);text-wrap:balance}
+.tool-hero p{max-width:78ch}.tool{gap:1.25rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}
+label,select{min-width:0}.fields{gap:.65rem}select{font-size:1rem}textarea{min-height:12rem}#source{min-height:21rem}
+.row{margin-top:.65rem}.spread{justify-content:space-between;margin:0 0 .65rem}.spread h2{margin:0}
+button:disabled{opacity:.6;cursor:not-allowed}.badge.warn{color:#583600;background:#ffe1ae}
+#issues{list-style:none;padding:0;max-height:21rem;overflow:auto;margin:0}#issues li{padding:.6rem 0;border-top:1px solid var(--rule);font-size:.92rem}
+#issues code{display:block;font-weight:600;margin-bottom:.2rem;white-space:pre-wrap}#issues b{margin-right:.6rem}
+summary{cursor:pointer}#preview{margin-block:1rem}#report{min-height:7rem}.cta{grid-template-columns:minmax(0,1fr) minmax(0,22rem)}.cta .button{width:100%}
+@media(max-width:800px){.tool,.cta{grid-template-columns:minmax(0,1fr)}#source{min-height:14rem}.fields{grid-template-columns:1fr}select{padding-inline:.25rem;font-size:.94rem}.tool{gap:.7rem}}
+</style>
+<script defer src="structured-output-schema-checker.js"></script></head>
+<body><header><a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="#kits">Kits</a></nav></header>
+<main><div class="tool-hero"><h1>Structured Output &amp; MCP JSON Schema Compatibility Checker</h1>
+<p>Paste a JSON Schema, not a response payload. Switch targets to see which fields need attention. Checks run as you type, without uploads or API calls.</p></div>
+<div class="fields"><label>Example<select id="preset"><option value="clean">Clean Strict Structured Output</option><option value="gaps">OpenAI Strict Mode Failures</option><option value="nested">Nested MCP Tool Schema with Unsupported Keywords</option><option value="custom" disabled>Custom schema</option></select></label>
+<label>Target<select id="mode"><option value="openai">OpenAI Strict Structured Output</option><option value="anthropic">Anthropic Tool Input Schema</option><option value="mcp">MCP Tool InputSchema (Draft 2020-12)</option></select></label></div>
+<div class="tool">
+<section class="panel"><div class="row spread"><h2><label for="source">JSON Schema</label></h2><button class="ghost" id="reset">Reset</button></div>
+<textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></section>
+<section class="panel"><div class="row spread" role="status"><h2 id="summary">Compatibility</h2><span class="badge" id="badge"></span></div>
+<p id="message"></p><ul tabindex="0" id="issues" aria-label="Issues by schema path"></ul>
+<div class="row"><button id="normalize" aria-controls="preview" aria-expanded="false">Normalize to Strict Schema</button></div></section></div>
+<section id="preview" hidden><div class="row spread"><h2>Strict JSON preview</h2><button id="copySchema">Copy schema</button></div>
+<p id="review"></p><p>Closes objects and requires every declared field. This changes optional fields. Review unions, references and unsupported constraints manually. Your original stays unchanged.</p>
+<textarea id="normalized" aria-label="Normalized JSON Schema" readonly spellcheck="false"></textarea><span role="status" id="schemaNotice"></span></section>
+<details><summary>What does a pass mean?</summary>
+<p>No issues found by these rules, not a guarantee of provider acceptance. All targets expect an object root. OpenAI strict requires closed objects and complete required lists. Anthropic tool input and MCP can have optional properties; open objects and less portable keywords get advice, not strict failures. Draft 2020-12 allows composition and conditional constraints.</p>
+<p>Descriptions and examples are quality hints. Local JSON Pointer cycles are flagged for review, not expanded. No external references are fetched. This is not a full meta-schema validator. Limit: 100,000 characters and 64 schema levels.</p></details>
+<section><div class="row"><label>Report format<select id="format"><option>Markdown</option><option>JSON</option></select></label><button id="copyReport">Copy report</button><span role="status" id="notice"></span></div>
+<textarea id="report" aria-label="Compatibility report" spellcheck="false" readonly></textarea></section>
+<section class="cta" id="kits"><div><h2>Keep schema changes out of production</h2><p>Use PromptDiff to check structured output in CI, or start an MCP server with the Starter Kit. Both are in All-Access.</p><p>The smaller <a href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Suite · $39</a> excludes PromptDiff.</p></div>
+<div class="links kits"><a class="button" href="https://rxlee3.gumroad.com/l/xeobr">PromptDiff &amp; Structured Output CI Guard Pro Kit · $19</a><a class="button" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Starter Kit · $19</a><a class="button alt" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a></div></section></main></body></html>
