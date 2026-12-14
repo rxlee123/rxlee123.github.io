@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>AI Agent SLO, Error-Budget &amp; Fallback-Model Cost Calculator · RannyX</title>
+  <meta name="description" content="See how many failed runs your SLO allows. Compare fallback recovery, burn rate, monthly spend and estimated p95 latency. Copy a Markdown or JSON policy.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/agent-slo-error-budget.html">
+  <meta property="og:title" content="AI Agent SLO, Error-Budget &amp; Fallback-Model Cost Calculator · RannyX">
+  <meta property="og:description" content="See how many failed runs your SLO allows. Compare fallback recovery, burn rate, monthly spend and estimated p95 latency. Copy a Markdown or JSON policy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/agent-slo-error-budget.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Agent SLO, Error-Budget & Fallback-Model Cost Calculator", "url": "https://rxlee123.github.io/tools/agent-slo-error-budget.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://rxlee123.github.io/assets/og-card.png", "offers": {"@type": "Offer", "url": "https://rxlee123.github.io/tools/agent-slo-error-budget.html", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "LLM Cost & Retry-Storm Profiler Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qnrdk", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qnrdk", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "AgentTrace Telemetry, Flamegraph & Replay Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/bnngl", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/bnngl", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/memccg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/memccg", "price": "49", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Complete 5-in-1 Suite", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qklfjg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qklfjg", "price": "39", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,"><style>
+.tool-hero h1{font-size:clamp(1.7rem,4vw,2.7rem);max-width:36ch}
+.panel{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}input,select,label{min-width:0}input:invalid{border-color:#dc5267}
+#track{background:#8192aa44;height:1.25rem;position:relative;margin:.7rem 0}
+#fill{height:100%;background:#22988a}#fill.over{background:#dc5267}
+#track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(100% / 30 - 2px),var(--ink) calc(100% / 30 - 2px) calc(100% / 30))}
+#badge{background:#ffe29f;color:#583c00}#badge.pass{background:#b8ffe0;color:#184639}#badge.fail{background:#ffd0d8;color:#6b2232}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}dd{text-align:right;margin:0;font-weight:700}textarea{min-height:9rem}.cta{grid-template-columns:minmax(0,1fr)}
+</style><script defer src="agent-slo-error-budget.js"></script></head><body>
+<header><a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="#kits">Kits</a></nav></header>
+<main><div class="tool-hero"><h1>AI Agent SLO, Error-Budget &amp; Fallback-Model Cost Calculator</h1>
+<p>Will a second model keep your agent on target? Compare recovered runs with the extra cost and delay. No uploads or API calls.</p></div>
+<div class="presets"><button id="healthy">Healthy 99.5% Production Agent</button><button id="outage">Primary Outage + Fallback Active</button><button id="unhedged">Unhedged High-Burn Agent</button><button id="reset" class="ghost">Reset</button></div>
+<div class="tool"><section class="panel" id="controls"><h2>Run assumptions</h2><div class="fields">
+<label>Target SLO<select id="target_slo_pct"><option value="99">99.0%</option><option value="99.5">99.5%</option><option value="99.9">99.9%</option><option value="custom">Custom</option></select></label>
+<label id="customLabel" style="display:none">Custom SLO (%)<input required type="number" id="custom" min="0.0001" max="99.9999" step="0.0001"></label>
+<label>Monthly agent runs<input required type="number" id="monthly_agent_runs" min="1" max="10000000000" step="1"></label>
+<label>Primary errors (%)<input required type="number" id="primary_error_rate_pct" min="0" max="100" step="0.0001"></label>
+<label>Errors recovered (%)<input required type="number" id="fallback_recovery_pct" min="0" max="100" step="0.0001"></label>
+<label>Primary ($/run)<input required type="number" id="primary_cost_per_run_usd" min="0" max="10000" step="0.00000001"></label>
+<label>Fallback ($/attempt)<input required type="number" id="fallback_cost_per_run_usd" min="0" max="10000" step="0.00000001"></label>
+<label>Primary p95 (s)<input required type="number" id="primary_p95_sec" min="0" max="86400" step="0.001"></label>
+<label>Fallback p95 (s)<input required type="number" id="fallback_p95_sec" min="0" max="86400" step="0.001"></label>
+</div><div class="row"><input type="checkbox" id="enabled"><label for="enabled">Try fallback on every primary error</label></div>
+<p>Every attempt is billed, even if recovery fails. Turn fallback off to simulate a single model.</p>
+<details><summary>How to read the forecast</summary><p>Allowed failures round down to whole runs. Forecasts are expectations. Burn divides the final error rate by the allowed rate; days assume steady traffic and a fresh 30-day budget, extrapolated beyond reset.</p><p>Healthy below 0.8×; Warning through 1×; Burn Alert above 1×; Breached if a full month’s budget is projected to run out within a day. These are projections, not incident history.</p><p>For the p95 proxy, treat each stage as fixed at its p95. Add fallback time only if more than 5% of runs take that path. Use real traces to measure the actual percentile.</p></details></section>
+<section class="panel"><p role="alert" id="error"></p><div id="results"><div aria-live="polite"><h2>30-day forecast <span id="badge"></span></h2><strong id="headline"></strong><div id="track" aria-hidden="true"><div id="fill"></div></div><small id="caption"></small><dl id="metrics"></dl></div>
+<div class="presets"><button id="md">Copy Markdown</button><button id="json">Copy JSON</button></div><p role="status" id="status"></p><textarea readonly id="report" aria-label="SLO policy report"></textarea></div></section></div>
+<section class="cta" id="kits"><div><h2>Check the forecast against production</h2><p>Profile retry spend with LLM Cost or replay slow paths with AgentTrace. Both are included in All-Access.</p><div class="links">
+<a class="button" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/bnngl">AgentTrace Pro Kit · $19</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 without AgentTrace · $39</a></div></div></section></main></body></html>
