@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://rxlee123.github.io/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="RannyX AI &amp; MCP Engineering Kits and Free Developer Tools">
-  <meta property="og:description" content="Spot breaking changes with MCP Migration Diff in your browser or the MCP Migration Report server. Explore fourteen free browser tools and AI engineering Pro kits.">
-  <meta name="twitter:description" content="Spot breaking changes with MCP Migration Diff in your browser or the MCP Migration Report server. Explore fourteen free browser tools and AI engineering Pro kits.">
+  <meta property="og:description" content="Spot breaking changes with MCP Migration Diff in your browser or the MCP Migration Report server. Explore fifteen free browser tools and AI engineering Pro kits.">
+  <meta name="twitter:description" content="Spot breaking changes with MCP Migration Diff in your browser or the MCP Migration Report server. Explore fifteen free browser tools and AI engineering Pro kits.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rxlee123.github.io/">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@
     {
       "@type": "ItemList",
       "name": "Free in-browser AI, LLM, MCP and RAG tools",
-      "numberOfItems": 14,
+      "numberOfItems": 15,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -119,6 +119,12 @@
           "position": 14,
           "name": "MCP JSON-RPC 2.0 Payload & Stdio Framing Debugger",
           "url": "https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "LLM Rate-Limit, Backoff & Retry-Storm Cost Simulator",
+          "url": "https://rxlee123.github.io/tools/llm-retry-storm-simulator.html"
         }
       ]
     }
@@ -130,9 +136,9 @@
   <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 14 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta property="og:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 15 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
   <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
-  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 14 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
+  <meta name="twitter:image:alt" content="RannyX AI &amp; MCP engineering toolkit: 15 free browser tools, 10 Docker servers in the MCP Registry, MIT open core and Pro kits.">
 </head>
 <body>
 <header>
@@ -276,12 +282,13 @@
   </section>
   <section id="tools">
     <h2>Interactive Free Tools</h2>
-    <p>Try <a href="tools/">all fourteen browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
+    <p>Try <a href="tools/">all fifteen browser tools</a> with sample data already loaded. No sign-up, no uploads, no third-party scripts.</p>
     <div class="tool-cards">
       <figure><figcaption><a href="tools/agent-ci-config-builder.html">Agent CI Workflow Config Builder</a></figcaption><p>Choose Python 3.11-3.13, trigger branches, free CI gates and MCP Registry servers. Copy or download a valid agent-ci.yml and .mcp.json.</p></figure>
       <figure><figcaption><a href="tools/agent-eval-diff.html">Agent &amp; Prompt Eval Diff</a></figcaption><p>Compare two runs by case ID. See which answers regressed, how latency and tokens changed, and download a Markdown report for CI.</p></figure>
       <figure><figcaption><a href="tools/agent-trace-waterfall.html">Agent Trace Waterfall</a></figcaption><p>Inspect overlapping LLM, retrieval and tool calls in a JSON or OpenTelemetry trace. Find slow spans and estimate token costs.</p></figure>
       <figure><figcaption><a href="tools/llm-cost-calculator.html">LLM Token Cost &amp; Retry-Storm Calculator</a></figcaption><p>Estimate daily and monthly spend for GPT-4o, Claude Sonnet and Gemini 2.5, including cached tokens and retry waste. Copy a CI budget gate.</p></figure>
+      <figure><figcaption><a href="tools/llm-retry-storm-simulator.html">LLM Rate-Limit, Backoff &amp; Retry-Storm Cost Simulator</a></figcaption><p>Simulate 429 retry traffic and compare cost exposure and p95 waits with full jitter or a circuit breaker.</p></figure>
       <figure><figcaption><a href="tools/rag-eval-sandbox.html">RAG Recall@k, MRR &amp; nDCG@k Evaluator</a></figcaption><p>Paste JSON or JSONL retrieval runs and get per-query Recall, Precision, Hit Rate, MRR and nDCG. Copy a CI quality gate.</p></figure>
       <figure><figcaption><a href="tools/mcp-migration-diff.html">MCP Breaking-Change &amp; Migration Diff</a></figcaption><p>Compare MCP tools/list versions, identify breaking changes and export an upgrade checklist.</p></figure>
       <figure><figcaption><a href="tools/mcp-jsonrpc-debugger.html">MCP JSON-RPC 2.0 Payload &amp; Stdio Framing Debugger</a></figcaption><p>Pair requests with replies, spot broken NDJSON lines and distinguish protocol errors from tool failures.</p></figure>

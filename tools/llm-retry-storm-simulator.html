@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Rate-Limit, Backoff &amp; Retry-Storm Cost Simulator · RannyX</title>
+  <meta name="description" content="Simulate LLM API 429s, retry amplification, token costs and p95 wait time. Compare fixed and exponential backoff, full jitter and a circuit breaker locally.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/llm-retry-storm-simulator.html">
+  <meta property="og:title" content="LLM Rate-Limit, Backoff &amp; Retry-Storm Cost Simulator · RannyX">
+  <meta property="og:description" content="Simulate LLM API 429s, retry amplification, token costs and p95 wait time. Compare fixed and exponential backoff, full jitter and a circuit breaker locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/llm-retry-storm-simulator.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM Rate-Limit, Backoff &amp; Retry-Storm Cost Simulator · RannyX">
+  <meta name="twitter:description" content="Simulate LLM API 429s, retry amplification, token costs and p95 wait time. Compare fixed and exponential backoff, full jitter and a circuit breaker locally.">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LLM Rate-Limit, Backoff & Retry-Storm Cost Simulator","url":"https://rxlee123.github.io/tools/llm-retry-storm-simulator.html","description":"Simulate LLM API 429s, retry amplification, token costs and p95 wait time. Compare fixed and exponential backoff, full jitter and a circuit breaker locally.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/llm-retry-storm-simulator.html","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"RannyX AI & MCP Engineering Kits","url":"https://rxlee123.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"LLM Cost & Retry-Storm Profiler Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qnrdk","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qnrdk","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AgentEval CI Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/zslfej","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/zslfej","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    [hidden] { display: none !important }
+    .tool-hero { padding-top: 1rem }
+    .tool-hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); text-wrap: balance }
+    .tool-hero p { max-width: 84ch }
+    .tool { margin: 1rem 0; gap: 1rem }
+    .panel { margin: 0; font-variant-numeric: tabular-nums }
+    .panel p { margin: .65rem 0 }
+    .panel .fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem }
+    .wide { grid-column: 1 / -1 }
+    label, select, input { min-width: 0 }
+    input, select { font-size: 1rem }
+    input[aria-invalid=true] { border: 2px solid var(--gold) }
+    .panel h3 { margin-top: 1.25rem; font-size: 1.1rem }
+    button.ghost:hover { background: var(--paper); color: var(--ink) }
+    .presets button[aria-pressed=true] { background: var(--ice); color: var(--ink) }
+    .presets button { flex: 1 1 14rem; text-wrap: balance }
+    .row { gap: .5rem }
+    .row button { font-size: .88rem; padding: .6rem .7rem }
+    #error, #waste { color: var(--gold); font-weight: 700 }
+    #error:empty, #feedback:empty { display: none }
+    .badge[data-risk=Elevated] { background: #594513; color: #ffe4a7 }
+    .badge[data-risk=Storm] { background: #803819; color: #ffdfc7 }
+    .metrics { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: .9rem }
+    .metrics strong { display: block; font-size: 1.6rem; color: var(--ice) }
+    td, th { padding: .42rem .3rem; text-align: right }
+    td:first-child, th:first-child { text-align: left }
+    table { table-layout: fixed }
+    #schedule i { height: .35rem; margin-top: .25rem; background: var(--gold) }
+    #schedule tr:first-child i { background: var(--ice) }
+    #python { max-height: 18rem }
+    #manual { min-height: 7rem }
+    .cta .links { flex-direction: column; min-width: 0 }
+    @media(max-width: 32rem) {
+      .presets { gap: .4rem }
+      .presets button { padding: .6rem }
+      label { font-size: .83rem }
+      .fields label { align-content: end }
+      .cost-table thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+      #costs, #costs tr { display: block }
+      #costs tr { border-bottom: 1px solid var(--rule); padding-block: .5rem }
+      #costs td { display: flex; justify-content: space-between; gap: .5rem; border: 0; padding: .1rem; font-size: .9rem }
+      #costs td:first-child { font-weight: 750 }
+      #costs td:not(:first-child)::before { content: attr(data-label); color: var(--muted) }
+      td, th { font-size: .79rem; padding-inline: .15rem }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="llm-cost-calculator.html">Token cost</a><a href="../#kits">Kits</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <p class="crumbs"><a href="../">Home</a> / <a href="./">Free tools</a> / Retry simulator</p>
+    <h1>LLM Rate-Limit, Backoff &amp; Retry-Storm Cost Simulator</h1>
+    <p>How much extra traffic does a 429 trigger? Compare retry policies, estimate the budget at risk and copy a Python configuration. No uploads or API calls.</p>
+  </div>
+  <noscript>Enable JavaScript to simulate retries in this tab.</noscript>
+  <div class="presets" role="group" aria-label="Load a scenario">
+    <button class="ghost" data-preset="healthy">Healthy Jittered Backoff</button>
+    <button class="ghost" data-preset="herd">429 Thundering Herd Retry Storm (No Jitter)</button>
+    <button class="ghost" data-preset="loop">Runaway Agent Loop + Circuit Breaker Protection</button>
+  </div>
+  <div class="tool">
+    <form class="panel" id="settings" autocomplete="off" novalidate>
+      <div class="yaml-head"><h2>Traffic &amp; retry policy</h2><button type="button" class="ghost" id="reset">Reset</button></div>
+      <div class="fields">
+        <label>Requests / min<input id="requests_per_min" required type="number" min="1" max="10000000" step="1"></label>
+        <label>429 rate (%)<input id="rate_limit_429_pct" required type="number" min="0" max="100" step="any"></label>
+        <label class="wide">Backoff strategy<select id="backoff_strategy">
+          <option>Fixed</option><option>Exponential</option><option>Exponential + Full Jitter</option><option>Exponential + Circuit Breaker</option>
+        </select></label>
+        <label>Max retries<input id="max_retries" required type="number" min="0" max="12" step="1"></label>
+        <label>Base delay (ms)<input id="base_delay_ms" required type="number" min="1" max="60000" step="1"></label>
+        <label class="wide" id="threshold">Open circuit at 429 rate (%)<input id="circuit_breaker_error_pct" required type="number" min="0.01" max="100" step="any"></label>
+      </div>
+      <h3>Tokens &amp; prices per million</h3>
+      <div class="fields">
+        <label>Avg input tokens<input id="avg_input_tokens" required type="number" min="0" max="10000000" step="1"></label>
+        <label>Avg output tokens<input id="avg_output_tokens" required type="number" min="0" max="10000000" step="1"></label>
+        <label>Input ($ / 1M)<input id="input_price_per_1m" required type="number" min="0" max="100000" step="any"></label>
+        <label>Output ($ / 1M)<input id="output_price_per_1m" required type="number" min="0" max="100000" step="any"></label>
+      </div>
+      <p id="error" role="alert"></p>
+      <p class="note">Prices are examples. Use your contract rates and count original requests before SDK retries.</p>
+      <details><summary>How the estimates work</summary>
+        <p>Each attempt independently hits a 429 with probability p. Retry n gets RPM × pⁿ calls per minute. Backoff changes timing, not this fixed rate. Real traffic may recover or cluster.</p>
+        <p>Delays double after each retry unless fixed, capped at 60 seconds. Full jitter draws uniformly from zero to that cap. The p95 is total sleep across all original requests, including zero waits, not model runtime. Jitter uses a repeatable sample of 10,000 requests.</p>
+        <p>The breaker compares the supplied rate with the threshold before retrying. It never blocks originals. No rolling window, recovery probes or changes in provider capacity are modeled.</p>
+        <p>Retry risk starts Low. At 1.1× it becomes Elevated, at 1.5× Storm, and at 3× Critical. A low multiplier does not mean requests succeed.</p>
+      </details>
+    </form>
+    <section class="panel" aria-label="Simulation results">
+      <div class="yaml-head"><h2>Retry risk</h2><span id="risk" class="badge"></span></div>
+      <p id="status" role="status"></p>
+      <div id="results" hidden>
+        <div class="metrics"><div>Amplification<strong id="factor"></strong></div><div>p95 retry wait<strong id="p95"></strong></div></div>
+        <h3>Cost exposure (USD)</h3>
+        <table class="cost-table" aria-label="Token costs in USD"><thead><tr><th>Period</th><th>Baseline</th><th>Storm</th><th>Waste</th></tr></thead><tbody id="costs"></tbody></table>
+        <p id="waste"></p>
+        <p class="note">Assumes every attempt costs the full token price. Rejected 429s may be free. Waste is potential extra spend, not a bill. A month is 30 days.</p>
+        <h3>Retry schedule</h3>
+        <table aria-label="Retry schedule"><thead><tr><th>Attempt</th><th>Calls/min</th><th>Wait (ms)</th><th>Mean total (ms)</th></tr></thead><tbody id="schedule"></tbody></table>
+        <p class="note">Bars show traffic relative to the original call volume. Total wait accumulates through each attempt.</p>
+        <div class="row"><button id="copyMarkdown">Copy Markdown</button><button id="copyJson">Copy JSON</button><button class="ghost" id="saveMarkdown">Save .md</button><button class="ghost" id="saveJson">Save .json</button></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" id="config" hidden>
+    <div class="yaml-head"><h2>Python retry policy</h2><button id="copyPython">Copy Python</button></div>
+    <p class="note">For idempotent requests only. After a 429, pass a one-based retry number, the measured 429 percentage and any Retry-After in seconds. None means stop. Disable duplicate SDK retries and enforce an overall deadline.</p>
+    <pre class="yaml" id="python" tabindex="0"></pre>
+  </section>
+  <p id="feedback" role="status"></p>
+  <textarea id="manual" readonly hidden aria-label="Text for manual copying"></textarea>
+  <aside class="cta">
+    <div><h2>Check the estimate against real runs</h2><p>Profile retry spend in traces with the LLM Cost kit. Compare agent runs in CI with AgentEval, or get both in the suite.</p></div>
+    <div class="links">
+      <a class="button" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost &amp; Retry-Storm Profiler Pro Kit · $19</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/zslfej">AgentEval CI Pro Kit · $19</a>
+      <a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Complete Engineering Suite · $39</a>
+    </div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser. <a href="../">All kits &amp; tools</a></footer>
+<script src="llm-retry-storm-simulator.js?v=20261214"></script>
+</body>
+</html>

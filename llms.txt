@@ -3,6 +3,7 @@
 RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and free interactive browser tools.
 
 ## Storefront
+- LLM Rate-Limit, Backoff & Retry-Storm Cost Simulator — estimate 429 amplification, token cost exposure and p95 wait under fixed or exponential backoff, full jitter and circuit breaking. Copy Python or export Markdown and JSON locally: https://rxlee123.github.io/tools/llm-retry-storm-simulator.html
 - MCP JSON-RPC 2.0 Payload & Stdio Framing Debugger — inspect a message or NDJSON transcript locally, pair IDs, find broken frames and distinguish protocol errors from tool failures. Export Markdown or JSON: https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html
 - MCP Tool Description Quality (TDQS) & Schema Scorer — score tools/list JSON locally with an independent 0–5 rubric for clarity, parameter coverage, constraints and overlap. Export Markdown or JSON fixes: https://rxlee123.github.io/tools/mcp-tdqs-scorer.html
 - RAG Chunking & Context-Window Budget Visualizer — compare fixed-size, sentence, paragraph and Markdown-heading splits, highlight overlap, estimate top-k token usage and copy JSON or Python settings locally: https://rxlee123.github.io/tools/rag-chunk-visualizer.html
