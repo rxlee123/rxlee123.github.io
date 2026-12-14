@@ -41,6 +41,7 @@ pre.yaml { margin: 0; overflow-x: auto; font: .82rem/1.55 ui-monospace, monospac
 .cta { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center; background: #2b2640; border-left: 4px solid var(--gold); padding: 1.5rem; margin-block: 2.5rem; border-radius: 0 .6rem .6rem 0 }
 .cta h2 { font-size: 1.4rem }
 .cta .links { display: flex; flex-wrap: wrap; gap: .8rem }
+.cta .links.kits { flex-direction: column }
 .button.alt { background: var(--gold) }
 .note { font-size: .85rem }
 .tool-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap: 1rem }

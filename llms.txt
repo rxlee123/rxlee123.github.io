@@ -51,9 +51,12 @@ See the profile README for the complete server list and container image referenc
 - `io.github.rxlee123/agent-eval-mcp-server` — `ghcr.io/rxlee123/agent-eval-mcp-server:1.0.5`
 
 ## Kits on Gumroad
+- 7-in-1 All-Access Suite (save $80 vs $129 separately) · $49: https://rxlee3.gumroad.com/l/memccg
 - 5-in-1 Complete Suite · $39: https://rxlee3.gumroad.com/l/qklfjg
 - MCP Guard Pro · $15: https://rxlee3.gumroad.com/l/qbytca
 - AgentEval Pro Kit · $19: https://rxlee3.gumroad.com/l/zslfej
 - MCP Server Production Starter Kit · $19: https://rxlee3.gumroad.com/l/cjxqmp
 - LLM Cost Pro Kit · $19: https://rxlee3.gumroad.com/l/qnrdk
 - RAG Eval Pro Kit · $19: https://rxlee3.gumroad.com/l/svysul
+- AgentTrace Telemetry, Flamegraph & Replay Pro Kit · $19: https://rxlee3.gumroad.com/l/bnngl
+- PromptDiff & Structured Output CI Guard Pro Kit · $19: https://rxlee3.gumroad.com/l/xeobr
