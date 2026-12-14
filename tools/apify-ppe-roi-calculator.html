@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apify Pay-Per-Event (PPE) &amp; Data-Monitor Cost Calculator · RannyX</title>
+  <meta name="description" content="Estimate Apify pay-per-event costs, $5 credit coverage and time saved for five data monitors or a custom Actor. Export a budget and GitHub Actions schedule locally.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/apify-ppe-roi-calculator.html">
+  <meta property="og:title" content="Apify PPE &amp; Data-Monitor Cost Calculator · RannyX">
+  <meta property="og:description" content="Compare monthly and annual Apify costs with manual maintenance. Check $5 credit coverage and copy a GitHub Actions schedule.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/apify-ppe-roi-calculator.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apify PPE &amp; Data-Monitor Cost Calculator · RannyX">
+  <meta name="twitter:description" content="Compare monthly and annual Apify costs with manual maintenance. Check $5 credit coverage and copy a GitHub Actions schedule.">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Apify Pay-Per-Event (PPE) & Data-Monitor Cost Calculator","url":"https://rxlee123.github.io/tools/apify-ppe-roi-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/apify-ppe-roi-calculator.html","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/memccg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/memccg","price":"49","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    [hidden], #error:empty, #feedback:empty { display: none !important }
+    header { padding-block: 1rem }
+    .tool-hero { padding-block: 1.7rem .2rem }
+    .tool-hero h1 { font-size: clamp(1.8rem,3.2vw,2.6rem); text-wrap: balance }
+    .tool-hero p { max-width: 82ch; font-size: 1rem }
+    .tool { margin-block: 1.25rem; gap: clamp(1rem,3vw,2.5rem) }
+    .panel { margin: 0 }
+    .panel h2 { margin: 0 }
+    .fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem }
+    .wide { grid-column: 1 / -1 }
+    label, select, input { min-width: 0 }
+    input, select { font-size: 1rem }
+    input[readonly] { background: transparent; border-style: dashed }
+    [aria-invalid=true] { border-color: var(--gold) }
+    #error, .panel #override { color: var(--gold); font-weight: 650 }
+    button { font-size: .9rem }
+    button.ghost:hover { color: var(--ink); background: var(--paper) }
+    #quote { font-variant-numeric: tabular-nums; margin: 0 }
+    #quote h2, .line { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem }
+    #quote h2 { font-size: 1.28rem; padding-bottom: .75rem; border-bottom: 2px solid var(--ice) }
+    #monthly { font-size: clamp(1.85rem,4vw,2.55rem); color: var(--ice) }
+    .line { color: var(--muted); padding: .36rem 0; border-bottom: 1px solid var(--rule) }
+    .line strong { color: var(--paper); margin-left: auto; text-align: right }
+    #ruler { margin-top: 1.1rem; background: var(--gold); mask: repeating-linear-gradient(90deg, black 0 calc(5% - 2px), transparent 0 5%) }
+    #ruler i { height: .9rem }
+    #coverage { color: var(--paper); font-weight: 700; margin-top: .4rem }
+    #store { margin-top: 1rem; padding: .65rem 1rem }
+    #sources { margin: 1.5rem 0; border-block: 1px solid var(--rule); padding: 1rem 0 }
+    #sources h2 { font-size: 1.2rem }
+    #sources nav { gap: .55rem 1.4rem; margin-top: .6rem }
+    #sources a { color: var(--ice); text-decoration: underline }
+    #exports { margin: 1rem 0 }
+    #exports .row { gap: .5rem; margin: .65rem 0 }
+    #manual { min-height: 9rem }
+    #workflow p { margin-bottom: .7rem; max-width: 86ch }
+    #workflow pre { white-space: pre-wrap; overflow-wrap: anywhere }
+    @media (max-width: 35rem) {
+      header { gap: .6rem }
+      .tool-hero { padding-top: 1rem }
+      .fields { gap: .7rem }
+      .fields label { align-content: end }
+      select, input { padding-inline: .35rem }
+    }
+    @media (max-width: 22rem) { .fields { grid-template-columns: 1fr } }
+  </style>
+  <script defer src="apify-ppe-roi-calculator.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a>
+  <nav aria-label="Main"><a href="./">Free tools</a><a href="#sources">Monitors</a><a href="#workflow">GitHub Actions</a></nav>
+</header>
+<main>
+  <div class="tool-hero">
+    <h1>Apify pay-per-event cost calculator</h1>
+    <p>Compare the price of scheduled data checks with the hours you’d spend doing them by hand. This estimate stays in your browser. No uploads or Actor runs.</p>
+  </div>
+  <noscript>Enable JavaScript to calculate your estimate locally.</noscript>
+  <div class="tool">
+    <form id="inputs" class="panel" novalidate>
+      <div class="yaml-head"><h2>Monitor settings</h2><button id="reset" class="ghost" type="reset">Reset</button></div>
+      <div class="fields">
+        <label class="wide">Apify Actor<select id="actor">
+          <option value="public-grants-opportunity-monitor">Grants.gov</option>
+          <option value="clinicaltrials-monitor">ClinicalTrials.gov</option>
+          <option value="us-federal-register-monitor">US Federal Register</option>
+          <option value="openfda-recall-monitor">OpenFDA Recalls</option>
+          <option value="openalex-research-monitor">OpenAlex Research</option>
+          <option value="custom">Custom PPE Actor</option>
+        </select></label>
+        <label>Events per run<input id="events" name="events_per_run" value="100" inputmode="numeric"></label>
+        <label>USD per event<input id="price" name="price_per_event_usd" value="0.003" inputmode="decimal"></label>
+        <label>Schedule<select id="cadence">
+          <option value="daily">Daily</option><option value="twice">Twice-daily</option><option value="hourly">Hourly</option><option value="weekly">Weekly</option><option value="custom">Custom</option>
+        </select></label>
+        <label>Runs per month<input id="runs" name="runs_per_month" value="30" inputmode="numeric" readonly></label>
+        <label>Engineer USD/hour<input id="rate" name="eng_hourly_rate_usd" value="75" inputmode="decimal"></label>
+        <label>Hours saved/month<input id="hours" name="manual_hours_saved_per_month" value="4" inputmode="decimal"></label>
+      </div>
+      <p id="error" role="alert"></p>
+      <p id="override" class="note" hidden>Scenario price only. These Store monitors charge $0.003 per event.</p>
+      <p class="note">Count every returned record, including repeats. Presets use 30 days or four weekly runs. Choose Custom to enter an exact run count.</p>
+    </form>
+    <section id="quote" aria-live="polite" hidden>
+      <h2>Monthly PPE cost <span id="monthly"></span></h2>
+      <div class="line">Events per month<strong id="volume"></strong></div>
+      <div class="line">Cost per 1,000 events<strong id="thousand"></strong></div>
+      <div class="line">Annual cost (12 months)<strong id="annual"></strong></div>
+      <div class="line">Manual work saved/month<strong id="labor"></strong></div>
+      <div class="line">Monthly net savings (ROI)<strong id="net"></strong></div>
+      <p class="note">Net = hours saved × rate − monthly PPE. ROI = net ÷ PPE before credits. Excludes setup, runner and other platform costs.</p>
+      <div id="ruler" aria-hidden="true"><i></i></div>
+      <p id="coverage"></p>
+      <p id="balance" class="note"></p>
+      <a class="button" id="store" href="#sources"></a>
+    </section>
+  </div>
+  <section id="exports" aria-label="Export estimate">
+    <div class="row">
+      <button data-copy="markdown" class="ghost">Copy Markdown</button><button data-copy="json" class="ghost">Copy JSON</button>
+      <button data-save="markdown" class="ghost">Download .md</button><button data-save="json" class="ghost">Download .json</button>
+    </div>
+    <p id="feedback" role="status"></p>
+    <textarea id="manual" aria-label="Select and copy manually" readonly hidden></textarea>
+  </section>
+  <section id="sources">
+    <h2>Open a monitor in the Apify Store · $0.003 per event</h2>
+    <nav aria-label="Apify Store monitors">
+      <a href="https://apify.com/rannyx/public-grants-opportunity-monitor">Grants.gov</a>
+      <a href="https://apify.com/rannyx/clinicaltrials-monitor">ClinicalTrials.gov</a>
+      <a href="https://apify.com/rannyx/us-federal-register-monitor">US Federal Register</a>
+      <a href="https://apify.com/rannyx/openfda-recall-monitor">OpenFDA Recalls</a>
+      <a href="https://apify.com/rannyx/openalex-research-monitor">OpenAlex Research</a>
+    </nav>
+  </section>
+  <section id="workflow" class="panel">
+    <div class="yaml-head"><h2>Schedule a monitor with GitHub Actions</h2><button data-copy="yaml">Copy workflow</button></div>
+    <p>Review and save <a href="https://gist.github.com/rxlee123/dc73348be760a32b989b89b13afc5f38">apify_monitor_client.py</a> and your Actor’s input.json in the repository root. Save the YAML as .github/workflows/monitor.yml.</p>
+    <p class="note">The default runs an offline self-test. For billable runs, set the APIFY_API_TOKEN repository secret and set the ENABLE_PAID_RUNS variable to true. Set result limits in your Actor input: this estimate does not cap charges. Fresh runners don’t retain comparison history.</p>
+    <p id="scheduleNote"></p>
+    <pre class="yaml" id="yaml"></pre>
+  </section>
+  <aside class="cta">
+    <div><h2>Test the agents that use your data</h2><p>Check prompts, trace requests and profile token costs with the seven engineering kits. One-time downloads, separate from Apify usage.</p></div>
+    <div class="links kits"><a class="button alt" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a><a href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div>
+  </aside>
+</main>
+<footer>RannyX · Built with AI assistance. <a href="../#apify">About the monitors</a></footer>
+</body>
+</html>
