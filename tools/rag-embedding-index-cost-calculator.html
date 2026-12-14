@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>RAG Embedding, Vector Index RAM & Query Cost Calculator · RannyX</title>
+<meta name="description" content="Estimate embedding vectors, quantized storage, HNSW RAM and monthly RAG embedding costs locally. No uploads or API calls.">
+<link rel="canonical" href="https://rxlee123.github.io/tools/rag-embedding-index-cost-calculator.html">
+<meta property="og:title" content="RAG Embedding, Vector Index RAM & Query Cost Calculator · RannyX">
+<meta property="og:description" content="Size vector indexes and embedding costs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxlee123.github.io/tools/rag-embedding-index-cost-calculator.html">
+<meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAG Embedding, Vector Index RAM & Query Cost Calculator · RannyX">
+<meta name="twitter:description" content="Size vector indexes and embedding costs in your browser.">
+<meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+<meta name="twitter:image:alt" content="RannyX AI and MCP engineering toolkit with free browser tools and Pro kits.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RAG Embedding, Vector Index RAM & Query Cost Calculator","url":"https://rxlee123.github.io/tools/rag-embedding-index-cost-calculator.html","description":"Estimate RAG vector storage and embedding costs locally.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/rag-embedding-index-cost-calculator.html","price":"0","priceCurrency":"USD"}}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RAG & Chunking Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/svysul","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/svysul","price":"19","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"LLM Cost & Retry-Storm Profiler Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qnrdk","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qnrdk","price":"19","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/memccg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/memccg","price":"49","priceCurrency":"USD"}}</script>
+
+<link rel="stylesheet" href="../styles.css?v=20261214">
+<link rel="stylesheet" href="tools.css?v=20261214">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+
+<style>
+.tool {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fields,.result-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.result {padding:.6rem 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.result span {display:block;color:var(--muted);font-size:.85rem}
+.result strong {font:700 1.1rem ui-monospace,monospace}
+@media(max-width:54rem){.tool{grid-template-columns:1fr}}
+@media(max-width:24rem){.fields,.result-grid{grid-template-columns:1fr}}
+label,input,select {min-width:0}
+.tool-hero {padding-top:1rem}
+.tool-hero h1 {font-size:clamp(1.9rem,3.6vw,2.7rem);text-wrap:balance}
+.tool {margin-top:1rem;gap:1rem}
+.tool .panel {margin:0}
+#track {height:.65rem;background:var(--rule);margin:.8rem 0}
+#share {height:100%;background:var(--ice)}
+.panel button.ghost:hover {background:var(--paper);color:var(--ink)}
+#report {min-height:7rem}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../">RannyX</a><nav aria-label="Main">
+<a href="./">Free tools</a>
+<a href="rag-eval-sandbox.html">RAG evaluator</a>
+<a href="../#kits">Kits</a></nav></header>
+<main>
+<div class="tool-hero">
+<p class="crumbs">
+<a href="../">Home</a> /
+<a href="./">Free tools</a> / RAG infrastructure</p>
+<h1>RAG Embedding, Vector Index RAM & Query Cost Calculator</h1><p>Estimate vector storage, index RAM and embedding spend before choosing infrastructure. Calculations stay in this tab; no data leaves your browser.</p></div>
+<div class="tool">
+<section class="panel" aria-label="Sizing assumptions">
+<h2>Corpus &amp; model assumptions</h2>
+<div class="presets">
+<button class="ghost" id="startup">Startup Docs · 50k chunks</button>
+<button class="ghost" id="enterprise">Enterprise SaaS · 2M float32</button>
+<button class="ghost" id="scale">Quantized Int8 · 10M scale</button></div>
+<div class="fields">
+<label>Documents<input required id="document_count" max="1000000000" type="number" min="1" value="10000"></label>
+<label>Avg chunks / document<input required id="avg_chunks_per_doc" max="100000" step="any" type="number" min="1" value="5"></label>
+<label>Avg tokens / chunk<input required id="avg_tokens_per_chunk" max="1000000" step="any" type="number" min="1" value="500"></label>
+<label>Embedding dimensions<select id="embedding_dimensions"><option>384</option><option>768</option><option selected>1536</option><option>3072</option></select></label>
+<label>Vector precision<select id="quantization"><option value="float32">Float32 · 4 bytes</option><option value="float16">Float16 · 2 bytes</option><option value="int8">Int8 · 1 byte</option><option value="binary">Binary · ⅛ byte</option></select></label>
+<label>HNSW overhead multiplier<input required id="hnsw_overhead_multiplier" max="100" type="number" min="1" step="any" value="1.6"></label>
+<label>Embedding price / 1M tokens ($)<input required id="embedding_price_per_1m_tokens_usd" max="1000000" type="number" min="0" step="any" value="0.02"></label>
+<label>Monthly churn (%)<input required id="monthly_churn_pct" type="number" min="0" max="100" step="any" value="5"></label>
+<label>Monthly queries<input required id="monthly_queries" max="1000000000000" type="number" min="0" value="100000"></label>
+<label>Tokens / query<input required id="tokens_per_query" max="1000000" type="number" min="1" step="any"></label></div>
+<p id="error" class="msg" role="alert"></p>
+<div class="row">
+<button id="reset" class="ghost">Reset</button></div>
+<p class="note">One vector per chunk (rounded up). Prices are examples. Include overlap when estimating tokens.</p>
+</section>
+<section class="panel" aria-label="Sizing results">
+<h2>Estimated footprint &amp; spend</h2>
+<div id="results">
+<div class="result-grid">
+<div class="result"><span>Total vectors</span><strong id="vectors"></strong></div>
+<div class="result"><span>Raw vectors</span><strong id="raw"></strong></div>
+<div class="result"><span>HNSW RAM estimate</span><strong id="ram"></strong></div>
+<div class="result"><span>RAM saved vs float32</span><strong id="savings"></strong></div>
+<div class="result"><span>Initial embedding</span><strong id="initial"></strong></div>
+<div class="result"><span>Monthly re-index + queries</span><strong id="monthly"></strong></div>
+<div class="result"><span>Monthly re-index</span><strong id="reindex"></strong></div>
+<div class="result"><span>Monthly query embeddings</span><strong id="queries"></strong></div></div>
+<div id="track" aria-hidden="true">
+<div id="share"></div></div>
+<p class="note">RAM used relative to float32</p>
+<p id="tier" role="status"></p></div>
+<p class="note" id="assumptions">Decimal MB/GB. RAM = vectors × dimensions × bytes × overhead. Sizing adds 30% headroom. Graph links may not compress, so verify memory and recall on real data. Churn replaces a share of tokens each month. Excludes replicas, metadata, hosting, search and generation.</p>
+<label>Copyable sizing report<textarea id="report" readonly></textarea></label>
+<div class="row">
+<button id="copySizing">Copy report</button>
+<button id="markdown" class="ghost">Markdown</button>
+<button id="json" class="ghost">JSON</button></div>
+<p id="feedback" role="status" class="note"></p>
+</section></div>
+<aside class="cta">
+<div>
+<h2>Evaluate the retrieval pipeline too</h2><p>Size infrastructure here, then test chunking quality and control model spend with the Pro kits.</p></div>
+<div class="links kits">
+<a class="button" href="https://rxlee3.gumroad.com/l/svysul">RAG &amp; Chunking Eval Pro Kit · $19</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+<a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div></aside></main>
+<footer>RannyX · Built with AI assistance. Runs entirely in your browser.
+<a href="../">All kits &amp; tools</a></footer>
+<script src="rag-embedding-index-cost-calculator.js?v=20261214"></script>
+</body></html>
