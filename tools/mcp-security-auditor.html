@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>MCP Server Security &amp; Threat-Model Readiness Auditor · RannyX</title>
+  <meta name="description" content="Review MCP server security across transport, tool integrity, input handling and runtime resilience. Build a weighted remediation report locally, without uploads or network calls.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-security-auditor.html">
+  <meta property="og:title" content="MCP Server Security &amp; Threat-Model Readiness Auditor · RannyX">
+  <meta property="og:description" content="A private, weighted review of twelve MCP security controls, with an actionable Markdown handoff.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-security-auditor.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Server Security & Threat-Model Readiness Auditor","url":"https://rxlee123.github.io/tools/mcp-security-auditor.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"image":"https://rxlee123.github.io/assets/og-card.png","offers":{"@type":"Offer","url":"https://rxlee123.github.io/tools/mcp-security-auditor.html","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Guard & Eval Pro Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qbytca","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qbytca","price":"15","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"MCP Server Production Starter Kit","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/cjxqmp","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/cjxqmp","price":"19","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/memccg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/memccg","price":"49","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Complete 5-in-1 Suite","image":"https://rxlee123.github.io/assets/og-card.png","url":"https://rxlee3.gumroad.com/l/qklfjg","offers":{"@type":"Offer","url":"https://rxlee3.gumroad.com/l/qklfjg","price":"39","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+  <style>
+    [hidden], .msg:empty { display: none !important }
+    header { padding-block: 1rem }
+    .tool-hero { padding-block: 1.6rem 0 }
+    .tool-hero h1 { font-size: clamp(1.9rem,3.8vw,2.8rem); text-wrap: balance }
+    .tool-hero p { max-width: 82ch; font-size: 1rem }
+    .tool { grid-template-columns: minmax(0,1.25fr) minmax(17rem,.75fr); gap: 1.25rem; margin-block: 1.5rem }
+    .panel { margin: 0; padding: clamp(1rem,2vw,1.5rem) }
+    .panel h2 { margin: 0; font-size: 1.2rem }
+    .presets { margin-block: .8rem 1rem }
+    .presets button { min-height: 2.7rem }
+    .controls { display: grid; gap: .15rem }
+    .control { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: .6rem; padding: .7rem .25rem; border-top: 1px solid var(--rule); cursor: pointer }
+    .control input { width: 1.1rem; height: 1.1rem; margin: .25rem 0 0; accent-color: var(--ice) }
+    .control strong { display: block; color: var(--paper); font-size: .94rem }
+    .control small { display: block; color: var(--muted); line-height: 1.4; margin-top: .12rem }
+    .weight { color: var(--gold); font: .78rem ui-monospace,monospace; white-space: nowrap; padding-top: .2rem }
+    .control:has(:checked) strong { color: var(--ice) }
+    .domain { margin: 1.2rem 0 .45rem; font-size: 1.08rem }
+    .presets button[aria-pressed=true] { color: var(--ink); background: var(--ice) }
+    button.ghost:hover { border-color: var(--ice) }
+    .segments { grid-column: 1/-1; display: flex; gap: 3px }
+    .segments span { height: .5rem; background: var(--rule) }
+    .segments .met { background: var(--ice) }
+    #handoff { margin-top: 1rem }
+    #summary p { margin-bottom: .75rem }
+    #summary { position: sticky; top: 1rem; align-self: start }
+    #score { font-size: 3rem; line-height: 1.05 }
+    #badge { margin-left: .5rem }
+    .domain-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; padding-block: .3rem; border-bottom: 1px solid var(--rule); font-size: .88rem }
+    .domain-row b { font: .82rem ui-monospace,monospace; color: var(--ice) }
+    #first-action { border-left: 3px solid var(--gold); padding: .6rem .75rem; background: var(--ink); color: var(--paper) }
+    #remediation { padding-left: 1.3rem; font-size: .9rem }
+    #remediation li { margin-block: .4rem }
+    #report { display: block; min-height: 18rem; height: 26rem; color: var(--ice); line-height: 1.5; margin-block: .6rem 1rem }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem }
+    .actions button { flex: 1 1 9rem }
+    .panel .msg { color: var(--gold); font-weight: 650 }
+    .cta h2 { margin-bottom: .35rem }
+    .cta .links { flex-wrap: wrap }
+    @media (max-width:54rem) { .tool { grid-template-columns: 1fr } #summary { position: static; grid-row: 1 } }
+    @media (max-width:30rem) { .weight { font-size: .7rem } .actions button { flex-basis: 100% } }
+  </style>
+  <script defer src="mcp-security-auditor.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../"><svg aria-hidden="true" width="33" height="32" viewBox="0 0 33 32"><path fill="currentColor" d="M0 3h8l10 13L8 29H0l10-13zM15 3h8l10 13-10 13h-8l10-13z"/></svg>RannyX</a><nav><a href="./">All tools</a><a href="../#servers">Server guide</a><a href="#kits">Pro kits</a></nav></header>
+<main>
+  <div class="tool-hero">
+    <h1>MCP Server Security &amp; Threat-Model Readiness Auditor</h1>
+    <p>Which controls can you verify before release? Start with an example or check your own evidence. This MCP security checklist runs locally. No server scans, uploads or API calls.</p>
+  </div>
+  <noscript>Enable JavaScript to review controls and export your local report.</noscript>
+  <div class="presets" role="group" aria-label="Example security postures">
+    <button type="button" class="ghost" id="preset-prototype">Local Unhardened Prototype</button>
+    <button type="button" class="ghost" id="preset-staging">Team Staging Server</button>
+    <button type="button" class="ghost" id="preset-production">Production Hardened MCP Server</button>
+    <button type="button" class="ghost" id="reset">Reset</button>
+  </div>
+  <div class="tool">
+    <section class="panel" aria-labelledby="controls-title"><h2 id="controls-title">Controls to verify</h2><p class="note">Check a control only when you can point to an implementation or test. Weights total 100 points.</p><div id="controls"></div></section>
+    <section class="panel" id="summary" aria-label="Readiness summary">
+      <h2>Readiness summary</h2>
+      <div role="status" aria-atomic="true">
+        <p><strong id="score">0</strong>/100 <span id="badge" class="badge fail">High risk</span></p>
+        <p>Grade <strong id="grade">F</strong> · <span id="coverage"></span></p>
+      </div>
+      <div id="domains" aria-label="Domain coverage"></div>
+      <p id="first-action"></p>
+      <div class="row"><a href="#actions">Review priorities</a><a href="#handoff">Export report</a></div>
+      <details><summary>How to interpret the score</summary>
+        <p>Checked weights add up to 100. A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60. Checklist risk is high below 70, moderate at 70–89 and lower at 90+. Review every gap, even with an A.</p>
+        <p>Use this as a starting point for OWASP MCP threat modeling. These are independent weights, not an OWASP rating, compliance decision or proof of security.</p>
+      </details>
+    </section>
+  </div>
+  <section class="panel" id="actions">
+    <h2>Prioritized remediation</h2>
+    <p class="note">Highest weight first, then checklist order. Select a control to revisit it.</p>
+    <ol id="remediation"></ol>
+    <p id="complete" hidden>No unchecked controls. Keep your evidence current and retest the deployment.</p>
+  </section>
+  <section class="panel" id="handoff" aria-labelledby="report-title">
+    <div class="yaml-head"><h2 id="report-title">Security handoff</h2>
+      <div class="row" role="group" aria-label="Report format">
+        <button type="button" id="md">Markdown</button><button type="button" id="json">JSON</button>
+      </div>
+    </div>
+    <label for="report" id="filename">SECURITY-AUDIT.md</label>
+    <textarea id="report" spellcheck="false" readonly></textarea>
+    <div class="actions">
+      <button type="button" id="copy-report">Copy report</button>
+      <button type="button" id="download" class="ghost">Download report</button>
+    </div>
+    <p class="msg" id="message" role="status"></p>
+  </section>
+  <section class="cta" id="kits"><div><h2>Turn findings into guardrails</h2><p>Use the evidence checklist to shape your next hardening pass. Product kits are optional starting points for implementation.</p></div><div class="links kits"><a class="button" href="https://rxlee3.gumroad.com/l/qbytca">MCP Guard &amp; Eval Pro Kit · $15</a><a class="button alt" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Server Production Starter Kit · $19</a><a class="button" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a><a class="button alt" href="https://rxlee3.gumroad.com/l/qklfjg">Complete 5-in-1 Suite · $39</a></div></section>
+</main><footer><span>RannyX · Local-first MCP engineering tools</span><a href="../">All tools and servers</a></footer>
+</body></html>

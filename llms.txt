@@ -3,6 +3,7 @@
 RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and free interactive browser tools.
 
 ## Storefront
+- MCP Server Security & Threat-Model Readiness Auditor — review twelve weighted controls locally and export a prioritized remediation checklist as SECURITY-AUDIT.md or JSON. No server scan or uploads: https://rxlee123.github.io/tools/mcp-security-auditor.html
 - MCP Multi-Client Config Generator — choose from ten pinned MCP Registry Docker images or add a custom stdio or HTTP server. Copy or download JSON locally for Claude Desktop, Cursor, VS Code, Windsurf or Cline: https://rxlee123.github.io/tools/mcp-client-config-generator.html
 - Apify Pay-Per-Event (PPE) & Data-Monitor Cost Calculator — estimate monthly and annual costs, $5 credit coverage and net savings for five data monitors or a custom Actor. Copy a GitHub Actions schedule or export Markdown and JSON locally: https://rxlee123.github.io/tools/apify-ppe-roi-calculator.html
 - LLM Rate-Limit, Backoff & Retry-Storm Cost Simulator — estimate 429 amplification, token cost exposure and p95 wait under fixed or exponential backoff, full jitter and circuit breaking. Copy Python or export Markdown and JSON locally: https://rxlee123.github.io/tools/llm-retry-storm-simulator.html
