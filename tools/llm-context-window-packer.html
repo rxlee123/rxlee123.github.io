@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>LLM Context-Window Token Budget &amp; Prompt Packer · RannyX</title>
+  <meta name="description" content="Budget your prompt, MCP schemas, retrieved chunks, history and output. Check overflow and estimated cost, then copy a Markdown or JSON spec.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/llm-context-window-packer.html">
+  <meta property="og:title" content="LLM Context-Window Token Budget &amp; Prompt Packer · RannyX">
+  <meta property="og:description" content="Budget your prompt, MCP schemas, retrieved chunks, history and output. Check overflow and estimated cost, then copy a Markdown or JSON spec.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/llm-context-window-packer.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "LLM Context-Window Token Budget & Prompt Packer", "url": "https://rxlee123.github.io/tools/llm-context-window-packer.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://rxlee123.github.io/assets/og-card.png", "offers": {"@type": "Offer", "url": "https://rxlee123.github.io/tools/llm-context-window-packer.html", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "LLM Cost & Retry-Storm Profiler Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qnrdk", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qnrdk", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RAG & Chunking Eval Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/svysul", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/svysul", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/memccg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/memccg", "price": "49", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Complete 5-in-1 Suite", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qklfjg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qklfjg", "price": "39", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,"><style>
+.tool-hero h1{font-size:clamp(1.7rem,4vw,2.8rem);max-width:none}
+#rows label{grid-template-columns:1fr 38%;align-items:center;border-left:6px solid var(--color);padding-left:.65rem;margin:.65rem 0}
+input,select,.fields label{min-width:0}input{text-align:right}input:invalid{border-color:#ee6262}
+#bar{display:flex;height:2rem;background:repeating-linear-gradient(120deg,transparent 0 5px,#8393b644 5px 8px);margin:1rem 0;border-radius:.35rem;overflow:hidden}
+#bar span{background:var(--color)}#balance{font-size:1.22rem;font-weight:bold}#balance.over{color:#82192a;background:#ffdee4;padding:.5rem}
+.panel{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}textarea{min-height:12rem}.cta{grid-template-columns:minmax(0,1fr)}
+</style><script defer src="llm-context-window-packer.js"></script></head><body>
+<header><a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="llm-cost-calculator.html">LLM cost</a><a href="#kits">Kits</a></nav></header>
+<main><div class="tool-hero"><h1>LLM Context-Window Token Budget &amp; Prompt Packer</h1>
+<p>Will the reply fit? Enter token counts from your model’s tokenizer. Include message overhead in the prompt. No uploads or API calls.</p></div>
+<div class="presets"><button id="compact">Compact MCP Tool Call</button><button id="rag">Multi-Turn RAG Agent</button><button id="risk">Context Overflow Risk</button><button class="ghost" id="reset">Reset</button></div>
+<div class="tool"><section class="panel" id="controls"><h2>Token allocation</h2>
+<div class="fields"><label>Context window<select id="size"><option value="32000">32k</option><option value="128000">128k</option><option value="200000">200k</option><option value="1000000">1M</option><option value="custom">Custom</option></select></label>
+<label>Window in tokens<input type="number" id="capacity" min="1" max="100000000" required></label></div>
+<div id="rows"></div><div class="fields">
+<label>Input ($/1M tokens)<input type="number" id="rateIn" min="0" max="1000000" step="0.000001" required></label>
+<label>Output ($/1M tokens)<input type="number" id="rateOut" min="0" max="1000000" step="0.000001" required></label></div>
+<p>Example prices only. For a budget ceiling, assume the full reply is generated with no caching or discounts. Check the model’s separate output limit.</p></section>
+<section class="panel"><p role="alert" id="error"></p><div id="results">
+<div aria-live="polite"><h2 id="used"></h2><div id="bar" aria-hidden="true"></div><p id="balance"></p><p id="cost"></p></div>
+<p id="tip"></p><div class="presets"><button id="md">Copy Markdown</button><button id="json">Copy JSON</button></div><p role="status" id="status"></p><textarea id="spec" aria-label="Budget specification" readonly></textarea></div></section></div>
+<section class="cta" id="kits"><div><h2>Cost profiling and retrieval evaluation kits</h2><div class="links">
+<a class="button" href="https://rxlee3.gumroad.com/l/qnrdk">LLM Cost Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/svysul">RAG &amp; Chunking Eval Pro Kit · $19</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a>
+<a class="button" href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Suite · $39</a></div></div></section></main></body></html>

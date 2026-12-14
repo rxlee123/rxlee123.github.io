@@ -3,6 +3,7 @@
 RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and free interactive browser tools.
 
 ## Storefront
+- LLM Context-Window Token Budget & Prompt Packer — Budget your prompt, MCP schemas, retrieved chunks, history and output. Check overflow and estimated cost, then copy a Markdown or JSON spec. https://rxlee123.github.io/tools/llm-context-window-packer.html
 - AI Agent Eval Sample-Size & CI Cost Planner — Estimate golden dataset size, token spend and parallel runtime for pull requests and nightly agent evaluations. Export a GitHub Actions workflow locally. https://rxlee123.github.io/tools/agent-eval-suite-planner.html
 - MCP Server Security & Threat-Model Readiness Auditor — review twelve weighted controls locally and export a prioritized remediation checklist as SECURITY-AUDIT.md or JSON. No server scan or uploads: https://rxlee123.github.io/tools/mcp-security-auditor.html
 - MCP Multi-Client Config Generator — choose from ten pinned MCP Registry Docker images or add a custom stdio or HTTP server. Copy or download JSON locally for Claude Desktop, Cursor, VS Code, Windsurf or Cline: https://rxlee123.github.io/tools/mcp-client-config-generator.html
