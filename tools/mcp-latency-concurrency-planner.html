@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>MCP Server Concurrency, Fan-Out &amp; Timeout Budget Planner · RannyX</title>
+  <meta name="description" content="Compare sequential and parallel MCP calls against a shared deadline. Estimate queue time, worker utilization and Docker memory, then copy a Compose snippet.">
+  <link rel="canonical" href="https://rxlee123.github.io/tools/mcp-latency-concurrency-planner.html">
+  <meta property="og:title" content="MCP Server Concurrency, Fan-Out &amp; Timeout Budget Planner · RannyX">
+  <meta property="og:description" content="Compare sequential and parallel MCP calls against a shared deadline. Estimate queue time, worker utilization and Docker memory, then copy a Compose snippet.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rxlee123.github.io/tools/mcp-latency-concurrency-planner.html">
+  <meta property="og:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rxlee123.github.io/assets/og-card.png">
+  <meta name="twitter:image:alt" content="RannyX developer tools and MCP engineering kits for AI agent teams.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MCP Server Concurrency, Fan-Out & Timeout Budget Planner", "url": "https://rxlee123.github.io/tools/mcp-latency-concurrency-planner.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://rxlee123.github.io/assets/og-card.png", "offers": {"@type": "Offer", "url": "https://rxlee123.github.io/tools/mcp-latency-concurrency-planner.html", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MCP Server Production Starter Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/cjxqmp", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/cjxqmp", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "AgentTrace Telemetry, Flamegraph & Replay Pro Kit", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/bnngl", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/bnngl", "price": "19", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "RannyX AI Agent & MCP Engineering All-Access Suite (7-in-1 Bundle)", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/memccg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/memccg", "price": "49", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Complete 5-in-1 Suite", "image": "https://rxlee123.github.io/assets/og-card.png", "url": "https://rxlee3.gumroad.com/l/qklfjg", "offers": {"@type": "Offer", "url": "https://rxlee3.gumroad.com/l/qklfjg", "price": "39", "priceCurrency": "USD"}}</script>
+  <link rel="stylesheet" href="../styles.css?v=20261214">
+  <link rel="stylesheet" href="tools.css?v=20261214">
+  <link rel="icon" href="data:,">
+<style>
+.tool-hero{padding-block:1.6rem 0}.tool-hero h1{font-size:clamp(1.7rem,3.3vw,2.65rem);text-wrap:balance}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}input,select{min-width:0;font-size:1rem}input:invalid{border-color:#d54b61}
+#results{font-variant-numeric:tabular-nums}.line{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin-top:.8rem}.line b{text-align:right}
+.track{height:.8rem;position:relative;background:var(--rule);margin:.35rem 0 1rem}.track:after{content:'';position:absolute;left:var(--deadline);top:-.25rem;height:1.3rem;border-left:3px solid var(--gold)}
+.track i{display:block;height:100%;background:var(--ice)}.tight{background:#ffe1ae;color:#563500}#latency{font-size:1.55rem;font-weight:750}
+textarea{min-height:12rem;margin-top:.7rem}.cta{grid-template-columns:minmax(0,1fr) minmax(0,21rem)}.cta a{width:100%}summary{cursor:pointer}
+@media(max-width:780px){.cta,.tool{grid-template-columns:minmax(0,1fr)}.fields{gap:.8rem .5rem}label{align-content:space-between}input,select{padding:.5rem .35rem}}
+@media(max-width:375px){.fields{grid-template-columns:1fr}}
+</style><script defer src="mcp-latency-concurrency-planner.js"></script></head>
+<body><header><a class="brand" href="../">RannyX</a><nav><a href="./">Free tools</a><a href="#kits">Kits</a></nav></header>
+<main><div class="tool-hero"><h1>MCP Server Concurrency, Fan-Out &amp; Timeout Budget Planner</h1>
+<p>Will the last tool finish before the client gives up? Compare one burst of agent turns in your browser. No uploads or API calls.</p></div>
+<div class="row"><button id="local">Local Stdio Dev</button><button id="team">Team Docker Pool</button><button id="risk">High-Fanout Overload Risk</button><button class="ghost" id="reset">Reset</button></div>
+<div class="tool"><section class="panel"><h2>Workload per burst</h2><div class="fields" id="inputs">
+<label>Concurrent agents<input id="concurrent_agents" type="number" required min="1" max="10000"></label>
+<label>Tools per turn<input id="tools_per_turn" type="number" required min="1" max="1000"></label>
+<label>Execution mode<select id="execution_mode"><option>Sequential</option><option>Parallel Fan-Out</option></select></label>
+<label>Tool p95 (ms)<input id="tool_p95_ms" type="number" required min="1" max="3600000"></label>
+<label>Worker pool size<input id="worker_pool_size" type="number" required min="1" max="10000"></label>
+<label>Client timeout (ms)<input id="client_timeout_ms" type="number" required min="1" max="86400000"></label>
+<label>RAM per worker (MB)<input id="ram_mb_per_worker" type="number" required min="6" max="1048576"></label>
+<label>Max retries per call<input id="max_retries" type="number" required min="0" max="10"></label>
+</div><p role="alert" id="error"></p></section>
+<section class="panel" id="results" aria-live="polite"><h2>Turn p95 estimate</h2>
+<div class="line"><span id="latency"></span><span id="badge"></span></div><p id="margin"></p>
+<div class="line">Sequential<b id="seq"></b></div><div class="track"><i id="serialBar"></i></div>
+<div class="line">Parallel fan-out<b id="par"></b></div><div class="track"><i id="parallelBar"></i></div>
+<p id="deadline" class="note"></p><div class="line">Peak worker utilization<b id="peak"></b></div>
+<div class="line">Docker limit (+30%)<b id="memory"></b></div><p id="waves"></p></section></div>
+<details><summary>How the queue and timeout model works</summary><p id="model">All agents start together. Sequential turns wait for each tool round to clear: tools × ceil(agents / workers) waves. Parallel turns need ceil(agents × tools / workers) waves. Each wave costs one tool p95 times all allowed attempts. This last-finisher estimate is not a measured percentile. It excludes model time, network overhead and backoff.</p>
+<p>Headroom is the share of the whole turn timeout left. PASS requires at least 20%, TIGHT means less than 20% remains, and TIMEOUT RISK means no time remains. Peak utilization caps at 100%. Memory covers the entire pool at 1.3× worker RAM, rounded up (1 GB = 1024 MB). Check real traces and container overhead before deployment.</p></details>
+<section id="exports"><div class="row"><label>Export format<select id="format"><option>docker-compose.yml</option><option>Markdown</option><option>JSON</option></select></label><button id="copyPlan">Copy</button><span role="status" id="notice"></span></div>
+<textarea id="report" readonly aria-label="Plan to copy" spellcheck="false"></textarea></section>
+<section class="cta" id="kits"><div><h2>Test your plan under load</h2><p>Use the MCP Starter Kit for deployment and AgentTrace to replay slow turns. Both are included in All-Access.</p><p>The smaller <a href="https://rxlee3.gumroad.com/l/qklfjg">5-in-1 Suite · $39</a> excludes AgentTrace.</p></div>
+<div class="links kits"><a class="button" href="https://rxlee3.gumroad.com/l/cjxqmp">MCP Starter Kit · $19</a><a class="button" href="https://rxlee3.gumroad.com/l/bnngl">AgentTrace Pro Kit · $19</a><a class="button alt" href="https://rxlee3.gumroad.com/l/memccg">7-in-1 All-Access Suite · $49</a></div></section></main></body></html>
