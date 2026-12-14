@@ -3,6 +3,7 @@
 RannyX publishes open-source developer tools, MCP servers, GitHub Actions, and free interactive browser tools.
 
 ## Storefront
+- MCP Manifest Validator — validate MCP Registry server.json and Claude Desktop/Cursor configs for schema gaps, mutable container tags and hardcoded secrets: https://rxlee123.github.io/tools/mcp-manifest-validator.html
 - Homepage: https://rxlee123.github.io/
 - Interactive tools: https://rxlee123.github.io/tools/
 - MCP Guard Policy Simulator — test a JSON tool allowlist, denied argument paths and patterns, and payload byte limits locally: https://rxlee123.github.io/tools/mcp-guard-policy-simulator.html
